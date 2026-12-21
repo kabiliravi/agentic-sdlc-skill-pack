@@ -5,11 +5,27 @@ This is a **reusable, project-configurable agent skill library**, not precompute
 
 ## Install
 
-- **Recommended shared canonical location:** copy the skill folders and the `config`, `schemas`, and `examples` folders into your repository. OpenAI Codex discovers `.agents/skills`; GitHub Copilot also documents `.agents/skills` as a project skill location. Verify discovery for your installed tool version.
-- **GitHub Copilot preferred alternative:** copy the skill folders into `.github/skills/`.
-- **Claude Code:** copy the skill folders into `.claude/skills/` (or `~/.claude/skills/` for personal use).
-- The ZIP includes a **single canonical copy** of all skills under `.agents/skills/`, grouped into SDLC phase folders (see Inventory). Most agents discover skills only one level deep (`skills/<skill-name>/SKILL.md`), so when installing, copy each `<phase>/<skill-name>` folder **flat** into the target skills directory (e.g. `cp -r .agents/skills/*/* .claude/skills/`). Skill names are unique, so flattening causes no collisions. For Claude Code, copy rather than just assume `.agents/skills` is discovered.
-- Run agents from project root so relative paths (`config/...`, `inputs/...`, `outputs/...`) resolve.
+The source keeps its phase folders. The release flattens every skill, including deeply nested ones, into skills/<name>/SKILL.md. Extract the ZIP from build/ into a separate directory and follow INSTALL.md. Use Python 3.10+ from the extracted folder. Preview first, then repeat with --apply.
+
+    python install.py codex "/path/to/project" --samples
+    python install.py codex "/path/to/project" --samples --apply
+
+Choose codex, claude, antigravity, copilot or all. The optional --samples flag includes reviewed example configuration, schemas and onboarding material. Work from your project root after installation.
+
+## Author and release
+
+- [Interactive CLI skill creator](.agents/skills/interactive-cli-skill-creator/SKILL.md) turns a brief into a skill with the help of your coding agent. Try “Use interactive-cli-skill-creator in this clone to build a read-only Git branch viewer with filtering and tests.” The standalone wizard only creates the starter.
+- [Skill plugin release](.agents/skills/skill-plugin-release/SKILL.md) works on other local Git skill repositories too. Ask “Create a new local skill pack release for this checkout.” A release is local until you explicitly publish it.
+
+From the repository root, use Git and Python 3.10+ with PyYAML installed in your environment. Run the following commands individually. Choose a fresh version for each build.
+
+    python -m pip install PyYAML
+    python .agents/skills/interactive-cli-skill-creator/scripts/create.py
+    python -m unittest discover -s tests
+    python .agents/skills/skill-plugin-release/scripts/release.py --version 1.1.0
+    python .agents/skills/skill-plugin-release/scripts/release.py --version 1.1.0 --apply
+
+Review untracked skill files before building. The builder includes nonignored working files under skill leaves. It excludes repository outputs and uses skill-samples.json for approved templates with LF-normalized hashes. Review changes before updating those hashes. Build archives are ignored by Git.
 
 ## Set up
 
@@ -21,7 +37,7 @@ This is a **reusable, project-configurable agent skill library**, not precompute
 
 ## Inventory (grouped by SDLC phase)
 
-Skills live under `.agents/skills/<phase>/<skill-name>/SKILL.md`.
+The two authoring skills live directly under .agents/skills/. Phase skills typically live under `.agents/skills/<phase>/<skill-name>/SKILL.md`.
 
 | Phase folder | Skill | Primary outputs |
 | --- | --- | --- |
