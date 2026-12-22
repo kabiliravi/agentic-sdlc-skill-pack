@@ -27,6 +27,32 @@ class TestTools(unittest.TestCase):
         self.args = self.root, 'test-cli', 'Check Git', ['git'], 'skills/team'
         self.leaf = create.create(*self.args, apply=True)
 
+    def test_generated_docker_prompt(self):
+        leaf = create.create(self.root, 'build-tools', 'Check Docker', ['docker'], 'skills/tools', True)
+        result = subprocess.run([sys.executable, '-B', str(leaf/'scripts/cli.py')],
+                                env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root), PATH=''),
+                                input='H\nD\nX\n', text=True, capture_output=True, timeout=10, check=True)
+        self.assertIn('Use D on the intended host', result.stdout)
+        self.assertIn('docker-setup sibling unavailable', result.stdout)
+
+    def test_catalog(self):
+        parent = self.root / 'skills'
+        for path in ['start.sh', 'start.bat', 'start.ps1', 'common/skill_ui.py']:
+            self.assertTrue((parent/path).is_file())
+        create.create(self.root, 'another-cli', 'Check Git', ['git'], 'skills/other', True)
+        cmd = [sys.executable, '-B', str(parent/'common/catalog.py')]
+        result = subprocess.run(cmd, input='A\nX\n', capture_output=True, text=True,
+                                timeout=10, check=True, env=dict(os.environ,
+                                USERPROFILE=str(self.root), HOME=str(self.root)))
+        self.assertIn('Opening another-cli', result.stdout)
+        self.assertGreaterEqual(result.stdout.count('Skills / 2'), 2)
+        self.assertIn('test-cli', result.stdout)
+        (parent/'start.sh').write_text('local change')
+        with self.assertRaises(ValueError):
+            create.create(self.root, 'third', 'Check Git', ['git'], 'skills/team', True)
+        self.assertEqual((parent/'start.sh').read_text(), 'local change')
+        self.assertFalse((parent/'team/third').exists())
+
     def test_run(self):
         result = subprocess.run([sys.executable, '-B', str(self.leaf / 'scripts/cli.py')],
                                 env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)),
@@ -57,12 +83,12 @@ class TestTools(unittest.TestCase):
     def test_view(self):
         with patch('pathlib.Path.home', return_value=self.root), patch('tempfile.tempdir', str(self.root)):
             app = ui.UI('test')
-            with patch('ui.key', side_effect=['/', 'R', '/', 'C', 'TAB', 'PGDN', 'LEFT', 'D']), \
-                    patch('builtins.input', side_effect=['[', 'start', 'DELETE']), \
+            with patch('ui.key', side_effect=['/', 'R', '/', 'C', 'TAB', 'PGDN', 'LEFT', 'D', 'Q']), \
+                    patch('builtins.input', side_effect=['[', 'start']), \
                     contextlib.redirect_stdout(io.StringIO()) as out:
-                app.viewer()
+                ui.view_logs([app.slug], ui.key)
             self.assertIn('Invalid regex', out.getvalue())
-            self.assertFalse(app.log.exists())
+            self.assertTrue(app.log.exists())
             self.assertRaises(ValueError, app.ask, 'secret', 'saved', secret=True)
 
     def test_release(self):

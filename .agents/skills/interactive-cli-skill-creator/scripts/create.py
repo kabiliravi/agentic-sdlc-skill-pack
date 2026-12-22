@@ -34,10 +34,31 @@ def plan(repo, name, brief, tools, root):
     return dest
 
 
+def shared_files(repo, root):
+    parts = Path(root).parts
+    parent = Path(repo).expanduser().resolve() / Path(*parts[:1 if parts[0] == 'skills' else 2])
+    files = {parent/'common/catalog.py': ASSETS/'catalog.py',
+             parent/'common/skill_ui.py': HERE/'ui.py'}
+    for ext in ('sh', 'bat', 'ps1'):
+        files[parent/('start.' + ext)] = ASSETS/('parent.' + ext)
+    for target, source in files.items():
+        if target.resolve() != target or target.is_symlink():
+            raise ValueError('Linked catalog path: ' + str(target))
+        if target.exists():
+            if target.read_text('utf8') != source.read_text('utf8'):
+                raise ValueError('Catalog conflict. Review existing file before generation: ' + str(target))
+        else:
+            print('Add shared file', target)
+    return files
+
+
 def create(repo, name, brief, tools, root, apply=False):
     root, tools, optional = resolve(name, brief, tools, root)
     cluster = bool(re.search(r'cluster|replication|multi-node', name + ' ' + brief, re.I))
     dest = plan(repo, name, brief, tools, root)
+    if 'common' in Path(root).parts or name == 'common':
+        raise ValueError('The common folder is reserved for shared scripts')
+    files = shared_files(repo, root)
     if not apply:
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -46,6 +67,7 @@ def create(repo, name, brief, tools, root, apply=False):
         (stage / 'scripts').mkdir(parents=True)
         (stage / 'references').mkdir()
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
+        shutil.copyfile(ASSETS / 'runtime.py', stage / 'scripts/runtime.py')
         probe = (ASSETS / 'preflight.py').read_text('utf8')
         probe = probe.replace('__TOOLS__', repr(tools)).replace('__OPTIONAL__', repr(optional))
         probe = probe.replace('__CLUSTER__', repr(cluster))
@@ -58,6 +80,8 @@ def create(repo, name, brief, tools, root, apply=False):
         if cluster:
             review += (ASSETS / 'cluster.md').read_text('utf8')
         (stage / 'references/plan.md').write_text(review + '\n', encoding='utf8')
+        handoff = ('Choose D to open Docker setup on this host.' if 'docker' in tools
+                   and name != 'docker-setup' else '')
         desc = json.dumps('Use for this request in read-only planning mode. ' + brief, ensure_ascii=False)
         (stage / 'SKILL.md').write_text(f"""---
 name: {name}
@@ -83,7 +107,10 @@ Confirm host, role, target version and intended changes.
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
 Choose H to locate commands and package managers. Review executable paths before C checks
 supported versions. P shows the setup plan even when prerequisites are missing.
-This starter performs no service changes.
+This starter performs no service changes. The parent menu discovers this directory
+automatically. X returns to the caller. Z opens the latest read-only log and F lists files
+inside the viewer. Use N, C or M to sort, A or D for direction and Q to return.
+{handoff}
 
 ## Verification
 
@@ -104,6 +131,13 @@ Discovery alone cannot establish service health. Require approval before changes
                 launcher.chmod(0o755)
         if dest.exists() or dest.is_symlink():
             raise FileExistsError(dest)
+        for target, source in files.items():
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with target.open('x', encoding='utf8', newline='\n') as out:
+                    out.write(source.read_text('utf8'))
+                if target.suffix == '.sh':
+                    target.chmod(0o755)
         stage.rename(dest)
     return dest
 
@@ -136,7 +170,7 @@ def wizard():
                     repo, root, name, brief, tools = values
                     args = repo, name, brief, tools.split(), root
                     create(*args)
-                    if ui.ask('Type CREATE to write only this new directory') == 'CREATE':
+                    if ui.ask('Type CREATE to add the skill and listed shared files') == 'CREATE':
                         create(*args, apply=True)
                         ui.event('created')
                         ui.data.pop('step', None)

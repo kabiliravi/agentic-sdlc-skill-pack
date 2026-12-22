@@ -14,7 +14,7 @@ Choose codex, claude, antigravity, copilot or all. The optional --samples flag i
 
 ## Author and release
 
-- [Interactive CLI skill creator](.agents/skills/interactive-cli-skill-creator/SKILL.md) turns a brief into a skill with the help of your coding agent. Try “Use interactive-cli-skill-creator in this clone to build a read-only Git branch viewer with filtering and tests.” The standalone wizard only creates the starter.
+- [Interactive CLI skill creator](.agents/skills/interactive-cli-skill-creator/SKILL.md) turns a brief into a skill with the help of your coding agent. Try “Use interactive-cli-skill-creator in this clone to build a read-only Git branch viewer with filtering and tests.” The wizard creates the starter, shared read-only log viewer and parent launcher. Run the skills root start.sh or start.bat to open the catalog. Declare docker as a required tool to include a local Docker setup shortcut.
 - [Skill plugin release](.agents/skills/skill-plugin-release/SKILL.md) works on other local Git skill repositories too. Ask “Create a new local skill pack release for this checkout.” A release is local until you explicitly publish it.
 
 From the repository root, use Git and Python 3.10+ with PyYAML installed in your environment. Run the following commands individually. Choose a fresh version for each build.
