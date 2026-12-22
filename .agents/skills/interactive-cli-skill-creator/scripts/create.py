@@ -1,11 +1,15 @@
 """Scaffold a portable interactive CLI skill in an existing checkout."""
 import argparse
+import hashlib
 import json
 import re
 import shutil
 import tempfile
 from pathlib import Path
-from ui import Jump, UI
+try:
+    from runtime import Jump, UI
+except ImportError:
+    from ui import Jump, UI
 from profiles import resolve
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +38,14 @@ def plan(repo, name, brief, tools, root):
     return dest
 
 
+# Reviewed previous catalog/transport support the same launch API. Reuse them
+# without editing the target checkout. Unknown local modifications still block.
+COMPATIBLE = {
+    'catalog.py': '4e6d6a12c9d16f88cb78fdd5151af4841d7800f1432b79d620fd4a8ebe76acaf',
+    'target.py': '1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',
+}
+
+
 def shared_files(repo, root):
     parts = Path(root).parts
     parent = Path(repo).expanduser().resolve() / Path(*parts[:1 if parts[0] == 'skills' else 2])
@@ -46,7 +58,10 @@ def shared_files(repo, root):
         if target.resolve() != target or target.is_symlink():
             raise ValueError('Linked catalog path: ' + str(target))
         if target.exists():
-            if target.read_text('utf8') != source.read_text('utf8'):
+            existing = target.read_text('utf8')
+            if hashlib.sha256(existing.encode()).hexdigest() == COMPATIBLE.get(target.name):
+                continue
+            if existing != source.read_text('utf8'):
                 raise ValueError('Catalog conflict. Review existing file before generation: ' + str(target))
         else:
             print('Add shared file', target)
@@ -147,15 +162,24 @@ Discovery alone cannot establish service health. Require approval before changes
 
 def wizard():
     ui = UI('interactive-cli-skill-creator')
-    fields = [('Local Git checkout','repo',str(Path.cwd())), ('Category path or auto','category_root','auto'),
+    project = next((p for p in HERE.parents if (p/'.git').exists()), Path.cwd())
+    fields = [('Local Git checkout','repo',str(project)), ('Category path or auto','category_root','auto'),
               ('Skill name','name',''), ('Public task description (no secrets)',None,''),
               ('Required executables, space separated','tools','')]
     while True:
         try:
-            actions = [('N','âœ¨','New interactive skill')]
+            actions = [('N','+', 'New interactive skill'), ('D','>', 'Check Git and prerequisites'),
+                       ('P','>', 'Read creation guidelines')]
             if 'step' in ui.data:
-                actions.append(('R','ðŸ”„','Resume at ' + str(ui.data['step'])))
-            action = ui.menu('CLI skill creator', actions + [('F','ðŸ§¹','Forget defaults')], root=True)
+                actions.append(('R','>', 'Resume at ' + str(ui.data['step'])))
+            action = ui.menu('CLI skill creator', actions + [('F','-', 'Forget defaults')], root=True)
+            if action == 'D':
+                from preflight import discover
+                discover()
+                continue
+            if action == 'P':
+                print((HERE.parent/'SKILL.md').read_text('utf8'))
+                continue
             if action == 'F':
                 ui.data.clear()
                 ui.state.unlink(missing_ok=True)

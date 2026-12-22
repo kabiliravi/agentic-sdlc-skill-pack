@@ -40,3 +40,7 @@ Retain common files when removing a leaf that shares them with other skills.
   the user before making changes. Implement role-specific remote discovery and verified orchestration.
   Never infer that one local installation satisfies a cluster request.
 - Update the target README inventory and run its validator. Preserve existing skills and links.
+
+## Interactive CLI
+
+Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose N for the local checkout wizard, D for prerequisites or P for the creation guidelines. The wizard previews new files before CREATE. Use X to return to the catalog.

@@ -10,3 +10,5 @@ Run python install.py without arguments for an interactive installation. Choose 
 Alternatively load the extracted plugin folder directly with Claude Code using `claude --plugin-dir .`, or place the folder under .agents/plugins/<pack-name> for Antigravity. Use one installation method per client. Project installation copies skills and does not register a marketplace.
 
 Keep the preview list. To upgrade, back up the old skill directories and move them outside discovery first. To undo, remove only unchanged files listed as added and restore backups. The installer checks bundled file hashes, skips identical files and stops on conflicts. Hashes inside an archive do not authenticate its publisher.
+
+When the catalog is included, run sh start.sh or .\start.bat from the installed skills root. Keep common/ and the parent launchers alongside the skill folders. Include these paths when reviewing upgrades and backups.

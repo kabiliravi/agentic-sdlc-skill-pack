@@ -49,3 +49,7 @@ Read `config/project.yaml` (if present) for: `webserver.apache.php_version` (`la
 3. Write deterministic, version-controlled artifacts under `outputs/` with date, version, approver and source references. Re-run idempotently and report diff.
 4. Deliver an execution summary with changed files, quality-check results, assumptions, open risks and the next approval gate. Do not claim a host was changed until the command output confirms it.
 5. Enforce human approval before changing servers or deploying to production. Dry-run by default. Minimize permissions, redact secrets and PII from outputs/logs.
+
+## Interactive CLI
+
+Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose S for SSH or L for local execution on a supported Linux host. D checks tools. I previews the bundled installer. Confirm the exact host only after reviewing dependencies, conflicting handlers, outages and verified backups. T checks Apache configuration and PHP CGI. P opens the rollback steps. X returns.

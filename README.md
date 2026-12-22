@@ -3,6 +3,86 @@
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
+## Interactive skills catalog
+
+From this checkout in Git Bash run the following commands.
+
+    cd /f/projects/agentic-sdlc-skill-pack/.agents/skills
+    sh start.sh
+
+From PowerShell run the batch launcher.
+
+    Set-Location F:\projects\agentic-sdlc-skill-pack\.agents\skills
+    .\start.bat
+
+Use Python 3.10+ and a trusted checkout. The direct command is `python -B common/catalog.py`.
+Pick a letter or use arrows and Enter. Page Up and Page Down navigate longer
+catalogs. X returns from a child or exits the parent. All 16 entries have
+launchers. The parent discovers new SKILL.md files whenever a child exits.
+
+### Prepare a project draft
+
+Open requirements-business-analysis, choose L and use O to select an existing
+project directory. D shows prerequisites and missing project files. G previews
+a register from manual entries or `inputs/requirements.csv`. CSV headers appear
+at the prompt. W and WRITE save the draft and a timestamped manifest. T verifies
+output checksums. R repeats the last diagnostic or preview. F forgets the
+current preview and saved action. P displays the complete workflow.
+
+Drafts are written under `outputs/`. Existing files are preserved. Review
+conflicts and choose a fresh workspace to compare alternatives. Missing inputs
+appear in `outputs/cli-manifests/`. The terminal actions cover specific parts
+of each workflow. Review the full guide for approvals and delivery requirements.
+
+| Skill | Interactive action |
+| --- | --- |
+| sdlc-master-orchestrator | Inventory source files, calculate checksums and prepare a gate register |
+| requirements-business-analysis | Build a requirements CSV with sequential IDs |
+| backlog-capability-epic-story | Build an XLSX hierarchy and export stories for tracker mapping |
+| jira-ado-backlog-sync | Prepare a Jira or Azure DevOps CSV for mapping review |
+| roadmap-gantt-budget | Calculate serial weekday dates, timeline bars and labor formulas in XLSX |
+| architecture-detailed-design | Generate editable draw.io component nodes, edges and interface inventory |
+| artifact-naming-standards | Build an XLSX name registry and flag collisions or length issues |
+| application-code-unit-tests | Generate a Python decision table and unit tests from rules |
+| repo-topology-bootstrap | Validate component assignments and prepare a repository creation plan |
+| api-system-test-generator | Generate Python HTTPS status checks for supplied GET paths |
+| cicd-pipeline-generator | Generate a test workflow and gate matrix for Jenkins, GitHub, GitLab or Azure |
+| cloud-iac-generator | Prepare provider configuration for Terraform on AWS, Azure or GCP |
+| apache-php-cgi-setup | Preview the Linux installer, optionally apply with explicit approval, verify configuration |
+| artifact-publisher | Hash selected files and draft a publication manifest |
+| interactive-cli-skill-creator | Create a portable CLI skill in a local Git checkout |
+| skill-plugin-release | Preview and build a local verified ZIP using Git and PyYAML |
+
+### SSH and dependency setup
+
+The 14 phase skills offer local or SSH execution. Authoring and release use
+a local Git checkout. S connects to Linux or Windows with OpenSSH, a verified
+host key and an authorized login. Confirm the detected hostname before staging
+files. Select the project on that host. SSH transfers the skill code, instructions
+and any bundled Apache installer. Project files and logs remain on the target.
+Apache requires supported Linux. Review service downtime and recovery before
+approving installation. After interruption inspect the staging archive, project
+outputs and any ongoing package operations.
+
+When relevant, the selector offers Docker, Java or Python setup. It checks
+installed companion skills first. If agentic-devops is beside this checkout,
+review its path before typing TRUST to open a companion CLI. A missing remote
+Python runtime can use the companion bootstrap. Otherwise install Python 3.10+
+on the target first.
+
+### Read-only event logs
+
+Z or Ctrl+G opens the latest timestamped event log. F lists files by skill.
+N, C and M sort by name, creation and modification time. A and D select
+ascending and descending order. Enter opens a file. Arrows scroll vertically
+and horizontally. Page Up/Down, Home/End, / for search, Tab for next match
+and Q or Escape for return work in an interactive terminal. Redirected output
+uses a plain preview. Logs contain event codes in private temporary folders.
+
+Shared code is under `.agents/skills/common`. Standalone copies stay with
+each skill for individual exports and remote execution. Run the test suite
+after updating either copy.
+
 ## Install
 
 The source keeps its phase folders. The release flattens every skill, including deeply nested ones, into skills/<name>/SKILL.md. Extract the ZIP from build/ into a separate directory and follow INSTALL.md. Use Python 3.10+ from the extracted folder. Preview first, then repeat with --apply.
@@ -53,6 +133,7 @@ The two authoring skills live directly under .agents/skills/. Phase skills typic
 | `05-testing` | `api-system-test-generator` | stack-selectable API system tests |
 | `06-deployment-and-infrastructure` | `cloud-iac-generator` | GCP/AWS/Azure modular IaC and safe plan preview |
 | `06-deployment-and-infrastructure` | `cicd-pipeline-generator` | Jenkins/GitHub/GitLab/ADO CI/CD with gates |
+| `06-deployment-and-infrastructure/webserver/apache` | `apache-php-cgi-setup` | Apache configuration, PHP CGI and verification |
 | `07-documentation-and-publishing` | `artifact-publisher` | Confluence/Wiki/SharePoint/OneDrive selective upload manifest |
 
 ## Boundary and assumptions

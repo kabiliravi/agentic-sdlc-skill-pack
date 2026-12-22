@@ -10,3 +10,7 @@ description: Build or preview a versioned local ZIP of skills in a cloned Git re
 3. Inspect the preview, including untracked, nonignored working files. Review secrets, private data, licenses, referenced dependencies and nonportable links manually. The limited signature check cannot prove safety. Hidden files, caches, logs and generated output are excluded. Keep required files inside each skill. Optional skill-samples.json maps reviewed repository-relative template paths to lowercase SHA-256 digests. Never include live configuration.
 4. For a requested local build repeat the preview command with --apply. Report the build/ ZIP and SHA-256. Do not push, tag, publish or install without a separate request.
 5. Extract into a fresh temporary directory and test [installation](references/INSTALL.md) in disposable projects for all four clients. Count matching SKILL.md files and test the supplied scripts. Distinguish filesystem tests from actual client discovery. Roll back an unpublished build by removing only the new ZIP after confirmation. Follow the installer guide for rollback of installed copies.
+
+## Interactive CLI
+
+Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose D to check Git and PyYAML. B previews a local release and BUILD creates the reviewed archive. P opens installation guidance. The ZIP includes available parent launchers and shared runtime files. Use X to return.

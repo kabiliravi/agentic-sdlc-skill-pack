@@ -62,6 +62,17 @@ def collect(repo, name, version, source=None):
             if re.search(r'(?i)(\.(log|pyc|pem|key|pfx|p12|zip|env|sqlite|bak)|/(credentials|secrets|state)\.json)$', path):
                 continue
             files['skills/' + slug + '/' + rel] = safe(repo, path).read_bytes()
+    # Keep only the catalog's reviewed entry points when flattening the tree.
+    for root in roots:
+        for rel in ('start.bat', 'start.ps1', 'start.sh', 'common/catalog.py',
+                    'common/skill_ui.py', 'common/target.py', 'common/phase.py', 'common/workbook.py'):
+            path = root.rstrip('/') + '/' + rel
+            if path in paths and root.rstrip('/') + '/common/catalog.py' in paths:
+                key = 'skills/' + rel
+                data = safe(repo, path).read_bytes()
+                if key in files and files[key] != data:
+                    raise ValueError('Conflicting shared runtime. Choose one --source.')
+                files[key] = data
     for path in ('LICENSE', 'LICENSE.md', 'NOTICE'):
         if path in paths:
             files[path] = safe(repo, path).read_bytes()

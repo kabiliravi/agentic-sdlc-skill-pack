@@ -1,0 +1,3 @@
+# Keep Unix launchers portable in Git Bash and remote bundles.
+*.sh text eol=lf
+*.bat text eol=crlf

@@ -13,4 +13,7 @@ Jump, UI = ui.Jump, ui.UI
 
 
 def open_setup(name, host=None):
-    ui.open_setup(root, Path(__file__).resolve().parent, name, host)
+    import target
+    caller = Path(__file__).resolve().parent
+    folder = target.setup_root(caller.parent, name) if hasattr(target, 'setup_root') else root
+    ui.open_setup(folder or root, caller, name, host)
