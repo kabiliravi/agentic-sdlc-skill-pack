@@ -45,28 +45,37 @@ def open_skill(folder):
         print('\n'.join(lines))
 
 
-def choose(items, cursor):
+def phase(folder):
+    parts = folder.relative_to(ROOT).parts
+    name = parts[0] if len(parts) > 1 else ''
+    marker = folder/'phase.txt'
+    if not name and marker.is_file() and marker.resolve() == marker:
+        name = marker.read_text('utf8').strip()
+    return name if re.fullmatch('[0-9]{2}-[a-z0-9-]+', name) else ''
+
+
+def label(folder, prefix=''):
+    kind = 'CLI  ' if command(folder) else 'Guide'
+    return f'{prefix}{kind}  {folder.name}'
+
+
+def choose(items, cursor, title, back, toggle):
     width, height = ui.size()
     page = min(len(KEYS), height) if ui.VT else len(KEYS)
     start = cursor//page*page
     visible = items[start:start+page]
     rows = []
-    for i, folder in enumerate(visible):
-        kind = 'CLI  ' if command(folder) else 'Guide'
-        group = folder.relative_to(ROOT).parts
-        phase = group[0] if len(group) > 1 else ''
-        if phase == '06-deployment-and-infrastructure':
-            phase = '06-deployment'
-        label = f'{kind}  {folder.name:<32} {phase}'
+    for i, (description, _) in enumerate(visible):
         mark = '>' if start+i == cursor else ' '
         rows.append(mark + ui.paint(f'[{KEYS[i]}]', '30;106') + ' ' +
-                    ui.paint(label[:width-5].ljust(width-5), '97;44' if mark == '>' else '0'))
+                    ui.paint(description[:width-5].ljust(width-5), '97;44' if mark == '>' else '0'))
+    shortcuts = ['Enter Open'] + ([toggle] if toggle else []) + ['Z Logs','X Back' if back else 'X Exit']
     if ui.VT:
-        ui.frame(f'Skills / {len(items)}', rows, 'Up/Down  PgUp/PgDn  |  Select by letter or Enter',
-                 ['Enter Open','Z Logs','X Exit'], cursor, len(items))
+        ui.frame(title, rows, 'Up/Down  PgUp/PgDn  |  Select by letter or Enter',
+                 shortcuts, cursor, len(items))
         answer = ui.key().upper()
     else:
-        print(f'Skills / {len(items)}', *rows, '[Z] Logs  [X] Exit  PGUP/PGDN pages', sep='\n', flush=True)
+        print(title, *rows, '  '.join(shortcuts), 'PGUP/PGDN pages', sep='\n', flush=True)
         # Leave following input for a launched child process.
         raw = bytearray()
         while True:
@@ -77,6 +86,8 @@ def choose(items, cursor):
                 break
             raw.extend(char)
         answer = raw.decode('ascii', 'ignore').strip().upper()
+    if toggle and answer == 'TAB':
+        return cursor, 'toggle'
     if answer in ('X','BACK'):
         return cursor, 'exit'
     if answer in ('Z','LOG'):
@@ -89,24 +100,58 @@ def choose(items, cursor):
 
 
 def main():
-    cursor = 0
+    group = ''
+    flat = False
+    positions = {}
     while True:
-        items = catalog()
-        if not items:
+        folders = catalog()
+        if not folders:
             print('No skills found.')
             return
-        cursor = min(cursor, len(items)-1)
+        groups = {}
+        for folder in folders:
+            groups.setdefault(phase(folder), []).append(folder)
+        tools = groups.pop('', [])
+        if group not in groups:
+            group = ''
+        title = group or f'Skills / {len(folders)}'
+        toggle = ''
+        if group:
+            items = [(label(p), p) for p in groups[group]]
+            if group == '06-deployment-and-infrastructure' and (ROOT/'common/devops.py').is_file():
+                items.append(('Open agentic-devops catalog', None))
+        elif groups and not flat:
+            items = [(name, name) for name in sorted(groups)]
+            items.extend((label(p), p) for p in tools)
+            toggle = 'Tab All skills'
+        else:
+            items = [(label(p, (phase(p) + '  ') if phase(p) else ''), p) for p in folders]
+            toggle = 'Tab Phases' if groups else ''
+        view = (group, flat)
+        cursor = min(positions.get(view, 0), len(items)-1)
         try:
             with ui.screen():
                 action = None
                 while not action:
-                    cursor, action = choose(items, cursor)
+                    cursor, action = choose(items, cursor, title, bool(group or flat), toggle)
+            positions[view] = cursor
             if action == 'exit':
-                return
-            if action == 'logs':
-                ui.view_logs([p.name for p in items])
+                if not group and not flat:
+                    return
+                group, flat = '', False
+            elif action == 'toggle':
+                flat = not flat
+            elif action == 'logs':
+                ui.view_logs([p.name for p in groups.get(group, folders)])
             else:
-                open_skill(items[cursor])
+                selected = items[cursor][1]
+                if selected is None:
+                    from devops import open_devops
+                    open_devops()
+                elif isinstance(selected, str):
+                    group = selected
+                else:
+                    open_skill(selected)
         except (ui.Jump, KeyboardInterrupt):
             continue
         except OSError as error:

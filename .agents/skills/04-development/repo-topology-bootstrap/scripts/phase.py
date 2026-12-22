@@ -197,7 +197,13 @@ def launch(entry, title, generate):
                     menu.append(('R', '>', 'Repeat ' + ui.data['action']))
                 menu.append(('F','-', 'Forget last action and preview'))
                 print('Host', platform.node(), '| Project', root or 'Choose a project on this host')
+                if '--on-target' not in sys.argv and (folder/'scripts/devops.py').is_file():
+                    menu.append(('B','>', 'Browse agentic-devops'))
                 action = ui.menu(folder.name, menu, root=True)
+                if action == 'B':
+                    from devops import open_devops
+                    open_devops()
+                    continue
                 if action == 'F':
                     pending = None
                     ui.remember('action', '')

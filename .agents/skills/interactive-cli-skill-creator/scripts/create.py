@@ -41,8 +41,9 @@ def plan(repo, name, brief, tools, root):
 # Reviewed previous catalog/transport support the same launch API. Reuse them
 # without editing the target checkout. Unknown local modifications still block.
 COMPATIBLE = {
-    'catalog.py': '4e6d6a12c9d16f88cb78fdd5151af4841d7800f1432b79d620fd4a8ebe76acaf',
-    'target.py': '1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',
+    'catalog.py': ('ef7ef1c6da710bfb1457a545ea7d307efe020d3f13e9421c7ff11f083092770e',
+                   '4e6d6a12c9d16f88cb78fdd5151af4841d7800f1432b79d620fd4a8ebe76acaf'),
+    'target.py': ('1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',),
 }
 
 
@@ -59,7 +60,7 @@ def shared_files(repo, root):
             raise ValueError('Linked catalog path: ' + str(target))
         if target.exists():
             existing = target.read_text('utf8')
-            if hashlib.sha256(existing.encode()).hexdigest() == COMPATIBLE.get(target.name):
+            if hashlib.sha256(existing.encode()).hexdigest() in COMPATIBLE.get(target.name, ()):
                 continue
             if existing != source.read_text('utf8'):
                 raise ValueError('Catalog conflict. Review existing file before generation: ' + str(target))

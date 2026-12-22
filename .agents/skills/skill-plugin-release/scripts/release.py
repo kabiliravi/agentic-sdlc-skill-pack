@@ -62,10 +62,14 @@ def collect(repo, name, version, source=None):
             if re.search(r'(?i)(\.(log|pyc|pem|key|pfx|p12|zip|env|sqlite|bak)|/(credentials|secrets|state)\.json)$', path):
                 continue
             files['skills/' + slug + '/' + rel] = safe(repo, path).read_bytes()
+        for parent in leaf.split('/')[:-1]:
+            if re.fullmatch('[0-9]{2}-[a-z0-9-]+', parent):
+                files.setdefault('skills/' + slug + '/phase.txt', parent.encode())
+                break
     # Keep only the catalog's reviewed entry points when flattening the tree.
     for root in roots:
         for rel in ('start.bat', 'start.ps1', 'start.sh', 'common/catalog.py',
-                    'common/skill_ui.py', 'common/target.py', 'common/phase.py', 'common/workbook.py'):
+                    'common/skill_ui.py', 'common/target.py', 'common/phase.py', 'common/workbook.py', 'common/devops.py'):
             path = root.rstrip('/') + '/' + rel
             if path in paths and root.rstrip('/') + '/common/catalog.py' in paths:
                 key = 'skills/' + rel

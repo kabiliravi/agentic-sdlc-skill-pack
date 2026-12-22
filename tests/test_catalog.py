@@ -168,9 +168,25 @@ class CatalogTests(unittest.TestCase):
         self.assertIn('schedule', self.invoke(folder/'scripts/cli.py',['L','X']))
 
     def test_parent_returns(self):
-        out = self.invoke(ROOT/'common/catalog.py',['A','L','X'])
-        self.assertEqual(out.count('Skills / '+str(len(LEAVES))),2)
+        out = self.invoke(ROOT/'common/catalog.py',['A','A','L','X','X','X'])
+        self.assertEqual(out.count('CLI    sdlc-master-orchestrator'),2)
         self.assertIn('Back to skills',out)
+
+    def test_devops_return(self):
+        target = self.tmp/'devops'
+        script = target/'.agents/skills/common/catalog.py'
+        script.parent.mkdir(parents=True)
+        script.write_text("print('DevOps reached')")
+        self.env['AGENTIC_DEVOPS_ROOT'] = str(target)
+        out = self.invoke(ROOT/'common/catalog.py',['G','D','X','X'])
+        for number in range(8):
+            self.assertIn(f'{number:02}-', out)
+        self.assertIn('DevOps reached', out)
+        self.assertEqual(out.count('Open agentic-devops catalog'), 2)
+        for slug in ('apache-php-cgi-setup','cicd-pipeline-generator','cloud-iac-generator'):
+            self.assertIn('DevOps reached', self.invoke(LEAVES[slug]/'scripts/cli.py',['L','B','X']))
+        self.env['AGENTIC_DEVOPS_ROOT'] = str(BASE)
+        self.assertIn('unavailable', self.invoke(ROOT/'common/catalog.py',['G','D','X','X']))
 
     def test_packaged_catalog(self):
         with contextlib.redirect_stdout(io.StringIO()):
@@ -186,5 +202,6 @@ class CatalogTests(unittest.TestCase):
         root = project/'.agents/skills'
         self.assertEqual(count,len(LEAVES))
         self.assertTrue((root/'start.sh').exists())
-        self.assertEqual(self.invoke(root/'common/catalog.py',['X']).count('CLI    '),count)
+        self.assertIn('Open agentic-devops catalog',self.invoke(root/'common/catalog.py',['G','X','X']))
+        self.assertEqual(self.invoke(root/'common/catalog.py',['TAB']).split('Skills / ')[-1].count('CLI    '),count)
         self.assertIn('Preview',self.invoke(root/'requirements-business-analysis/scripts/cli.py',['L','X']))

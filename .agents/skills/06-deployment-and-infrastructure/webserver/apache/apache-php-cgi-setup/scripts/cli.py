@@ -50,10 +50,16 @@ def main():
     ui = UI(FOLDER.name)
     while True:
         try:
-            key = ui.menu('Apache PHP CGI / '+platform.node(), [
+            menu = [
                 ('D','>','Discover packages and prerequisites'), ('I','>','Preview installer and review changes'),
-                ('T','>','Check Apache config and PHP CGI'), ('P','>','Read workflow and rollback')], root=True)
-            if key == 'P':
+                ('T','>','Check Apache config and PHP CGI'), ('P','>','Read workflow and rollback')]
+            if '--on-target' not in sys.argv:
+                menu.append(('B','>', 'Browse agentic-devops'))
+            key = ui.menu('Apache PHP CGI / '+platform.node(), menu, root=True)
+            if key == 'B':
+                from devops import open_devops
+                open_devops()
+            elif key == 'P':
                 guide(FOLDER)
             elif key == 'D':
                 discover()

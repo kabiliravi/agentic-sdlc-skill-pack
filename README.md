@@ -16,6 +16,18 @@ From PowerShell run the batch launcher.
     .\start.bat
 
 Use Python 3.10+ and a trusted checkout. The direct command is `python -B common/catalog.py`.
+The main menu lists phases 00 through 07, followed by the two standalone tools.
+Tab switches between the phase menu and the full skill list.
+
+Choose **G** for **06-deployment-and-infrastructure**, then **D** to open the
+agentic-devops catalog. Inside a local phase 06 skill, **B** opens the same
+catalog. Press **X** in DevOps to return to the calling menu. Opening the
+catalog runs no setup or deployment.
+
+Keep the trusted agentic-devops checkout next to agentic-sdlc-skill-pack.
+For another location, set AGENTIC_DEVOPS_ROOT to its absolute repository path
+before starting the launcher.
+
 Pick a letter or use arrows and Enter. Page Up and Page Down navigate longer
 catalogs. X returns from a child or exits the parent. All 16 entries have
 launchers. The parent discovers new SKILL.md files whenever a child exits.
