@@ -30,14 +30,29 @@ class TestTools(unittest.TestCase):
     def test_run(self):
         result = subprocess.run([sys.executable, '-B', str(self.leaf / 'scripts/cli.py')],
                                 env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)),
-                                input='H\nP\nB\nX\n', text=True, capture_output=True, check=True)
+                                input='H\nC\nP\nB\nX\n', text=True, capture_output=True, check=True)
         self.assertIn('Local host', result.stdout)
         self.assertIn('Check Git', result.stdout)
+        self.assertIn('git ', result.stdout)
         self.assertNotIn('\033', result.stdout)
         with self.assertRaises(ValueError):
             create.create(*self.args, apply=True)
         with self.assertRaises(ValueError):
             create.create(self.root, 'unsafe', 'text', [], 'skills/../../outside', True)
+
+    def test_category_and_discovery(self):
+        java = create.create(self.root, "java", "Install Java", [], "auto", True)
+        self.assertEqual(java.parent.name, "frameworks")
+        self.assertIn("javac", (java / "scripts/preflight.py").read_text())
+        db = create.create(self.root, "mysql-cluster", "Install MySQL", [], "auto", True)
+        self.assertEqual(db.parent.name, "databases")
+        result = subprocess.run([sys.executable, "-B", str(db / "scripts/cli.py")],
+            env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root), PATH=""),
+            input="H\nP\nB\nX\n", text=True, capture_output=True, check=True)
+        for word in ("mysqld", "missing on PATH", "quorum", "NDB", "InnoDB"):
+            self.assertIn(word, result.stdout)
+        with self.assertRaises(ValueError):
+            create.create(self.root, "unknown", "Check tools", [], "auto")
 
     def test_view(self):
         with patch('pathlib.Path.home', return_value=self.root), patch('tempfile.tempdir', str(self.root)):

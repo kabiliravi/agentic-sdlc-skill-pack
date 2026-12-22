@@ -6,6 +6,7 @@ import shutil
 import tempfile
 from pathlib import Path
 from ui import Jump, UI
+from profiles import resolve
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / 'assets'
@@ -34,6 +35,8 @@ def plan(repo, name, brief, tools, root):
 
 
 def create(repo, name, brief, tools, root, apply=False):
+    root, tools, optional = resolve(name, brief, tools, root)
+    cluster = bool(re.search(r'cluster|replication|multi-node', name + ' ' + brief, re.I))
     dest = plan(repo, name, brief, tools, root)
     if not apply:
         return dest
@@ -43,10 +46,18 @@ def create(repo, name, brief, tools, root, apply=False):
         (stage / 'scripts').mkdir(parents=True)
         (stage / 'references').mkdir()
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
-        source = (ASSETS / 'cli.py').read_text('utf8').replace('__TOOLS__', repr(tools))
+        probe = (ASSETS / 'preflight.py').read_text('utf8')
+        probe = probe.replace('__TOOLS__', repr(tools)).replace('__OPTIONAL__', repr(optional))
+        probe = probe.replace('__CLUSTER__', repr(cluster))
+        compile(probe, 'preflight.py', 'exec')
+        (stage / 'scripts/preflight.py').write_text(probe, encoding='utf8')
+        source = (ASSETS / 'cli.py').read_text('utf8')
         compile(source, 'cli.py', 'exec')
         (stage / 'scripts/cli.py').write_text(source, encoding='utf8')
-        (stage / 'references/plan.md').write_text(brief + '\n', encoding='utf8')
+        review = ('# Setup review\n\n' + brief + '\n\nCheck native package state, versions, running services and existing data before changes.\n')
+        if cluster:
+            review += (ASSETS / 'cluster.md').read_text('utf8')
+        (stage / 'references/plan.md').write_text(review + '\n', encoding='utf8')
         desc = json.dumps('Use for this request in read-only planning mode. ' + brief, ensure_ascii=False)
         (stage / 'SKILL.md').write_text(f"""---
 name: {name}
@@ -55,13 +66,36 @@ description: {desc}
 
 # {name}
 
-Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
-This starter checks local prerequisites and displays the plan. It performs no service changes.
+## When to use
 
-## Verification and rollback
+Review local readiness for {name}.
+
+## Prerequisites
+
+Python 3.10+ and a trusted PATH.
+
+## Inputs to gather
+
+Confirm host, role, target version and intended changes.
+
+## Steps
+
+Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
+Choose H to locate commands and package managers. Review executable paths before C checks
+supported versions. P shows the setup plan even when prerequisites are missing.
+This starter performs no service changes.
+
+## Verification
 
 Confirm the host and executable paths. Never paste secrets in the plan.
+
+## Rollback
+
 Use F to forget local preferences. Remove only this new folder to uninstall after backing up changes.
+
+## Safety notes
+
+Discovery alone cannot establish service health. Require approval before changes.
 """, encoding='utf8')
         for ext in ('sh','ps1','bat'):
             launcher = stage / ('start.' + ext)
@@ -76,15 +110,15 @@ Use F to forget local preferences. Remove only this new folder to uninstall afte
 
 def wizard():
     ui = UI('interactive-cli-skill-creator')
-    fields = [('Local Git checkout','repo',str(Path.cwd())), ('Skill directory','root','.agents/skills'),
+    fields = [('Local Git checkout','repo',str(Path.cwd())), ('Category path or auto','category_root','auto'),
               ('Skill name','name',''), ('Public task description (no secrets)',None,''),
               ('Required executables, space separated','tools','')]
     while True:
         try:
-            actions = [('N','✨','New interactive skill')]
+            actions = [('N','âœ¨','New interactive skill')]
             if 'step' in ui.data:
-                actions.append(('R','🔄','Resume at ' + str(ui.data['step'])))
-            action = ui.menu('CLI skill creator', actions + [('F','🧹','Forget defaults')], root=True)
+                actions.append(('R','ðŸ”„','Resume at ' + str(ui.data['step'])))
+            action = ui.menu('CLI skill creator', actions + [('F','ðŸ§¹','Forget defaults')], root=True)
             if action == 'F':
                 ui.data.clear()
                 ui.state.unlink(missing_ok=True)
@@ -125,12 +159,17 @@ def wizard():
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo')
-    p.add_argument('--root', default='.agents/skills')
+    p.add_argument('--root', default='auto')
+    p.add_argument('--category')
     p.add_argument('--name')
     p.add_argument('--brief')
     p.add_argument('--tools', nargs='*', default=[])
     p.add_argument('--apply', action='store_true')
     args = p.parse_args()
+    if args.category:
+        if args.root != 'auto' or not re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*', args.category):
+            p.error('Use a single lowercase category without --root')
+        args.root = '.agents/skills/' + args.category
     try:
         if args.repo and args.name and args.brief:
             create(args.repo, args.name, args.brief, args.tools, args.root, args.apply)
