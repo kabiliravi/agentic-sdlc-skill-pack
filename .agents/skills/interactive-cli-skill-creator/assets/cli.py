@@ -1,9 +1,14 @@
 """Customize actions here. Keep review and execution separate."""
 from preflight import REQUIRED, discover, versions
 from pathlib import Path
-from runtime import UI, Jump, docker_setup
+from runtime import UI, Jump, open_setup
 
 NAME = Path(__file__).resolve().parents[1].name
+SETUP = {key: skill for key, skill, tools in (
+    ('D', 'docker-setup', {'docker'}),
+    ('J', 'java', {'java', 'javac', 'jar'}),
+    ('Y', 'python', {'python', 'python3', 'pip', 'pip3'}))
+    if NAME != skill and tools.intersection(REQUIRED)}
 
 
 
@@ -18,14 +23,13 @@ def main():
     while True:
         try:
             actions = [('H','🔍','Check host and prerequisites'), ('C','?', 'Check versions on trusted PATH'), ('P','📋','Review plan')]
-            if 'docker' in REQUIRED and NAME != 'docker-setup':
-                actions.append(('D', '>', 'Open local Docker setup CLI'))
+            actions.extend((key, '>', name + ' setup via SSH or locally') for key, name in SETUP.items())
             if ui.data.get('action') in ('C','P','H'):
                 actions.append(('R','🔄','Resume ' + ui.data['action']))
             actions.append(('F','🧹','Forget defaults'))
             action = ui.menu(NAME, actions, root=True)
-            if action == 'D':
-                docker_setup()
+            if action in SETUP:
+                open_setup(SETUP[action])
                 continue
             if action == 'F':
                 ui.data.clear()
@@ -53,6 +57,7 @@ def main():
 
 if __name__ == '__main__':
     try:
-        main()
+        from target import select_target
+        select_target(__file__, main, SETUP, open_setup)
     except (KeyboardInterrupt, EOFError):
         print('\nStopped.')

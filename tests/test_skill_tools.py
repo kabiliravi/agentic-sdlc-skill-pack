@@ -31,9 +31,19 @@ class TestTools(unittest.TestCase):
         leaf = create.create(self.root, 'build-tools', 'Check Docker', ['docker'], 'skills/tools', True)
         result = subprocess.run([sys.executable, '-B', str(leaf/'scripts/cli.py')],
                                 env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root), PATH=''),
-                                input='H\nD\nX\n', text=True, capture_output=True, timeout=10, check=True)
+                                input='L\nH\nD\nX\n', text=True, capture_output=True, timeout=10, check=True)
         self.assertIn('Use D on the intended host', result.stdout)
+        self.assertIn('SSH Linux / Windows', result.stdout)
+        self.assertTrue((leaf/'scripts/target.py').is_file())
+        self.assertTrue((leaf.parents[1]/'common/target.py').is_file())
         self.assertIn('docker-setup sibling unavailable', result.stdout)
+
+    def test_framework_shortcuts(self):
+        leaf = create.create(self.root, 'build-lab', 'Check tools', ['java', 'python3'], 'skills/lab', True)
+        result = subprocess.run([sys.executable, '-B', str(leaf/'scripts/cli.py')],
+                                input='X\n', capture_output=True, text=True, check=True)
+        self.assertIn('[J] Set up java', result.stdout)
+        self.assertIn('[Y] Set up python', result.stdout)
 
     def test_catalog(self):
         parent = self.root / 'skills'
@@ -56,7 +66,7 @@ class TestTools(unittest.TestCase):
     def test_run(self):
         result = subprocess.run([sys.executable, '-B', str(self.leaf / 'scripts/cli.py')],
                                 env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root)),
-                                input='H\nC\nP\nB\nX\n', text=True, capture_output=True, check=True)
+                                input='L\nH\nC\nP\nB\nX\n', text=True, capture_output=True, check=True)
         self.assertIn('Local host', result.stdout)
         self.assertIn('Check Git', result.stdout)
         self.assertIn('git ', result.stdout)
@@ -74,7 +84,7 @@ class TestTools(unittest.TestCase):
         self.assertEqual(db.parent.name, "databases")
         result = subprocess.run([sys.executable, "-B", str(db / "scripts/cli.py")],
             env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root), PATH=""),
-            input="H\nP\nB\nX\n", text=True, capture_output=True, check=True)
+            input="L\nH\nP\nB\nX\n", text=True, capture_output=True, check=True)
         for word in ("mysqld", "missing on PATH", "quorum", "NDB", "InnoDB"):
             self.assertIn(word, result.stdout)
         with self.assertRaises(ValueError):

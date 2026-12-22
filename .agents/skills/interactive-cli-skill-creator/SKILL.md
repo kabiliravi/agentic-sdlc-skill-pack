@@ -15,9 +15,15 @@ description: Turn a plain-language workflow into a complete portable agent skill
 
 Run the skills root start.sh, start.bat or start.ps1 after generation. Verify the new CLI
 opens and X returns to the parent. Use the shared runtime for new actions. Keep scripts/ui.py
-as the standalone copy for exports. For Docker dependencies declare --tools docker.
-D opens docker-setup on the local host when available. Offer comparable handoffs for other
-known prerequisites. Keep logs read-only and test the file picker and terminal restoration.
+and scripts/target.py as standalone copies for exports. Declare dependencies with
+--tools docker java python to offer D, J and Y setup shortcuts as applicable.
+Use the shared target selector for every generated framework. S connects over SSH
+to Linux or Windows, L explicitly selects this machine and X cancels.
+Preserve the Jenkins hostname suggestion, verify the actual target and never
+fall back to a local installation after an SSH failure. Require known host keys.
+Run discovery, installation and verification on the selected host. Test the
+remote bundle with its scripts and plan. Explicitly review any extra files
+before adding them to the transport. Keep secrets, state and logs out of uploads. Keep logs read-only and test the file picker and terminal restoration.
 Retain common files when removing a leaf that shares them with other skills.
 
 ## Required setup behavior

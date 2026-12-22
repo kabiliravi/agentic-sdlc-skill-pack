@@ -37,7 +37,8 @@ def plan(repo, name, brief, tools, root):
 def shared_files(repo, root):
     parts = Path(root).parts
     parent = Path(repo).expanduser().resolve() / Path(*parts[:1 if parts[0] == 'skills' else 2])
-    files = {parent/'common/catalog.py': ASSETS/'catalog.py',
+    files = {parent/'common/target.py': ASSETS/'target.py',
+             parent/'common/catalog.py': ASSETS/'catalog.py',
              parent/'common/skill_ui.py': HERE/'ui.py'}
     for ext in ('sh', 'bat', 'ps1'):
         files[parent/('start.' + ext)] = ASSETS/('parent.' + ext)
@@ -67,6 +68,7 @@ def create(repo, name, brief, tools, root, apply=False):
         (stage / 'scripts').mkdir(parents=True)
         (stage / 'references').mkdir()
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
+        shutil.copyfile(ASSETS / 'target.py', stage / 'scripts/target.py')
         shutil.copyfile(ASSETS / 'runtime.py', stage / 'scripts/runtime.py')
         probe = (ASSETS / 'preflight.py').read_text('utf8')
         probe = probe.replace('__TOOLS__', repr(tools)).replace('__OPTIONAL__', repr(optional))
@@ -80,7 +82,7 @@ def create(repo, name, brief, tools, root, apply=False):
         if cluster:
             review += (ASSETS / 'cluster.md').read_text('utf8')
         (stage / 'references/plan.md').write_text(review + '\n', encoding='utf8')
-        handoff = ('Choose D to open Docker setup on this host.' if 'docker' in tools
+        handoff = ('Choose D for Docker setup on the intended host.' if 'docker' in tools
                    and name != 'docker-setup' else '')
         desc = json.dumps('Use for this request in read-only planning mode. ' + brief, ensure_ascii=False)
         (stage / 'SKILL.md').write_text(f"""---
@@ -105,6 +107,7 @@ Confirm host, role, target version and intended changes.
 ## Steps
 
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
+Choose S for a verified SSH session on Linux or Windows, L for this machine or X to return.
 Choose H to locate commands and package managers. Review executable paths before C checks
 supported versions. P shows the setup plan even when prerequisites are missing.
 This starter performs no service changes. The parent menu discovers this directory
