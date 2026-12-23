@@ -3,6 +3,20 @@
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
+## Resume an interrupted CLI
+
+The catalog highlights the last skill or phase. Select R in the target menu
+to review the previous connection. S also offers the saved SSH host, port
+and login. Press Enter to accept a default or type a replacement. F clears
+the current target. Jenkins host suggestions have separate saved targets.
+
+After connecting, R reopens the last action for review. F in the action
+menu clears saved inputs on that machine. Settings live under
+~/.local/state/skill-cli in the operating system account's home directory.
+Remote actions are saved on the remote machine. Authentication, host
+confirmation and change approvals are requested again. Interrupted writes
+require reconciliation and temporary drafts must be previewed again.
+
 ## Interactive skills catalog
 
 From this checkout in Git Bash run the following commands.

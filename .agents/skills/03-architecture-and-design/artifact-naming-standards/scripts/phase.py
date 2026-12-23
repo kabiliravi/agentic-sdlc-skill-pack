@@ -66,8 +66,9 @@ class Project:
             else:
                 self.gaps.append('Missing ' + name)
 
-    def ask(self, label, default=''):
-        value = self.ui.ask(label, default=default)
+    def ask(self, label, default='', *, manual=False):
+        key = None if manual else 'input:' + label
+        value = self.ui.ask(label, field=key, default=default)
         require(value and value.isprintable(), 'A printable value is required.')
         return value
 
@@ -86,18 +87,20 @@ class Project:
         print('CSV columns:', fields.replace(' ', ','))
         exists = checked(self.root, source).is_file()
         label = 'Project-relative CSV, or - for manual entry' if exists else 'Project-relative CSV, or Enter for manual entry'
-        rel = self.ui.ask(label, default=source if exists else '')
+        key = 'input:csv:' + source
+        rel = self.ui.ask(label, default=self.ui.data.get(key, source if exists else ''))
         if rel == '-':
             rel = ''
         names = fields.split()
         if rel:
             reader = csv.DictReader(io.StringIO(self.read(rel).decode('utf-8-sig')))
+            self.ui.remember(key, rel)
             require(set(names) <= set(reader.fieldnames or []), 'Required CSV columns missing.')
             rows = [tuple((row[n] or '').strip() for n in names) for row in reader]
         else:
             rows = []
             while True:
-                rows.append(tuple(self.ask(name.replace('_', ' ')) for name in names))
+                rows.append(tuple(self.ask(name.replace('_', ' '), manual=True) for name in names))
                 if self.ui.ask('Add another row? Y or Enter to finish').upper() != 'Y':
                     break
         require(rows and all(v and v.isprintable() for row in rows for v in row),
@@ -185,6 +188,9 @@ def launch(entry, title, generate):
     def main():
         ui = UI(folder.name)
         root = workspace(folder)
+        saved = ui.data.get('project')
+        if isinstance(saved, str) and Path(saved).is_absolute() and Path(saved).is_dir():
+            root = Path(saved).resolve()
         pending = None
         while True:
             try:
@@ -193,25 +199,19 @@ def launch(entry, title, generate):
                         ('C', '>', 'Check versions on trusted PATH'), ('P', '>', 'Read full workflow')]
                 if pending:
                     menu.insert(1, ('W', '+', 'Write previewed draft files'))
-                if ui.data.get('action') in ('G','D','C','P','T'):
-                    menu.append(('R', '>', 'Repeat ' + ui.data['action']))
                 menu.append(('F','-', 'Forget last action and preview'))
                 print('Host', platform.node(), '| Project', root or 'Choose a project on this host')
                 if '--on-target' not in sys.argv and (folder/'scripts/devops.py').is_file():
                     menu.append(('B','>', 'Browse agentic-devops'))
-                action = ui.menu(folder.name, menu, root=True)
+                action = ui.workflow(folder.name, menu, transient=('W',))
                 if action == 'B':
                     from devops import open_devops
                     open_devops()
                     continue
                 if action == 'F':
                     pending = None
-                    ui.remember('action', '')
+                    root = workspace(folder)
                     continue
-                if action == 'R':
-                    action = ui.data['action']
-                if action in ('G','D','C','P','T'):
-                    ui.remember('action', action)
                 if action == 'P':
                     guide(folder)
                     continue
@@ -219,11 +219,14 @@ def launch(entry, title, generate):
                     versions()
                     continue
                 if action == 'O' or not root:
-                    raw = ui.ask('Existing project directory on this host')
+                    raw = ui.ask('Existing project directory on this host', default=ui.data.get('project', ''))
                     if not raw:
                         continue
                     path = Path(raw).expanduser().resolve(strict=True)
                     require(path.is_dir(), 'Choose a directory.')
+                    if path != root:
+                        ui.data = {k:v for k,v in ui.data.items() if not k.startswith('input:')}
+                    ui.remember('project', str(path))
                     root, pending = path, None
                     if action == 'O':
                         continue

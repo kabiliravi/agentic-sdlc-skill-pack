@@ -41,9 +41,13 @@ def plan(repo, name, brief, tools, root):
 # Reviewed previous catalog/transport support the same launch API. Reuse them
 # without editing the target checkout. Unknown local modifications still block.
 COMPATIBLE = {
-    'catalog.py': ('ef7ef1c6da710bfb1457a545ea7d307efe020d3f13e9421c7ff11f083092770e',
+    'catalog.py': ('80edda529b2dc49ecf1c01b9f75fb93a587f855b727d2f737823e918ad3ffd84',
+                   '7ec25496d69f22b0d9bc8e3e70903c92c74ecc1b17cc28eff101fc6fff334ac2',
+                   'ef7ef1c6da710bfb1457a545ea7d307efe020d3f13e9421c7ff11f083092770e',
                    '4e6d6a12c9d16f88cb78fdd5151af4841d7800f1432b79d620fd4a8ebe76acaf'),
-    'target.py': ('1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',),
+    'skill_ui.py': ('f10c1fd7540e175ab612b1a29eeee9ca4c9c715e2e0315bdddf451c38783811f',),
+    'target.py': ('c01aea8e29317827327746352bff630314beb5e6c0236bcf53e59ab86649239b',
+                  '1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',),
 }
 
 
@@ -124,6 +128,9 @@ Confirm host, role, target version and intended changes.
 
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
 Choose S for a verified SSH session on Linux or Windows, L for this machine or X to return.
+R reviews the previous target and editable SSH defaults. F clears that target.
+Inside the skill R resumes the last action and F clears saved inputs. Approvals
+and passwords must be entered again.
 Choose H to locate commands and package managers. Review executable paths before C checks
 supported versions. P shows the setup plan even when prerequisites are missing.
 This starter performs no service changes. The parent menu discovers this directory

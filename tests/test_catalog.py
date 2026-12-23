@@ -167,6 +167,17 @@ class CatalogTests(unittest.TestCase):
         shutil.copytree(LEAVES['roadmap-gantt-budget'],folder)
         self.assertIn('schedule', self.invoke(folder/'scripts/cli.py',['L','X']))
 
+    def test_resume_project_after_exit(self):
+        slug = 'requirements-business-analysis'
+        script = LEAVES[slug]/'scripts/cli.py'
+        project = self.project(slug)
+        self.invoke(script, ['L','O',str(project),'G'])
+        out = self.invoke(script, ['R','X'])
+        self.assertIn('Resume G', out)
+        self.assertIn(str(project), out)
+        self.invoke(script, ['L','F','X'])
+        self.assertNotIn('Resume G', self.invoke(script, ['L','X']))
+
     def test_parent_returns(self):
         out = self.invoke(ROOT/'common/catalog.py',['A','A','L','X','X','X'])
         self.assertEqual(out.count('CLI    sdlc-master-orchestrator'),2)

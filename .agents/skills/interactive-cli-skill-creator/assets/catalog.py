@@ -103,6 +103,7 @@ def main():
     group = ''
     flat = False
     positions = {}
+    state = ui.Defaults('catalog-' + ROOT.parent.parent.name.lower())
     while True:
         folders = catalog()
         if not folders:
@@ -128,7 +129,13 @@ def main():
             items = [(label(p, (phase(p) + '  ') if phase(p) else ''), p) for p in folders]
             toggle = 'Tab Phases' if groups else ''
         view = (group, flat)
-        cursor = min(positions.get(view, 0), len(items)-1)
+        field = group or ('all' if flat else 'root')
+        def identifier(item):
+            return item.name if isinstance(item, Path) else item or 'agentic-devops'
+        if view not in positions:
+            positions[view] = next((i for i, (_, item) in enumerate(items)
+                                    if identifier(item) == state.data.get(field)), 0)
+        cursor = min(positions[view], len(items)-1)
         try:
             with ui.screen():
                 action = None
@@ -145,6 +152,7 @@ def main():
                 ui.view_logs([p.name for p in groups.get(group, folders)])
             else:
                 selected = items[cursor][1]
+                state.remember(field, identifier(selected))
                 if selected is None:
                     from devops import open_devops
                     open_devops()

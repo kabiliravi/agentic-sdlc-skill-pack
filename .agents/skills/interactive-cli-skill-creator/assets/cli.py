@@ -24,20 +24,10 @@ def main():
         try:
             actions = [('H','🔍','Check host and prerequisites'), ('C','?', 'Check versions on trusted PATH'), ('P','📋','Review plan')]
             actions.extend((key, '>', name + ' setup via SSH or locally') for key, name in SETUP.items())
-            if ui.data.get('action') in ('C','P','H'):
-                actions.append(('R','🔄','Resume ' + ui.data['action']))
-            actions.append(('F','🧹','Forget defaults'))
-            action = ui.menu(NAME, actions, root=True)
+            action = ui.workflow(NAME, actions)
             if action in SETUP:
                 open_setup(SETUP[action])
                 continue
-            if action == 'F':
-                ui.data.clear()
-                ui.state.unlink(missing_ok=True)
-                continue
-            if action == 'R':
-                action = ui.data['action']
-            ui.remember('action', action)
             if action == 'C':
                 versions()
                 ui.event('version_check')

@@ -18,11 +18,11 @@ def review(ui):
     if platform.system() != 'Linux' or not shutil.which('bash'):
         print('Choose a supported Linux host with Bash via S.')
         return
-    version = ui.ask('PHP version X.Y or latest', default='latest')
+    version = ui.ask('PHP version X.Y or latest', field='php_version', default='latest')
     if not re.fullmatch(r'latest|[0-9]+\.[0-9]+',version):
         print('Invalid version.')
         return
-    extensions = ui.ask('Extensions', default='mbstring xml curl zip').split()
+    extensions = ui.ask('Extensions', field='extensions', default='mbstring xml curl zip').split()
     if not extensions or not all(re.fullmatch('[a-z][a-z0-9-]*', ext) for ext in extensions):
         print('Only simple extension names are supported.')
         return
@@ -55,7 +55,7 @@ def main():
                 ('T','>','Check Apache config and PHP CGI'), ('P','>','Read workflow and rollback')]
             if '--on-target' not in sys.argv:
                 menu.append(('B','>', 'Browse agentic-devops'))
-            key = ui.menu('Apache PHP CGI / '+platform.node(), menu, root=True)
+            key = ui.workflow('Apache PHP CGI / '+platform.node(), menu)
             if key == 'B':
                 from devops import open_devops
                 open_devops()

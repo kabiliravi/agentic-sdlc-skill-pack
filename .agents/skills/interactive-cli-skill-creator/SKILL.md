@@ -11,6 +11,18 @@ description: Turn a plain-language workflow into a complete portable agent skill
 4. Check current vendor documentation, mock external operations and run tests and launchers where available. Check interruption and repeat runs. Validate frontmatter and the repository rules. Report tested commands, limitations and Git Bash commands rooted at the target checkout. Do not publish or mutate live systems during development. For packaging invoke skill-plugin-release.
 5. To undo generation, verify the new files are unchanged or backed up and obtain confirmation before removing only the new leaf. Never reset a checkout.
 
+## Resume after interruption
+
+Use the bundled target selector and UI.workflow for root actions. Save the
+last action before dispatch. R reopens a review and F clears the current
+defaults. Pass temporary export or write actions through transient so they
+cannot resume without a fresh preview. Keep pending checks ahead of replay.
+Use ui.ask with an explicit field for editable nonsecret settings. Scope them
+by skill, project and action where needed. Save validated paths and identifiers
+before the next prompt. Never persist passwords, tokens, confirmations,
+sensitive project text or raw command output. Preserve SSH host verification.
+Test partial input, process restart, changed endpoints, reset and cancellation.
+
 ## Parent menu and logs
 
 Run the skills root start.sh, start.bat or start.ps1 after generation. Verify the new CLI
