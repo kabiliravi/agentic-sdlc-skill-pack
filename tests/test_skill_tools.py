@@ -47,9 +47,11 @@ class TestTools(unittest.TestCase):
 
     def test_catalog(self):
         parent = self.root / 'skills'
-        for path in ['start.sh', 'start.bat', 'start.ps1', 'common/skill_ui.py']:
+        for path in ['start.sh', 'start.bat', 'start.ps1', 'common/skill_ui.py', 'common/skill_vault.py']:
             self.assertTrue((parent/path).is_file())
         create.create(self.root, 'another-cli', 'Check Git', ['git'], 'skills/other', True)
+        self.assertEqual((parent/'common/skill_vault.py').read_bytes(),
+                         (parent/'other/another-cli/scripts/skill_vault.py').read_bytes())
         cmd = [sys.executable, '-B', str(parent/'common/catalog.py')]
         result = subprocess.run(cmd, input='A\nX\n', capture_output=True, text=True,
                                 timeout=10, check=True, env=dict(os.environ,

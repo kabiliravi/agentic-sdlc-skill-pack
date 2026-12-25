@@ -19,7 +19,7 @@ defaults. Pass temporary export or write actions through transient so they
 cannot resume without a fresh preview. Keep pending checks ahead of replay.
 Use ui.ask with an explicit field for editable nonsecret settings. Scope them
 by skill, project and action where needed. Save validated paths and identifiers
-before the next prompt. Never persist passwords, tokens, confirmations,
+before the next prompt. Use the bundled skill_vault.Vault for optional encrypted logins as described in references/interaction.md. Never put passwords or tokens in resume data or logs. Never persist confirmations,
 sensitive project text or raw command output. Preserve SSH host verification.
 Test partial input, process restart, changed endpoints, reset and cancellation.
 

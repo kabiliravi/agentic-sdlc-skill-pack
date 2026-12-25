@@ -55,6 +55,7 @@ def shared_files(repo, root):
     parts = Path(root).parts
     parent = Path(repo).expanduser().resolve() / Path(*parts[:1 if parts[0] == 'skills' else 2])
     files = {parent/'common/target.py': ASSETS/'target.py',
+             parent/'common/skill_vault.py': HERE/'skill_vault.py',
              parent/'common/catalog.py': ASSETS/'catalog.py',
              parent/'common/skill_ui.py': HERE/'ui.py'}
     for ext in ('sh', 'bat', 'ps1'):
@@ -88,6 +89,7 @@ def create(repo, name, brief, tools, root, apply=False):
         (stage / 'scripts').mkdir(parents=True)
         (stage / 'references').mkdir()
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
+        shutil.copyfile(HERE / 'skill_vault.py', stage / 'scripts/skill_vault.py')
         shutil.copyfile(ASSETS / 'target.py', stage / 'scripts/target.py')
         shutil.copyfile(ASSETS / 'runtime.py', stage / 'scripts/runtime.py')
         probe = (ASSETS / 'preflight.py').read_text('utf8')
@@ -129,8 +131,11 @@ Confirm host, role, target version and intended changes.
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
 Choose S for a verified SSH session on Linux or Windows, L for this machine or X to return.
 R reviews the previous target and editable SSH defaults. F clears that target.
-Inside the skill R resumes the last action and F clears saved inputs. Approvals
-and passwords must be entered again.
+Inside the skill R resumes the last action and F clears saved inputs. Always renew approvals.
+For service logins use the bundled skill_vault.Vault with the exact target. Call choose()
+before hidden entry and verified() only after authenticated success. SAVE opts in.
+U reuses, N replaces, O enters once and F forgets at the credential prompt.
+Never store tokens in defaults or logs. SSH and sudo handle their own prompts.
 Choose H to locate commands and package managers. Review executable paths before C checks
 supported versions. P shows the setup plan even when prerequisites are missing.
 This starter performs no service changes. The parent menu discovers this directory

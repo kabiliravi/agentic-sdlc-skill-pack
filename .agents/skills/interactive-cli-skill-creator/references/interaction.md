@@ -4,7 +4,7 @@
 
 - Provide start.bat, start.ps1 and start.sh plus a direct Python command. Detect OS and local hostname automatically. Use the existing terminal and degrade to plain text for redirected I/O. Show concise errors with cause, next step and a retry prompt.
 - Use UI.workflow at the root and UI.menu for nested menus with emoji, aligned [letter] shortcuts and color. Put task actions first, then trace and API where applicable, logs, previous step, connected service, home and exit last. Use X for exit, Z or Ctrl+G for logs, Esc or Ctrl+K for back, Ctrl+O for service, Ctrl+U for home, Ctrl+R for API. Avoid digit shortcuts. Register ui.api and handle Jump at each level. Restore interrupted input after viewing logs. For redirected prompts support /back, /home, /logs, /service and /api.
-- Use ui.ask with explicit safe field names scoped by target and action. Offer editable defaults and R to resume, F to clear. Persist only approved nonsecret values and step identifiers. Pass secret=True without a field or default. Allow validated SSH login names, host and port as editable private defaults scoped to the skill and Jenkins hint. Save each field before advancing. Reset the account when the endpoint changes. Never persist authentication secrets, tokens, SSH keys, approvals, raw responses or sensitive free text. Reauthenticate after reconnect. Mark writes pending before sending. After interruption reconcile remote state before offering a retry.
+- Use ui.ask with explicit safe field names scoped by target and action. Offer editable defaults and R to resume, F to clear. Persist only approved nonsecret values and step identifiers. Pass secret=True without a field or default. Allow validated SSH login names, host and port as editable private defaults scoped to the skill and Jenkins hint. Save each field before advancing. Reset the account when the endpoint changes. Keep authentication secrets and tokens out of resume data. Never persist SSH keys, approvals, raw responses or sensitive free text. Reauthenticate after reconnect. Mark writes pending before sending. After interruption reconcile remote state before offering a retry.
 - Log only static event codes in a private temporary directory. Keep logs outside Git. If adding a repo-local fallback, ignore its exact path. Test viewer borders, scrollbar, arrows, page keys, horizontal scrolling, Tab for next hit, / for partial search, C for case, R for regex, separate line and match highlighting, invalid regex and return to caller. Logs are strictly read-only. Never offer deletion.
 - Use the shared common/skill_ui.py, timestamped private log files and a single titled viewport. Z opens the newest log. F inside the viewer lists skill/file paths. N/C/M sort by name, creation or modification time. A/D select ascending or descending. Enter opens one file and Q or Esc returns. Use black text on cyan shortcut backgrounds and a distinct key strip.
 - Keep the catalog dynamic. Discover SKILL.md recursively, run trusted child launchers as separate processes, show guides for other leaves and restore the selected parent row after exit. Preserve a standalone UI fallback for exports. When a dependency has a setup CLI, offer it explicitly on the correct host. Never auto-install dependencies or pass credentials between skills. Use concise sanitized tracing and no secret or raw request logging.
@@ -16,4 +16,38 @@
 - For remote setup use SSH with host key checking and detect remote OS. Allow OpenSSH to ask for fingerprint confirmation only on the first interactive OS probe. Reject changed keys, use strict checks for subsequent commands and restore Windows console modes even on SSH failure. Prompt for admin identity or sudo only for privileged operations. Explain optional key storage and never silently change login policy. Offer manual instructions for unsupported hosts.
 - Inspect real job, repository or configuration requirements and compare with installed versions. Report missing, inactive, active and unknown separately. Offer all or selected installs, show scope and restart impact, recheck and verify. If detection is partial, offer a source scan and manual review. Test trusted executables with reviewed harmless arguments on the correct agent. Never run commands copied from logs or untrusted input.
 - Show target, scope, impact, costs, backup, tested restoration and rollback limits before explicit confirmation of production or destructive writes. Use argument arrays, least privilege, bounded timeouts and no blind retries. Verify changes via readback. For builds distinguish queued, running and final results.
-- Test cancellation at each prompt, stale sessions, unsupported OS, denied permission, offline mode, partial success, duplicate submissions, sanitization and no secret persistence. Include an end-to-end disposable example.
+- Test cancellation at each prompt, stale sessions, unsupported OS, denied permission, offline mode, partial success, duplicate submissions, sanitization and no plaintext secret persistence. Include an end-to-end disposable example.
+
+## Encrypted login
+
+After a successful supported login, type SAVE to remember the account and token
+for that service and target. Press Enter to skip. On later logins, choose U
+(or Enter) to reuse, N to replace after verification, O for one session, or
+F then FORGET to delete the local copy. Clearing resume data is separate.
+For Git checkout tokens, Jenkins verifies credential creation. Run a checkout
+to confirm repository access.
+
+The CLI stores encrypted records under ~/.local/state/skill-cli-vault using
+Windows user DPAPI or Linux systemd-creds --user. Without a working backend
+it cannot save. Set SKILL_NO_VAULT=1 for one-time entry. Only save on trusted
+accounts, since processes running as that user can decrypt records.
+Verify the endpoint before reuse, especially when forwarding a local port.
+Remote Jenkins HTTP requires one-time entry. Use HTTPS or a verified SSH tunnel.
+Native SSH, sudo, provisioning passwords and external CLI logins remain separate.
+
+### Implement a service login
+
+For each reusable password or API token, validate the trusted endpoint first.
+Use a stable purpose and scope including the exact URL, tenant and repository.
+Skip vault calls for insecure transport. Do not capture OS prompts, key material,
+new installation passwords, approvals or one-time codes.
+
+    from skill_vault import Vault
+    vault = Vault("Service API login", [url, tenant, repo], ui.ask)
+    account, token = vault.choose() or (
+        ui.ask("Account"), ui.ask("API token", secret=True))
+    client = authenticate_and_verify(url, account, token)
+    vault.verified(account, token)
+
+Make authentication raise on failure or anonymous access before verified runs.
+Test failed replacement, scope isolation, forget and unavailable encryption.
