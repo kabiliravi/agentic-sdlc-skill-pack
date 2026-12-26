@@ -136,7 +136,9 @@ Inside the skill R resumes the last action and F clears saved inputs. Always ren
 For service logins use the bundled skill_vault.Vault with the exact target. Call choose()
 before hidden entry and verified() only after authenticated success. SAVE opts in.
 U reuses, N replaces, O enters once and F forgets at the credential prompt.
-Never store tokens in defaults or logs. SSH and sudo handle their own prompts.
+Use OS-managed protection outside the repository. Never store tokens or encryption keys in Git.
+Require HTTPS or a verified tunnel by default. For explicitly supported HTTP exceptions,
+warn and obtain fresh session consent before accessing saved credentials. Never save approvals. SSH and sudo handle their own prompts.
 Choose H to locate commands and package managers. Review executable paths before C checks
 supported versions. P shows the setup plan even when prerequisites are missing.
 This starter performs no service changes. The parent menu discovers this directory
