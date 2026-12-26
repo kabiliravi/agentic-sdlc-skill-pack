@@ -1,0 +1,22 @@
+[
+  [
+    "Jira ADO backlog",
+    "jira-ado-backlog-sync"
+  ],
+  [
+    "Apache PHP CGI",
+    "apache-php-cgi-setup"
+  ],
+  [
+    "Gantt budget",
+    "roadmap-gantt-budget"
+  ],
+  [
+    "skill plugin release",
+    "skill-plugin-release"
+  ],
+  [
+    "requirements business analysis",
+    "requirements-business-analysis"
+  ]
+]

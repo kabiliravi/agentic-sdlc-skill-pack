@@ -26,3 +26,12 @@ enterprise:
     labor_loaded_monthly_rates: {} # role -> verified rate
     cloud_unit_rates: {} # SKU+region -> rate, currency, effective date
     licenses: []
+
+ai_governance:
+  default_external_sharing: denied
+  require_classification_review: true
+  require_private_network_review: true
+  require_human_approval_before_actions: true
+  log_prompt_bodies: false
+  embedding_change_requires_reindex: true
+  minimum_example_hit_rate_at_4: 0.8

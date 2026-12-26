@@ -13,3 +13,10 @@
 **Release:** "Use `cicd-pipeline-generator` for GitHub Actions with approval gates, supply-chain checks, test reports, IaC checks and canary rollback."
 
 **Approval:** "Review the dry-run manifest and execute only the named approved action, keeping all other external writes disabled."
+
+## Local retrieval exercise
+
+From the repository root run `python .agents/skills/common/enterprise_ai.py evaluate`.
+Then run `python .agents/skills/common/enterprise_ai.py search "backlog dependencies"`.
+Compare the first two source IDs to the task. Choose @ in the catalog and use the
+retrieval option to review the context before sharing. Keep project approvals in your own workspace.

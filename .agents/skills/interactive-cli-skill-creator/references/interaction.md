@@ -73,8 +73,8 @@ Press @ in the catalog or a skill menu. Use /ai at a nonsecret shared UI text
 prompt. For direct use run python scripts/skill_ai.py inside the skill directory.
 Normal workflows require no provider packages or AI credentials.
 
-1. Choose O OpenAI, C Claude, G Gemini, Q Groq, H GitHub Copilot or A Google
-   Antigravity. Use an API account with model access. Select a model ID available
+1. Choose O OpenAI, C Claude, G Gemini, Q Groq, H GitHub Copilot, A Google Antigravity,
+   Z Azure OpenAI, F Microsoft Foundry, V Vertex express, L local, T CrewAI or M AutoGen. Use an API account with model access. Select a model ID available
    to you. Copilot needs a fine-grained token with Copilot Requests permission
    and the Copilot runtime. Antigravity uses a Gemini API key. SDK support varies
    by platform. Use Python 3.12 for the widest compatibility.
@@ -85,10 +85,10 @@ Normal workflows require no provider packages or AI credentials.
    After a successful call SAVE offers encrypted reuse through the OS vault.
    U reuses, N replaces, O uses a one-time token and F forgets the saved entry.
 3. H troubleshoots a typed question with optional pasted diagnostic lines.
-   C proposes a script change or skill customization. Choose a numbered file or
+   R retrieves relevant guide excerpts. C proposes a script change or skill customization. Choose a numbered file or
    skip it. Review the preview including any prior exchange. Redaction is best
    effort. Never send credentials, private data or proprietary code without permission.
-   SEND submits one request to the chosen provider and may incur charges.
+   SEND approves a provider workflow. Agent teams can incur charges for multiple calls.
 4. DRAFT saves a customization response as Markdown under ~/.local/share/skill-cli-ai/drafts.
    Review changes on a branch, test locally and revert the branch if needed.
    Suggestions do not execute commands or modify source files. X returns to the skill.

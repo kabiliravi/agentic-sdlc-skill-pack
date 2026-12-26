@@ -74,3 +74,11 @@ Use the bundled skill_ai.help_session with a trusted skill slug. Follow the
 provider, token, disclosure and review workflow in references/interaction.md.
 Keep the dependency optional and test cancellation, masking and provider failures.
 Never execute model responses, upload logs automatically or pass credentials in prompts.
+
+## Enterprise guide delivery
+
+Use the generated README as the only instructional wiki source. Add the six domain steps and one
+review checkpoint to docs/workflows.json when working inside a platform catalog. Regenerate
+the editable diagram and PNG, embed them in the README, and run the retrieval and wiki tests.
+Keep R available for cited answers. Configure private providers and external integrations only
+for an authorized target. Use offline checks during development.

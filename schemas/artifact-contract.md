@@ -24,3 +24,10 @@ A source reference should be a path+section or authenticated record ID; do not c
 ## Workflow ownership
 
 Requirement baseline -> sizing plan/WBS -> CAP/EPIC/STORY backlog -> tracker import -> detailed design -> repos -> code/IaC/tests -> pipelines -> go-live/hypercare. Iterate and version a baseline when change requests are approved; never silently regenerate and destroy prior work.
+
+## AI review records
+
+For a retrieval release record corpus revision, owner, classification, embedding model and dimensions,
+chunk size, overlap, ranker, k, evaluation set version, hit rate, MRR, latency and reviewer decision.
+Track source IDs for claims. Never put raw tokens or private prompts in the manifest.
+An evaluation record measures retrieval. Answer correctness needs a separate human review.

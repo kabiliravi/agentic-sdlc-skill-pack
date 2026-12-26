@@ -1,6 +1,8 @@
 # Agentic SDLC Skill Pack — Copilot / Codex / Claude
 <!-- Version: 1.0.0 | License: GPL-3.0-only | Author: Nasim Kabiliravi <kabiliravi@gmail.com> | Website: http://kabiliravi.com | LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/ -->
 
+[Browse illustrated workflows](#illustrated-skill-catalog) | [Enterprise AI and RAG lab](docs/README.md)
+
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
 ## Resume an interrupted CLI
@@ -111,7 +113,7 @@ after updating either copy.
 
 ## Install
 
-The source keeps its phase folders. The release flattens every skill, including deeply nested ones, into skills/<name>/SKILL.md. Extract the ZIP from build/ into a separate directory and follow INSTALL.md. Use Python 3.10+ from the extracted folder. Preview first, then repeat with --apply.
+The source keeps its phase folders. The release flattens every skill, including deeply nested ones, into `skills/<name>/SKILL.md`. Extract the ZIP from build/ into a separate directory and follow INSTALL.md. Use Python 3.10+ from the extracted folder. Preview first, then repeat with --apply.
 
     python install.py codex "/path/to/project" --samples
     python install.py codex "/path/to/project" --samples --apply
@@ -168,9 +170,9 @@ The user controls access and approvals. ALM issue hierarchies, providers' resour
 
 ## Current primary references
 
-- https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
-- https://developers.openai.com/api/docs/guides/tools-skills
-- https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+- <https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills>
+- <https://developers.openai.com/api/docs/guides/tools-skills>
+- <https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview>
 
 ## Encrypted login
 
@@ -204,8 +206,8 @@ Press @ in the catalog or a skill menu. Use /ai at a nonsecret shared UI text
 prompt. For direct use run python scripts/skill_ai.py inside the skill directory.
 Normal workflows require no provider packages or AI credentials.
 
-1. Choose O OpenAI, C Claude, G Gemini, Q Groq, H GitHub Copilot or A Google
-   Antigravity. Use an API account with model access. Select a model ID available
+1. Choose O OpenAI, C Claude, G Gemini, Q Groq, H GitHub Copilot, A Google Antigravity,
+   Z Azure OpenAI, F Microsoft Foundry, V Vertex express, L local, T CrewAI or M AutoGen. Use an API account with model access. Select a model ID available
    to you. Copilot needs a fine-grained token with Copilot Requests permission
    and the Copilot runtime. Antigravity uses a Gemini API key. SDK support varies
    by platform. Use Python 3.12 for the widest compatibility.
@@ -216,12 +218,39 @@ Normal workflows require no provider packages or AI credentials.
    After a successful call SAVE offers encrypted reuse through the OS vault.
    U reuses, N replaces, O uses a one-time token and F forgets the saved entry.
 3. H troubleshoots a typed question with optional pasted diagnostic lines.
-   C proposes a script change or skill customization. Choose a numbered file or
+   R retrieves relevant guide excerpts. C proposes a script change or skill customization. Choose a numbered file or
    skip it. Review the preview including any prior exchange. Redaction is best
    effort. Never send credentials, private data or proprietary code without permission.
-   SEND submits one request to the chosen provider and may incur charges.
+   SEND approves a provider workflow. Agent teams can incur charges for multiple calls.
 4. DRAFT saves a customization response as Markdown under ~/.local/share/skill-cli-ai/drafts.
    Review changes on a branch, test locally and revert the branch if needed.
    Suggestions do not execute commands or modify source files. X returns to the skill.
    To uninstall, remove only the provider environment you installed after verifying its
    path. Forget tokens separately in the provider prompt and revoke them at the issuer.
+
+## Illustrated skill catalog
+
+[Enterprise AI lab and interview map](docs/README.md) | [Editable platform diagrams](docs/diagrams/platform.drawio) | [Wiki navigation](https://github.com/kabiliravi/agentic-sdlc-skill-pack/wiki)
+
+![Hybrid retrieval across this catalog](docs/diagrams/retrieval.png)
+
+Open a guide to see its workflow, operator decisions and practice question. The wiki links directly to these same guides. Each skill includes a PNG and its editable draw.io source.
+
+| Category | Guide | Workflow |
+| --- | --- | --- |
+| 00-orchestration | [Build a source manifest](.agents/skills/00-orchestration/sdlc-master-orchestrator/README.md) | [PNG](.agents/skills/00-orchestration/sdlc-master-orchestrator/assets/workflow.png) / [draw.io](.agents/skills/00-orchestration/sdlc-master-orchestrator/assets/workflow.drawio) |
+| 01-requirements-analysis | [Requirements traceability](.agents/skills/01-requirements-analysis/requirements-business-analysis/README.md) | [PNG](.agents/skills/01-requirements-analysis/requirements-business-analysis/assets/workflow.png) / [draw.io](.agents/skills/01-requirements-analysis/requirements-business-analysis/assets/workflow.drawio) |
+| 02-planning-and-backlog | [Backlog construction](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/README.md) | [PNG](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/assets/workflow.drawio) |
+| 02-planning-and-backlog | [Tracker import preview](.agents/skills/02-planning-and-backlog/jira-ado-backlog-sync/README.md) | [PNG](.agents/skills/02-planning-and-backlog/jira-ado-backlog-sync/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/jira-ado-backlog-sync/assets/workflow.drawio) |
+| 02-planning-and-backlog | [Schedule and budget modeling](.agents/skills/02-planning-and-backlog/roadmap-gantt-budget/README.md) | [PNG](.agents/skills/02-planning-and-backlog/roadmap-gantt-budget/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/roadmap-gantt-budget/assets/workflow.drawio) |
+| 03-architecture-and-design | [Component relationships](.agents/skills/03-architecture-and-design/architecture-detailed-design/README.md) | [PNG](.agents/skills/03-architecture-and-design/architecture-detailed-design/assets/workflow.png) / [draw.io](.agents/skills/03-architecture-and-design/architecture-detailed-design/assets/workflow.drawio) |
+| 03-architecture-and-design | [Naming registry](.agents/skills/03-architecture-and-design/artifact-naming-standards/README.md) | [PNG](.agents/skills/03-architecture-and-design/artifact-naming-standards/assets/workflow.png) / [draw.io](.agents/skills/03-architecture-and-design/artifact-naming-standards/assets/workflow.drawio) |
+| 04-development | [Decision rules and tests](.agents/skills/04-development/application-code-unit-tests/README.md) | [PNG](.agents/skills/04-development/application-code-unit-tests/assets/workflow.png) / [draw.io](.agents/skills/04-development/application-code-unit-tests/assets/workflow.drawio) |
+| 04-development | [Repository topology](.agents/skills/04-development/repo-topology-bootstrap/README.md) | [PNG](.agents/skills/04-development/repo-topology-bootstrap/assets/workflow.png) / [draw.io](.agents/skills/04-development/repo-topology-bootstrap/assets/workflow.drawio) |
+| 05-testing | [API contract test generation](.agents/skills/05-testing/api-system-test-generator/README.md) | [PNG](.agents/skills/05-testing/api-system-test-generator/assets/workflow.png) / [draw.io](.agents/skills/05-testing/api-system-test-generator/assets/workflow.drawio) |
+| 06-deployment-and-infrastructure | [Pipeline generation](.agents/skills/06-deployment-and-infrastructure/cicd-pipeline-generator/README.md) | [PNG](.agents/skills/06-deployment-and-infrastructure/cicd-pipeline-generator/assets/workflow.png) / [draw.io](.agents/skills/06-deployment-and-infrastructure/cicd-pipeline-generator/assets/workflow.drawio) |
+| 06-deployment-and-infrastructure | [Cloud IaC generation](.agents/skills/06-deployment-and-infrastructure/cloud-iac-generator/README.md) | [PNG](.agents/skills/06-deployment-and-infrastructure/cloud-iac-generator/assets/workflow.png) / [draw.io](.agents/skills/06-deployment-and-infrastructure/cloud-iac-generator/assets/workflow.drawio) |
+| apache | [Apache CGI readiness](.agents/skills/06-deployment-and-infrastructure/webserver/apache/apache-php-cgi-setup/README.md) | [PNG](.agents/skills/06-deployment-and-infrastructure/webserver/apache/apache-php-cgi-setup/assets/workflow.png) / [draw.io](.agents/skills/06-deployment-and-infrastructure/webserver/apache/apache-php-cgi-setup/assets/workflow.drawio) |
+| 07-documentation-and-publishing | [Artifact publication review](.agents/skills/07-documentation-and-publishing/artifact-publisher/README.md) | [PNG](.agents/skills/07-documentation-and-publishing/artifact-publisher/assets/workflow.png) / [draw.io](.agents/skills/07-documentation-and-publishing/artifact-publisher/assets/workflow.drawio) |
+| skills | [Create a standalone skill](.agents/skills/interactive-cli-skill-creator/README.md) | [PNG](.agents/skills/interactive-cli-skill-creator/assets/workflow.png) / [draw.io](.agents/skills/interactive-cli-skill-creator/assets/workflow.drawio) |
+| skills | [Package a skill catalog](.agents/skills/skill-plugin-release/README.md) | [PNG](.agents/skills/skill-plugin-release/assets/workflow.png) / [draw.io](.agents/skills/skill-plugin-release/assets/workflow.drawio) |

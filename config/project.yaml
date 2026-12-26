@@ -49,3 +49,10 @@ execution:
   dry_run: true
   require_approval_for_external_writes: true
   require_approval_for_production: true
+
+ai_project:
+  approved_corpus: null
+  model_deployment: null
+  retrieval_owner: null
+  evaluation_dataset: .agents/skills/common/retrieval_cases.json
+  release_decision: pending

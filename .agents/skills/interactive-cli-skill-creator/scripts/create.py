@@ -60,6 +60,7 @@ def shared_files(repo, root):
     parts = Path(root).parts
     parent = Path(repo).expanduser().resolve() / Path(*parts[:1 if parts[0] == 'skills' else 2])
     files = {parent/'common/target.py': ASSETS/'target.py',
+             parent/'common/enterprise_ai.py': HERE/'enterprise_ai.py',
              parent/'common/skill_ai.py': HERE/'skill_ai.py',
              parent/'common/skill_vault.py': HERE/'skill_vault.py',
              parent/'common/catalog.py': ASSETS/'catalog.py',
@@ -93,8 +94,10 @@ def create(repo, name, brief, tools, root, apply=False):
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         stage = Path(temp) / name
         (stage / 'scripts').mkdir(parents=True)
+        (stage / 'README.md').write_text(f"# {name}\n\n[Skill guide](SKILL.md) | [Plan](references/plan.md)\n\nRun the launcher, choose a target and press @ for optional AI help.\n", encoding="utf8")
         (stage / 'references').mkdir()
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
+        shutil.copyfile(HERE / 'enterprise_ai.py', stage / 'scripts/enterprise_ai.py')
         shutil.copyfile(HERE / 'skill_ai.py', stage / 'scripts/skill_ai.py')
         shutil.copyfile(HERE / 'skill_vault.py', stage / 'scripts/skill_vault.py')
         shutil.copyfile(ASSETS / 'target.py', stage / 'scripts/target.py')

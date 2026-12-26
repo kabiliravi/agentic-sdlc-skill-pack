@@ -1,0 +1,329 @@
+{
+  "platform": [
+    "retrieval",
+    "langchain",
+    "langgraph",
+    "crew",
+    "autogen",
+    "mcp",
+    "gateway",
+    "azure",
+    "observability",
+    "events",
+    "security",
+    "search",
+    "integration",
+    "lifecycle",
+    "delivery"
+  ],
+  "retrieval": [
+    "Hybrid document retrieval",
+    "Choose approved skill guides",
+    "Clean and split with overlap",
+    "Embed and index chunks",
+    "Rank words and vectors",
+    "Fuse ranks and bound context",
+    "Show sources or abstain",
+    "Which document correctly answers a rare credential error, and how does overlap affect duplicate results?"
+  ],
+  "langchain": [
+    "LangChain request lifecycle",
+    "Choose provider and model",
+    "Open protected token prompt",
+    "Select question and evidence",
+    "Review exact message",
+    "Approve SEND and invoke model",
+    "Check claims against sources",
+    "What changes if the provider returns a rate limit or the credential expires?"
+  ],
+  "langgraph": [
+    "LangGraph retrieval state",
+    "START with question",
+    "Retrieve ranked rows",
+    "Record source identifiers",
+    "Assemble bounded evidence",
+    "Ground prompt or abstain",
+    "END before model approval",
+    "Which graph state is safe to persist, and which values must stay out of checkpoints?"
+  ],
+  "crew": [
+    "CrewAI review team",
+    "Supply approved evidence",
+    "Assign analyst role",
+    "Draft an evidence report",
+    "Pass draft to reviewer",
+    "Check citations and gaps",
+    "Return for human review",
+    "How would you cap cost and prevent two agents from reinforcing the same unsupported claim?"
+  ],
+  "autogen": [
+    "AutoGen conversation",
+    "Receive bounded context",
+    "Schedule investigator",
+    "Propose an explanation",
+    "Schedule critical reviewer",
+    "Stop after two turns",
+    "Review disputed claims",
+    "What prevents a conversation from running indefinitely or executing untrusted instructions?"
+  ],
+  "mcp": [
+    "MCP document tool",
+    "Start a trusted stdio host",
+    "Discover search_guides",
+    "Validate the question",
+    "Read the local index",
+    "Bound and label results",
+    "Review before external use",
+    "Which principal is authorized to see this corpus and where is access enforced?"
+  ],
+  "gateway": [
+    "Model gateway and routing",
+    "Classify request data",
+    "Check authorized deployment",
+    "Choose model and budget",
+    "Inspect context preview",
+    "Send once after consent",
+    "Review failure before fallback",
+    "How would you fail over without crossing a residency boundary?"
+  ],
+  "azure": [
+    "Azure inference boundary",
+    "Select Foundry resource",
+    "Check approved deployment",
+    "Validate endpoint and DNS",
+    "Obtain scoped credential",
+    "Invoke deployed model",
+    "Inspect usage and results",
+    "How do private DNS, managed identities and quota affect reliability?"
+  ],
+  "observability": [
+    "Evaluation and drift",
+    "Choose labeled questions",
+    "Record retrieval baseline",
+    "Run candidate configuration",
+    "Compare hit rate and MRR",
+    "Inspect latency and misses",
+    "Approve change or revert",
+    "Why can retrieval improve while answer correctness degrades?"
+  ],
+  "events": [
+    "Enterprise integration",
+    "Produce aggregate metrics",
+    "Validate event contract",
+    "Choose approved destination",
+    "Publish to Kafka or Pub/Sub",
+    "Deduplicate by event ID",
+    "Observe lag and replay",
+    "What happens if delivery succeeds but the publisher times out?"
+  ],
+  "security": [
+    "Governance review",
+    "Classify corpus and owners",
+    "Separate access domains",
+    "Assess provider retention",
+    "Review threat scenarios",
+    "Record residual risk",
+    "Approve release or block",
+    "How do you test for cross-tenant leakage, prompt injection and overbroad permissions?"
+  ],
+  "search": [
+    "OpenSearch retrieval",
+    "Choose approved index",
+    "Check vector dimensions",
+    "Embed query locally",
+    "Request nearest neighbors",
+    "Review ranked document IDs",
+    "Check relevance and isolation",
+    "When should approximate search replace an exact local scan?"
+  ],
+  "integration": [
+    "REST and gRPC boundaries",
+    "Choose trusted client",
+    "Validate the search request",
+    "Apply a result limit",
+    "Query the local corpus",
+    "Serialize cited evidence",
+    "Return a bounded response",
+    "Which interface should serve browsers, internal services or agent clients?"
+  ],
+  "lifecycle": [
+    "Model lifecycle decisions",
+    "Identify behavior gaps",
+    "Build a held-out benchmark",
+    "Compare prompts and retrieval",
+    "Consider a tuning experiment",
+    "Review quality and cost",
+    "Promote or restore baseline",
+    "When would you tune model behavior while keeping changing facts in retrieval?"
+  ],
+  "delivery": [
+    "Infrastructure and delivery",
+    "Review IaC variables",
+    "Check isolated deployment",
+    "Run retrieval regression",
+    "Review security and spend",
+    "Release a versioned package",
+    "Monitor and rollback",
+    "Which failure should block a release before a cloud deployment?"
+  ],
+  "sdlc-master-orchestrator": [
+    "Build a source manifest",
+    "Choose project root",
+    "Inspect inputs directory",
+    "Identify source documents",
+    "Assign source identifiers",
+    "Preview input-manifest.csv",
+    "Review gaps with owners",
+    "A missing source requires clarification. Downstream artifacts must retain the source identifiers."
+  ],
+  "requirements-business-analysis": [
+    "Requirements traceability",
+    "Read inputs/requirements.csv",
+    "Validate required columns",
+    "Review owners and priorities",
+    "Assign requirement IDs",
+    "Preview requirements register",
+    "Approve acceptance methods",
+    "Separate assumptions from confirmed statements. Require an observable acceptance method."
+  ],
+  "backlog-capability-epic-story": [
+    "Backlog construction",
+    "Read inputs/backlog.csv",
+    "Check capability and epic",
+    "Link stories to requirements",
+    "Review acceptance criteria",
+    "Build product-backlog.xlsx",
+    "Check exported story IDs",
+    "Keep stable external IDs for later synchronization and investigate duplicate stories."
+  ],
+  "jira-ado-backlog-sync": [
+    "Tracker import preview",
+    "Read outputs/stories.csv",
+    "Choose Jira or Azure DevOps",
+    "Validate unique external IDs",
+    "Map work item fields",
+    "Generate import CSV",
+    "Reconcile against tracker",
+    "This CLI prepares a dry run. Review parent links and existing edits before importing."
+  ],
+  "roadmap-gantt-budget": [
+    "Schedule and budget modeling",
+    "Read inputs/tasks.csv",
+    "Check owners and durations",
+    "Review daily rates",
+    "Calculate task effort and cost",
+    "Build project-plan.xlsx",
+    "Validate assumptions and dates",
+    "Test a delay scenario and identify the work that drives the budget. Rates are planning inputs."
+  ],
+  "architecture-detailed-design": [
+    "Component relationships",
+    "Read inputs/connections.csv",
+    "Identify source and destination",
+    "Check protocol fields",
+    "Construct component graph",
+    "Generate components.drawio",
+    "Review trust boundaries",
+    "Explain why each dependency exists and mark sensitive flows for security review."
+  ],
+  "artifact-naming-standards": [
+    "Naming registry",
+    "Read inputs/naming.csv",
+    "Check environment and project",
+    "Identify resource type",
+    "Construct normalized names",
+    "Build naming-conventions.xlsx",
+    "Review collisions and limits",
+    "Validate provider length and uniqueness constraints before creating infrastructure."
+  ],
+  "application-code-unit-tests": [
+    "Decision rules and tests",
+    "Read inputs/decisions.csv",
+    "Verify rule identifiers",
+    "Review expected values",
+    "Generate decision module",
+    "Generate test fixtures",
+    "Run in an isolated environment",
+    "Generated tests mirror supplied decisions. Add independent negative cases before relying on coverage."
+  ],
+  "repo-topology-bootstrap": [
+    "Repository topology",
+    "Read inputs/repositories.csv",
+    "Check repository names",
+    "Map owners and components",
+    "Review requested visibility",
+    "Preview repositories.csv",
+    "Approve creation separately",
+    "Keep private work private and check ownership before creating or publishing repositories."
+  ],
+  "api-system-test-generator": [
+    "API contract test generation",
+    "Read inputs/api-tests.csv",
+    "Validate IDs and paths",
+    "Check expected status codes",
+    "Generate Python tests",
+    "Review test endpoint",
+    "Run on an approved test system",
+    "Include negative cases and keep real access tokens out of fixtures and logs."
+  ],
+  "cicd-pipeline-generator": [
+    "Pipeline generation",
+    "Choose repository slug",
+    "Select CI provider",
+    "Choose build tool",
+    "Map tool to test command",
+    "Generate CI template and matrix",
+    "Review release controls",
+    "Confirm secrets, agent labels and required approvals on the actual CI platform before enabling."
+  ],
+  "cloud-iac-generator": [
+    "Cloud IaC generation",
+    "Choose cloud and environment",
+    "Select approved region",
+    "Pin provider version",
+    "Map provider settings",
+    "Generate main.tf.json",
+    "Review a separate plan",
+    "The generated provider configuration is a starting point. Check identity, remote state and costs before applying."
+  ],
+  "apache-php-cgi-setup": [
+    "Apache CGI readiness",
+    "Choose target host",
+    "Inspect PHP and Apache",
+    "Review CGI handler plan",
+    "Approve setup separately",
+    "Run Apache configtest",
+    "Verify php-cgi version",
+    "Review the handler scope and exposure. Validate with a non-sensitive test endpoint and remove test files."
+  ],
+  "artifact-publisher": [
+    "Artifact publication review",
+    "Read inputs/publication.csv",
+    "Confirm artifact path",
+    "Review data classification",
+    "Validate intended destination",
+    "Create publication manifest",
+    "Authorize external release",
+    "Keep restricted artifacts out of public destinations. Confirm the audience independently."
+  ],
+  "interactive-cli-skill-creator": [
+    "Create a standalone skill",
+    "Choose trusted checkout",
+    "Set category and skill name",
+    "Describe tools and purpose",
+    "Preview shared files",
+    "Approve scaffold generation",
+    "Test menu and cancellation",
+    "Implement domain logic after generation. Keep optional dependencies lazy and preserve approval prompts."
+  ],
+  "skill-plugin-release": [
+    "Package a skill catalog",
+    "Choose source checkout",
+    "Specify version and name",
+    "Validate skill metadata",
+    "Review included files",
+    "Build local ZIP",
+    "Inspect extracted launchers",
+    "Untracked, nonignored files can enter a release. Inspect the archive for sensitive artifacts before distribution."
+  ]
+}
