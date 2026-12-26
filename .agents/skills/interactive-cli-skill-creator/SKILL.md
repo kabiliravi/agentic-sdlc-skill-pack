@@ -56,3 +56,13 @@ Retain common files when removing a leaf that shares them with other skills.
 ## Interactive CLI
 
 Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose N for the local checkout wizard, D for prerequisites or P for the creation guidelines. The wizard previews new files before CREATE. Use X to return to the catalog.
+
+## SSH identity selection
+
+Keep S for normal SSH and K for an explicit operator private key. Pass the selected file
+with -i and IdentitiesOnly=yes throughout probes, transfers and execution. Re-prompt
+for the path on resume. Never copy keys to default filenames or log key material.
+Keep repository deploy keys separate. Bind each generated key to its repository and
+credential ID. For shell Git use explicit identity selection or an approved scoped
+SSH configuration. Preserve existing files and host verification. Check access with
+git ls-remote after registration and test nested paths, cancellation and conflicts.

@@ -46,7 +46,8 @@ COMPATIBLE = {
                    'ef7ef1c6da710bfb1457a545ea7d307efe020d3f13e9421c7ff11f083092770e',
                    '4e6d6a12c9d16f88cb78fdd5151af4841d7800f1432b79d620fd4a8ebe76acaf'),
     'skill_ui.py': ('f10c1fd7540e175ab612b1a29eeee9ca4c9c715e2e0315bdddf451c38783811f',),
-    'target.py': ('c01aea8e29317827327746352bff630314beb5e6c0236bcf53e59ab86649239b',
+    'target.py': ('d7ed3a486ddfaae99399436097c864fed24de0cdacf67cdc26f7636fcaafde8d',
+                  'c01aea8e29317827327746352bff630314beb5e6c0236bcf53e59ab86649239b',
                   '1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',),
 }
 
@@ -129,7 +130,7 @@ Confirm host, role, target version and intended changes.
 ## Steps
 
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
-Choose S for a verified SSH session on Linux or Windows, L for this machine or X to return.
+Choose S for normal SSH, K for a specific local login key, L for this machine or X to return.
 R reviews the previous target and editable SSH defaults. F clears that target.
 Inside the skill R resumes the last action and F clears saved inputs. Always renew approvals.
 For service logins use the bundled skill_vault.Vault with the exact target. Call choose()
