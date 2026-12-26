@@ -69,7 +69,7 @@ def collect(repo, name, version, source=None):
     # Keep only the catalog's reviewed entry points when flattening the tree.
     for root in roots:
         for rel in ('start.bat', 'start.ps1', 'start.sh', 'common/catalog.py',
-                    'common/skill_ui.py', 'common/skill_vault.py', 'common/target.py', 'common/phase.py', 'common/workbook.py', 'common/devops.py'):
+                    'common/skill_ui.py', 'common/skill_ai.py', 'common/skill_vault.py', 'common/target.py', 'common/phase.py', 'common/workbook.py', 'common/devops.py'):
             path = root.rstrip('/') + '/' + rel
             if path in paths and root.rstrip('/') + '/common/catalog.py' in paths:
                 key = 'skills/' + rel

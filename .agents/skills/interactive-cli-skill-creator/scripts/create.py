@@ -41,12 +41,16 @@ def plan(repo, name, brief, tools, root):
 # Reviewed previous catalog/transport support the same launch API. Reuse them
 # without editing the target checkout. Unknown local modifications still block.
 COMPATIBLE = {
-    'catalog.py': ('80edda529b2dc49ecf1c01b9f75fb93a587f855b727d2f737823e918ad3ffd84',
+    'catalog.py': ('0650f3b1f2cedcd51056ce26b4ae8dec767487e879d483edcd1139033004e422',
+                   '133542fd4825ce6e89e4b767d15720e46f542622d81c173ea38023baf75c920c',
+                   '80edda529b2dc49ecf1c01b9f75fb93a587f855b727d2f737823e918ad3ffd84',
                    '7ec25496d69f22b0d9bc8e3e70903c92c74ecc1b17cc28eff101fc6fff334ac2',
                    'ef7ef1c6da710bfb1457a545ea7d307efe020d3f13e9421c7ff11f083092770e',
                    '4e6d6a12c9d16f88cb78fdd5151af4841d7800f1432b79d620fd4a8ebe76acaf'),
-    'skill_ui.py': ('f10c1fd7540e175ab612b1a29eeee9ca4c9c715e2e0315bdddf451c38783811f',),
-    'target.py': ('d7ed3a486ddfaae99399436097c864fed24de0cdacf67cdc26f7636fcaafde8d',
+    'skill_ui.py': ('43d1464a64813ed386957b1bfb0f1b8fa79141ce9661be5978f17e16ed6ff915',
+                   'f10c1fd7540e175ab612b1a29eeee9ca4c9c715e2e0315bdddf451c38783811f',),
+    'target.py': ('3713abf5a089356ef144c04dc6e5ebcc87864a85df7781115cca755f690950dc',
+                   'd7ed3a486ddfaae99399436097c864fed24de0cdacf67cdc26f7636fcaafde8d',
                   'c01aea8e29317827327746352bff630314beb5e6c0236bcf53e59ab86649239b',
                   '1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',),
 }
@@ -56,6 +60,7 @@ def shared_files(repo, root):
     parts = Path(root).parts
     parent = Path(repo).expanduser().resolve() / Path(*parts[:1 if parts[0] == 'skills' else 2])
     files = {parent/'common/target.py': ASSETS/'target.py',
+             parent/'common/skill_ai.py': HERE/'skill_ai.py',
              parent/'common/skill_vault.py': HERE/'skill_vault.py',
              parent/'common/catalog.py': ASSETS/'catalog.py',
              parent/'common/skill_ui.py': HERE/'ui.py'}
@@ -90,6 +95,7 @@ def create(repo, name, brief, tools, root, apply=False):
         (stage / 'scripts').mkdir(parents=True)
         (stage / 'references').mkdir()
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
+        shutil.copyfile(HERE / 'skill_ai.py', stage / 'scripts/skill_ai.py')
         shutil.copyfile(HERE / 'skill_vault.py', stage / 'scripts/skill_vault.py')
         shutil.copyfile(ASSETS / 'target.py', stage / 'scripts/target.py')
         shutil.copyfile(ASSETS / 'runtime.py', stage / 'scripts/runtime.py')
@@ -132,6 +138,8 @@ Confirm host, role, target version and intended changes.
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
 Choose S for normal SSH, K for a specific local login key, L for this machine or X to return.
 R reviews the previous target and editable SSH defaults. F clears that target.
+Use @ for optional LangChain help, provider setup and customization drafts.
+Review the exact prompt and type SEND to share it. Never send secrets or run suggestions blindly.
 Inside the skill R resumes the last action and F clears saved inputs. Always renew approvals.
 For service logins use the bundled skill_vault.Vault with the exact target. Call choose()
 before hidden entry and verified() only after authenticated success. SAVE opts in.

@@ -66,3 +66,11 @@ Keep repository deploy keys separate. Bind each generated key to its repository 
 credential ID. For shell Git use explicit identity selection or an approved scoped
 SSH configuration. Preserve existing files and host verification. Check access with
 git ls-remote after registration and test nested paths, cancellation and conflicts.
+
+## LangChain integration
+
+Keep @ available in every interactive menu including special-purpose launchers.
+Use the bundled skill_ai.help_session with a trusted skill slug. Follow the
+provider, token, disclosure and review workflow in references/interaction.md.
+Keep the dependency optional and test cancellation, masking and provider failures.
+Never execute model responses, upload logs automatically or pass credentials in prompts.

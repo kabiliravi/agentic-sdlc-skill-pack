@@ -34,6 +34,9 @@ class TestTools(unittest.TestCase):
                                 input='L\nH\nD\nX\n', text=True, capture_output=True, timeout=10, check=True)
         self.assertIn('Use D on the intended host', result.stdout)
         self.assertIn('SSH Linux / Windows', result.stdout)
+        self.assertIn('AI help', result.stdout)
+        self.assertEqual((leaf/'scripts/skill_ai.py').read_bytes(),
+                         (leaf.parents[1]/'common/skill_ai.py').read_bytes())
         self.assertTrue((leaf/'scripts/target.py').is_file())
         self.assertTrue((leaf.parents[1]/'common/target.py').is_file())
         self.assertIn('docker-setup sibling unavailable', result.stdout)

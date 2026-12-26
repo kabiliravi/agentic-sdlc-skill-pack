@@ -69,7 +69,7 @@ def choose(items, cursor, title, back, toggle):
         mark = '>' if start+i == cursor else ' '
         rows.append(mark + ui.paint(f'[{KEYS[i]}]', '30;106') + ' ' +
                     ui.paint(description[:width-5].ljust(width-5), '97;44' if mark == '>' else '0'))
-    shortcuts = ['Enter Open'] + ([toggle] if toggle else []) + ['Z Logs','X Back' if back else 'X Exit']
+    shortcuts = ['Enter Open'] + ([toggle] if toggle else []) + ['@ AI help', 'Z Logs','X Back' if back else 'X Exit']
     if ui.VT:
         ui.frame(title, rows, 'Up/Down  PgUp/PgDn  |  Select by letter or Enter',
                  shortcuts, cursor, len(items))
@@ -90,6 +90,8 @@ def choose(items, cursor, title, back, toggle):
         return cursor, 'toggle'
     if answer in ('X','BACK'):
         return cursor, 'exit'
+    if answer == '@':
+        return cursor, 'ai'
     if answer in ('Z','LOG'):
         return cursor, 'logs'
     if answer == 'ENTER':
@@ -148,6 +150,10 @@ def main():
                 group, flat = '', False
             elif action == 'toggle':
                 flat = not flat
+            elif action == 'ai':
+                from skill_ai import help_session
+                selected = items[cursor][1]
+                help_session(identifier(selected), selected if isinstance(selected, Path) else None)
             elif action == 'logs':
                 ui.view_logs([p.name for p in groups.get(group, folders)])
             else:

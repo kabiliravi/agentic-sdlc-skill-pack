@@ -70,7 +70,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue(catalog.command(folder))
                 for suffix in ('bat','ps1','sh'):
                     self.assertTrue((folder/('start.'+suffix)).is_file())
-                for shared, leaf in [('skill_ui.py','ui.py'),('target.py','target.py'),
+                for shared, leaf in [('skill_ai.py','skill_ai.py'),('skill_ui.py','ui.py'),('target.py','target.py'),
                                      ('phase.py','phase.py'),('workbook.py','workbook.py')]:
                     path = folder/'scripts'/leaf
                     if path.exists():
