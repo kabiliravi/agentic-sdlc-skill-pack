@@ -4,11 +4,14 @@ description: Install the latest stable PHP with the php-cgi binary, wire it into
 ---
 
 # Apache PHP-CGI Setup
+
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
+
 <!--
 Version: 1.0.0
-License: GPL-3.0-only
+License: LGPL-3.0-or-later
 Author: Nasim Kabiliravi <kabiliravi@gmail.com>
-Website: http://kabiliravi.com
+Website: https://kabiliravi.com
 LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/
 -->
 Installs the newest PHP release available from the trusted upstream packager (Ondřej Surý PPA/sury.org on Debian/Ubuntu, Remi on RHEL/Rocky/Alma), installs `php-cgi`, enables Apache's CGI modules, registers `.php` files to run through `php-cgi`, runs `apachectl configtest`, restarts Apache and smoke-tests it.
@@ -57,3 +60,7 @@ Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose S for SSH 
 ## Guided operation reference
 
 [Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.
+
+---
+
+[LGPL v3 or later](../../../../../../LICENSE) · [Incorporated GPL v3 terms](../../../../../../COPYING)

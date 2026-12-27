@@ -78,7 +78,7 @@ def shared_files(repo, root):
             raise ValueError('Linked catalog path: ' + str(target))
         if target.exists():
             existing = target.read_text('utf8')
-            if target.name == 'README.md' and existing.startswith(source.read_text('utf8').rstrip() + '\n'):
+            if target.name == 'README.md' and existing.startswith(source.read_text('utf8').rsplit('\n---\n', 1)[0].rstrip() + '\n'):
                 continue
             if hashlib.sha256(existing.encode()).hexdigest() in COMPATIBLE.get(target.name, ()):
                 continue
@@ -145,7 +145,9 @@ Use **C** in AI help for suggested changes. Review and test drafts independently
         (stage / 'scripts/cli.py').write_text(source, encoding='utf8')
         review = ('# Setup review\n\n' + brief + '\n\nCheck native package state, versions, running services and existing data before changes.\n')
         if cluster:
-            review += (ASSETS / 'cluster.md').read_text('utf8')
+            # The source page's attribution and repository links are not part of the generated plan.
+            section = (ASSETS / 'cluster.md').read_text('utf8').rsplit('\n---\n', 1)[0]
+            review += '\n'.join(line for line in section.splitlines() if not line.startswith('**Nasim Kabiliravi**'))
         (stage / 'references/plan.md').write_text(review + '\n', encoding='utf8')
         handoff = ('Choose D for Docker setup on the intended host.' if 'docker' in tools
                    and name != 'docker-setup' else '')

@@ -5,6 +5,8 @@ description: Turn a plain-language workflow into a complete portable agent skill
 
 # Build a working interactive skill
 
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
+
 1. Identify the local checkout and desired outcome. Inspect git status, repository instructions, skill conventions and examples. Ask only for missing decisions about target, inputs, authentication, permissions or irreversible effects. Convert the brief into actions with expected outcomes, preflight checks and error recovery. Avoid secrets in the brief.
 2. Read the [CLI acceptance checklist](references/interaction.md). Resolve scripts from this skill directory. Use Python 3.10+ and run `python scripts/create.py` for the wizard. For automation preview with `python scripts/create.py --repo "<clone>" --category tooling --name example-check --brief "Inspect local prerequisites" --tools git`. Match existing categories with --root skills/category when required. Preview also lists missing parent launchers and common scripts. Repeat with --apply to add those files and the new skill. Identical shared files are reused. Resolve conflicts with a reviewed diff and preserve unrelated work.
 3. **Implement the requested domain actions now.** The script creates a safe scaffold. It cannot infer domain behavior alone. Edit the generated scripts/cli.py and references/plan.md, use the bundled UI, and replace starter wording in SKILL.md with actual usage, trigger, dependencies, verification and rollback. Keep instructions independent of the authoring machine. Add adapters and unit tests inside the leaf. Treat descriptions as data. Never execute a free-text brief.
@@ -111,3 +113,7 @@ Document each action in the skill README as a bullet with a backtick-quoted labe
 a space, a dash and an explanation of inputs, effects and recovery. Longer matching
 prefixes take precedence. Keep official credential links and instructions in
 common/README.md. Test ? before authentication and during hidden token entry.
+
+---
+
+[LGPL v3 or later](../../../LICENSE) · [Incorporated GPL v3 terms](../../../COPYING)

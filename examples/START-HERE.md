@@ -1,5 +1,7 @@
 # Sample agent requests
 
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
+
 **Master orchestration:** "Use the `sdlc-master-orchestrator` skill. Read `config/project.yaml` and all `inputs/`. Produce a dry-run, gap analysis and all phase-gate artifacts; do not write to cloud or trackers."
 
 **Planning:** "Use `roadmap-gantt-budget` for a medium project (12–24 months). Build `outputs/project-plan.xlsx` with a formula-backed Gantt, resource-loaded staffing by role/month, cloud/infrastructure budget by environment, milestones and P50/P80 options. Mark all missing rates."
@@ -20,3 +22,7 @@ From the repository root run `python .agents/skills/common/enterprise_ai.py eval
 Then run `python .agents/skills/common/enterprise_ai.py search "backlog dependencies"`.
 Compare the first two source IDs to the task. Choose @ in the catalog and use the
 retrieval option to review the context before sharing. Keep project approvals in your own workspace.
+
+---
+
+[LGPL v3 or later](../LICENSE) · [Incorporated GPL v3 terms](../COPYING)

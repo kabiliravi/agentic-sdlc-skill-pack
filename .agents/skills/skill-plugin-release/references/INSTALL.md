@@ -1,5 +1,7 @@
 # Install a skill pack
 
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
+
 Extract the ZIP into its own directory. Inspect the scripts and verify the archive against a trusted SHA-256 before running anything. From that directory use Python 3.10+ (python3 on Unix).
 
     python install.py codex "/path/to/project"
@@ -14,3 +16,7 @@ Keep the preview list. To upgrade, back up the old skill directories and move th
 When the catalog is included, run sh start.sh or .\start.bat from the installed skills root. Keep common/ and the parent launchers alongside the skill folders. Include these paths when reviewing upgrades and backups.
 
 [Guided operations, LangChain and LangGraph](../README.md#guided-operations-and-ai).
+
+---
+
+[LGPL v3 or later](../../../../LICENSE) · [Incorporated GPL v3 terms](../../../../COPYING)

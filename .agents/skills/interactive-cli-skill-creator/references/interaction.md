@@ -1,5 +1,7 @@
 # CLI acceptance checklist
 
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
+
 ## Navigation and recovery
 
 - Provide start.bat, start.ps1 and start.sh plus a direct Python command. Detect OS and local hostname automatically. Use the existing terminal and degrade to plain text for redirected I/O. Show concise errors with cause, next step and a retry prompt.
@@ -130,3 +132,7 @@ Document each action in the skill README as a bullet with a backtick-quoted labe
 a space, a dash and an explanation of inputs, effects and recovery. Longer matching
 prefixes take precedence. Keep official credential links and instructions in
 common/README.md. Test ? before authentication and during hidden token entry.
+
+---
+
+[LGPL v3 or later](../../../../LICENSE) · [Incorporated GPL v3 terms](../../../../COPYING)

@@ -5,6 +5,8 @@ description: Build or preview a versioned local ZIP of skills in a cloned Git re
 
 # Release a skill pack
 
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
+
 1. Locate this skill's scripts relative to this file. Confirm the target checkout with git status and inspect tags, build archives and version policy. Use the requested X.Y.Z or suggest the next patch. Never replace an existing archive. Use Python 3.10+, Git and PyYAML (install PyYAML in a virtual environment if needed).
 2. Run `python <skill>/scripts/release.py --repo "<checkout>" --version 1.2.3` with the selected version. Omit version for interactive review. Use --name for an invalid repository slug. Use --source skills to select a single tree if mirrors collide.
 3. Inspect the preview, including untracked, nonignored working files. Review secrets, private data, licenses, referenced dependencies and nonportable links manually. The limited signature check cannot prove safety. Hidden files, caches, logs and generated output are excluded. Keep required files inside each skill. Optional skill-samples.json maps reviewed repository-relative template paths to lowercase SHA-256 digests. Never include live configuration.
@@ -18,3 +20,7 @@ Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose D to check
 ## Guided operation reference
 
 [Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.
+
+---
+
+[LGPL v3 or later](../../../LICENSE) · [Incorporated GPL v3 terms](../../../COPYING)

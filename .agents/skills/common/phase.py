@@ -16,8 +16,8 @@ from target import select_target
 from preflight import discover, versions, REQUIRED, OPTIONAL
 
 CONFIG = ['config/project.yaml', 'config/enterprise-standards.yaml', 'schemas/artifact-contract.md']
-META = {'version': '1.0.0', 'license': 'GPL-3.0-only', 'author': 'Nasim Kabiliravi',
-        'email': 'kabiliravi@gmail.com', 'website': 'http://kabiliravi.com',
+META = {'version': '1.0.0', 'license': 'LGPL-3.0-or-later', 'author': 'Nasim Kabiliravi',
+        'email': 'kabiliravi@gmail.com', 'website': 'https://kabiliravi.com',
         'linkedin': 'https://www.linkedin.com/in/nasim-kabi-liravi/'}
 
 

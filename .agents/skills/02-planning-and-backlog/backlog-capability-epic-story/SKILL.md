@@ -4,11 +4,14 @@ description: Build an import-ready XLSX backlog of capabilities, epics and imple
 ---
 
 # Backlog Capability Epic Story
+
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
+
 <!--
 Version: 1.0.0
-License: GPL-3.0-only
+License: LGPL-3.0-or-later
 Author: Nasim Kabiliravi <kabiliravi@gmail.com>
-Website: http://kabiliravi.com
+Website: https://kabiliravi.com
 LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/
 -->
 ## Procedure
@@ -36,3 +39,7 @@ Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose L for this
 ## Guided operation reference
 
 [Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.
+
+---
+
+[LGPL v3 or later](../../../../LICENSE) · [Incorporated GPL v3 terms](../../../../COPYING)

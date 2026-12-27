@@ -1,5 +1,7 @@
 # Agentic SDLC Skill Pack — Copilot / Codex / Claude
-<!-- Version: 1.0.0 | License: GPL-3.0-only | Author: Nasim Kabiliravi <kabiliravi@gmail.com> | Website: http://kabiliravi.com | LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/ -->
+<!-- Version: 1.0.0 | License: LGPL-3.0-or-later | Author: Nasim Kabiliravi <kabiliravi@gmail.com> | Website: https://kabiliravi.com | LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/ -->
+
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi) · [**Donate Now**](https://www.paypal.com/donate/?business=kabilriavi%40gmail.com)
 
 [Browse illustrated workflows](#illustrated-skill-catalog) | [Enterprise AI and RAG lab](docs/README.md)
 
@@ -302,3 +304,7 @@ Open a guide to see its workflow, operator decisions and practice question. The 
 | 07-documentation-and-publishing | [Artifact publication review](.agents/skills/07-documentation-and-publishing/artifact-publisher/README.md) | [PNG](.agents/skills/07-documentation-and-publishing/artifact-publisher/assets/workflow.png) / [draw.io](.agents/skills/07-documentation-and-publishing/artifact-publisher/assets/workflow.drawio) |
 | skills | [Create a standalone skill](.agents/skills/interactive-cli-skill-creator/README.md) | [PNG](.agents/skills/interactive-cli-skill-creator/assets/workflow.png) / [draw.io](.agents/skills/interactive-cli-skill-creator/assets/workflow.drawio) |
 | skills | [Package a skill catalog](.agents/skills/skill-plugin-release/README.md) | [PNG](.agents/skills/skill-plugin-release/assets/workflow.png) / [draw.io](.agents/skills/skill-plugin-release/assets/workflow.drawio) |
+
+---
+
+[LGPL v3 or later](LICENSE) · [Incorporated GPL v3 terms](COPYING) · [**Donate Now**](https://www.paypal.com/donate/?business=kabilriavi%40gmail.com)

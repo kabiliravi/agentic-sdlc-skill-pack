@@ -1,5 +1,7 @@
 # Create a standalone skill
 
+**Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi) · [**Donate Now**](https://www.paypal.com/donate/?business=kabilriavi%40gmail.com)
+
 ![Create a standalone skill workflow](assets/workflow.png)
 
 [Editable draw.io source](assets/workflow.drawio) | [Skill instructions](SKILL.md)
@@ -71,3 +73,7 @@ multiline input and `/cancel` abandons it when those instructions are displayed.
 Highlight a row and press **?** to read its guide. Scroll with arrows or Page Up/Down,
 search with **/** and return with **Q** or Esc. For [provider keys and menu controls](../common/README.md),
 open **@**, highlight a provider and press **?** before signing in.
+
+---
+
+[LGPL v3 or later](../../../LICENSE) · [Incorporated GPL v3 terms](../../../COPYING) · [**Donate Now**](https://www.paypal.com/donate/?business=kabilriavi%40gmail.com)
