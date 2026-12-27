@@ -111,6 +111,10 @@ I’m developing the operational side in a companion repository, [agentic-devops
 
 If you try the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-sdlc-skill-pack), I’d love to hear about one handoff your team struggles with. What did the next person need to know, and where did the information get lost? A small, anonymized example in a [GitHub issue](https://github.com/kabiliravi/agentic-sdlc-skill-pack/issues) would help me decide what to build next.
 
+## Hashtags
+
+#AgenticAI #AgenticSDLC #SDLC #ArtificialIntelligence #GenerativeAI #AIAgents #AgentSkills #AIOrchestration #MultiAgentSystems #LangChain #LangGraph #RAG #LLMOps #SoftwareEngineering #SoftwareArchitecture #EnterpriseArchitecture #SolutionArchitecture #RequirementsEngineering #BusinessAnalysis #Agile #DevOps #CICD #HumanInTheLoop #ResponsibleAI #AIGovernance #DeveloperProductivity #WorkflowAutomation #OpenSource #GitHub #FutureOfSoftwareDevelopment #NasimKabiliravi #Kabiliravi #AgenticDevOps #AgenticEngineering #BuildingInPublic #OpenSourceJourney #EngineeringWithAI
+
 ## References
 
 ### Project code and examples
