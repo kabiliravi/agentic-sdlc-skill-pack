@@ -37,12 +37,26 @@ A Git history is a useful starting point. It rarely answers all four questions.
 
 Consider an illustrative release history. The version numbers below describe a possible future, not the projects’ actual release schedule.
 
-| Release | Terms offered | What a recipient can keep doing |
-|---|---|---|
-| 1.0 Community | LGPL-3.0-or-later | Use, modify and redistribute that release under its applicable terms |
-| 2.0 Community | GPL-3.0-only, assuming the necessary rights | Maintain and distribute a compliant fork of 2.0 |
-| 3.0 Community | GPL community license | Use the new public release under its stated terms |
-| 3.0 Enterprise | Separate commercial agreement | Exercise the commercial rights granted for the covered components |
+```text
++----------------+------------------------+--------------------------------+
+| Release        | Terms offered          | What a recipient can keep      |
+|                |                        | doing                          |
++================+========================+================================+
+| 1.0 Community  | LGPL-3.0-or-later      | Use, modify and redistribute   |
+|                |                        | that release under its         |
+|                |                        | applicable terms               |
++----------------+------------------------+--------------------------------+
+| 2.0 Community  | GPL-3.0-only, assuming | Maintain and distribute a      |
+|                | the necessary rights   | compliant fork of 2.0          |
++----------------+------------------------+--------------------------------+
+| 3.0 Community  | GPL community license  | Use the new public release     |
+|                |                        | under its stated terms         |
++----------------+------------------------+--------------------------------+
+| 3.0 Enterprise | Separate commercial    | Exercise the commercial rights |
+|                | agreement              | granted for the covered        |
+|                |                        | components                     |
++----------------+------------------------+--------------------------------+
+```
 
 The first release remains significant. Someone who received version 1.0 under LGPL can keep maintaining it under those terms. They can publish improvements, charge for support and compete with later editions. Removing the old repository or changing the license on the main branch does not erase those permissions.
 
@@ -56,14 +70,44 @@ I would review each component’s notices, exceptions and version options before
 
 Imagine a company that wants to use my technology in three ways. It runs the CLI internally, embeds a modified runtime in an appliance sold to clients, and operates a hosted automation service. Those activities raise different questions.
 
-| License | Internal use | Distribution to customers | Hosted use |
-|---|---|---|---|
-| MIT | Commercial use allowed | Proprietary distribution generally possible with required notices | No network source-sharing condition |
-| Apache-2.0 | Commercial use allowed | Preserve required notices, mark relevant changes and review patent terms | No network source-sharing condition |
-| LGPL v3 | Commercial use allowed | Changes to covered library code and distribution of combined works carry conditions | No separate network source-sharing condition |
-| GPL v3 | Commercial use allowed | Conveying covered software can require GPL rights and corresponding source | Remote interaction alone generally does not trigger source distribution |
-| AGPL v3 | Commercial use allowed | Strong copyleft obligations on distribution | Section 13 adds a source offer for users interacting remotely with a modified version |
-| Proprietary agreement | Depends on the grant | Redistribution, embedding and seat limits can be negotiated | Hosting, service and customer rights depend on the contract |
+```text
++--------------+--------------+-----------------------+----------------------+
+| License      | Internal use | Distribution to       | Hosted use           |
+|              |              | customers             |                      |
++==============+==============+=======================+======================+
+| MIT          | Commercial   | Proprietary           | No network           |
+|              | use allowed  | distribution          | source-sharing       |
+|              |              | generally possible    | condition            |
+|              |              | with required notices |                      |
++--------------+--------------+-----------------------+----------------------+
+| Apache-2.0   | Commercial   | Preserve required     | No network           |
+|              | use allowed  | notices, mark         | source-sharing       |
+|              |              | relevant changes and  | condition            |
+|              |              | review patent terms   |                      |
++--------------+--------------+-----------------------+----------------------+
+| LGPL v3      | Commercial   | Changes to covered    | No separate network  |
+|              | use allowed  | library code and      | source-sharing       |
+|              |              | distribution of       | condition            |
+|              |              | combined works carry  |                      |
+|              |              | conditions            |                      |
++--------------+--------------+-----------------------+----------------------+
+| GPL v3       | Commercial   | Conveying covered     | Remote interaction   |
+|              | use allowed  | software can require  | alone generally does |
+|              |              | GPL rights and        | not trigger source   |
+|              |              | corresponding source  | distribution         |
++--------------+--------------+-----------------------+----------------------+
+| AGPL v3      | Commercial   | Strong copyleft       | Section 13 adds a    |
+|              | use allowed  | obligations on        | source offer for     |
+|              |              | distribution          | users interacting    |
+|              |              |                       | remotely with a      |
+|              |              |                       | modified version     |
++--------------+--------------+-----------------------+----------------------+
+| Proprietary  | Depends on   | Redistribution,       | Hosting, service and |
+| agreement    | the grant    | embedding and seat    | customer rights      |
+|              |              | limits can be         | depend on the        |
+|              |              | negotiated            | contract             |
++--------------+--------------+-----------------------+----------------------+
+```
 
 ### LGPL and proprietary integration
 
@@ -97,16 +141,21 @@ For a hosted product, I would identify which program users interact with, where 
 
 I can offer substantially the same software under two sets of terms. A customer chooses the grant appropriate to its use.
 
-```mermaid
-flowchart TD
-    A[Code with documented licensing rights] --> B[Community release]
-    A --> C[Commercial release]
-    B --> D[GPL or AGPL terms]
-    C --> E[Negotiated embedding and redistribution rights]
-    C --> F[Support and maintenance agreement]
-    G[Third-party components] --> H[Check terms for each distribution]
-    H --> B
-    H --> C
+```text
+Code with documented licensing rights ----------+
+                                                |
+Third-party components                          |
+  +--> Check terms for each distribution -------+
+                                                |
+                      --------------------------+
+                      |
+                      +--> Community release
+                      |      +--> GPL or AGPL terms
+                      |
+                      +--> Commercial release
+                             +--> Negotiated embedding and
+                             |    redistribution rights
+                             +--> Support and maintenance agreement
 ```
 
 A commercial agreement might cover OEM redistribution, embedding in a proprietary application, maintenance commitments, support response times and negotiated warranties. Each promise has a cost. I would separate the price of additional software rights from the price of operating a support service.
@@ -119,16 +168,36 @@ An open-core model keeps a useful community product available while reserving ad
 
 Here is one possible roadmap. It does not represent a promise of available features.
 
-| Capability | Community | Professional | Enterprise |
-|---|---|---|---|
-| Local SDLC and DevOps skills, CLI and GitHub workflows | Included | Included | Included |
-| AI assistance with customer-selected providers | Included | Included | Included |
-| Visual workflow design and team dashboards | — | Included | Included |
-| Advanced orchestration and AI cost reports | — | Included | Included |
-| Centralized identity, SSO and role management | — | — | Included |
-| Tenant isolation, policy enforcement and audit exports | — | — | Included |
-| Managed secrets, high availability and private deployment | — | — | Included |
-| Support | Community | Optional | Contracted service levels |
+```text
++-------------------------------+-----------+--------------+-----------------+
+| Capability                    | Community | Professional | Enterprise      |
++===============================+===========+==============+=================+
+| Local SDLC and DevOps skills, | Included  | Included     | Included        |
+| CLI and GitHub workflows      |           |              |                 |
++-------------------------------+-----------+--------------+-----------------+
+| AI assistance with            | Included  | Included     | Included        |
+| customer-selected providers   |           |              |                 |
++-------------------------------+-----------+--------------+-----------------+
+| Visual workflow design and    | —         | Included     | Included        |
+| team dashboards               |           |              |                 |
++-------------------------------+-----------+--------------+-----------------+
+| Advanced orchestration and AI | —         | Included     | Included        |
+| cost reports                  |           |              |                 |
++-------------------------------+-----------+--------------+-----------------+
+| Centralized identity, SSO and | —         | —            | Included        |
+| role management               |           |              |                 |
++-------------------------------+-----------+--------------+-----------------+
+| Tenant isolation, policy      | —         | —            | Included        |
+| enforcement and audit exports |           |              |                 |
++-------------------------------+-----------+--------------+-----------------+
+| Managed secrets, high         | —         | —            | Included        |
+| availability and private      |           |              |                 |
+| deployment                    |           |              |                 |
++-------------------------------+-----------+--------------+-----------------+
+| Support                       | Community | Optional     | Contracted      |
+|                               |           |              | service levels  |
++-------------------------------+-----------+--------------+-----------------+
+```
 
 The community edition should deliver a complete result on its own. For example, an individual developer should be able to turn feedback into an issue, generate a test and run a workflow without needing a paid management portal.
 
@@ -146,11 +215,25 @@ Imagine a contributor adds a new deployment adapter and another developer rewrit
 
 If the only permission I received was the community license, I may lack authority to include their contributions on those terms. The size of a patch alone does not settle its copyright status. Even a small contribution can matter.
 
-| Mechanism | What it establishes | What I would check |
-|---|---|---|
-| Developer Certificate of Origin (DCO) | A contributor certifies the basis for submitting work | Whether the underlying license already grants the required rights |
-| Contributor License Agreement (CLA) | A contributor grants specified permissions while often retaining ownership | Whether sublicensing, commercial redistribution, alternative terms and relevant patent rights are covered |
-| Copyright Assignment Agreement (CAA) | Specified copyright interests transfer to another party | Scope, formalities, exceptions and rights retained by the contributor |
+```text
++-------------------+------------------------+-----------------------------+
+| Mechanism         | What it establishes    | What I would check          |
++===================+========================+=============================+
+| Developer         | A contributor          | Whether the underlying      |
+| Certificate of    | certifies the basis    | license already grants the  |
+| Origin (DCO)      | for submitting work    | required rights             |
++-------------------+------------------------+-----------------------------+
+| Contributor       | A contributor grants   | Whether sublicensing,       |
+| License Agreement | specified permissions  | commercial redistribution,  |
+| (CLA)             | while often retaining  | alternative terms and       |
+|                   | ownership              | relevant patent rights are  |
+|                   |                        | covered                     |
++-------------------+------------------------+-----------------------------+
+| Copyright         | Specified copyright    | Scope, formalities,         |
+| Assignment        | interests transfer to  | exceptions and rights       |
+| Agreement (CAA)   | another party          | retained by the contributor |
++-------------------+------------------------+-----------------------------+
+```
 
 A [DCO sign-off](https://developercertificate.org/) alone generally does not give a maintainer a separate right to distribute GPL-only contributions under proprietary terms. The [Open Source Initiative FAQ](https://opensource.org/faq) explains contribution and licensing concepts. [Qt’s contribution agreement](https://www.qt.io/community/legal-contribution-agreement-qt) is a useful example to study.
 
@@ -162,14 +245,29 @@ For existing contributions, I would check the terms in force when each contribut
 
 My tools can invoke Git, Docker and Jenkins, connect to hosted model APIs, import Python libraries and copy templates into new repositories. Treating all of those dependencies identically would obscure the real obligations.
 
-| Relationship | What I would record |
-|---|---|
-| Bundled library or vendored source | Exact version, license, notices, modifications and source obligations |
-| Imported package | Dependency graph, linking or integration method and distribution format |
-| External executable | Whether I ship it, how it communicates and which distribution terms apply |
-| Hosted API | Vendor terms, authentication, data processing, retention and permitted uses |
-| AI-generated suggestion | Provider, applicable terms, significant human edits, review and possible copied material |
-| Documentation and media | Author, origin, reuse permission, attribution and trademarks |
+```text
++-------------------------+------------------------------------------------+
+| Relationship            | What I would record                            |
++=========================+================================================+
+| Bundled library or      | Exact version, license, notices, modifications |
+| vendored source         | and source obligations                         |
++-------------------------+------------------------------------------------+
+| Imported package        | Dependency graph, linking or integration       |
+|                         | method and distribution format                 |
++-------------------------+------------------------------------------------+
+| External executable     | Whether I ship it, how it communicates and     |
+|                         | which distribution terms apply                 |
++-------------------------+------------------------------------------------+
+| Hosted API              | Vendor terms, authentication, data processing, |
+|                         | retention and permitted uses                   |
++-------------------------+------------------------------------------------+
+| AI-generated suggestion | Provider, applicable terms, significant human  |
+|                         | edits, review and possible copied material     |
++-------------------------+------------------------------------------------+
+| Documentation and media | Author, origin, reuse permission, attribution  |
+|                         | and trademarks                                 |
++-------------------------+------------------------------------------------+
+```
 
 For the SDLC and DevOps projects, this review should cover the actual shipped versions of packages such as LangChain, LangGraph, CrewAI, AutoGen and provider SDKs. It should also cover container images, sample code, diagrams and anything downloaded during installation. A project name alone is insufficient evidence of its license.
 
@@ -183,14 +281,29 @@ For AI-assisted development, two questions deserve separate records. Does the pr
 
 Return to the website-builder example. One command can generate files with very different origins.
 
-| Output | Question to ask before distribution |
-|---|---|
-| A backlog generated from the customer’s requirements | Does it reproduce any protected template content? |
-| Newly written application code | Where did it come from, and does it incorporate covered material? |
-| A generated architecture report | Which diagrams, examples or text came from the framework? |
-| A GitHub Actions workflow copied from a template | What license applies to that template and any embedded code? |
-| A Python skill copied into the customer’s repository | Is it a copy or adaptation of the framework runtime? |
-| A container image containing the runtime | What source and notice obligations apply to each included component? |
+```text
++-----------------------------+--------------------------------------------+
+| Output                      | Question to ask before distribution        |
++=============================+============================================+
+| A backlog generated from    | Does it reproduce any protected template   |
+| the customer’s requirements | content?                                   |
++-----------------------------+--------------------------------------------+
+| Newly written application   | Where did it come from, and does it        |
+| code                        | incorporate covered material?              |
++-----------------------------+--------------------------------------------+
+| A generated architecture    | Which diagrams, examples or text came from |
+| report                      | the framework?                             |
++-----------------------------+--------------------------------------------+
+| A GitHub Actions workflow   | What license applies to that template and  |
+| copied from a template      | any embedded code?                         |
++-----------------------------+--------------------------------------------+
+| A Python skill copied into  | Is it a copy or adaptation of the          |
+| the customer’s repository   | framework runtime?                         |
++-----------------------------+--------------------------------------------+
+| A container image           | What source and notice obligations apply   |
+| containing the runtime      | to each included component?                |
++-----------------------------+--------------------------------------------+
+```
 
 The copied Python skill is the case I would check first. A customer selecting “proprietary” in a wizard cannot change the rights attached to code copied from somewhere else.
 
@@ -241,20 +354,27 @@ Possible private repositories
 
 I would avoid automatically merging every community change into a proprietary build. Each imported revision needs a recorded rights check. Otherwise, a routine synchronization job could bring an incompatible contribution into a commercial release.
 
-```mermaid
-flowchart TD
-    A[Community skills and CLI] --> B[Versioned API and tool contracts]
-    B --> C[Enterprise orchestration]
-    D[Management portal] --> C
-    E[Identity and tenant policies] --> C
-    C --> F[AI gateway and approved providers]
-    C --> G[Audit and operational reporting]
-    H[Reviewed components and licensing records] --> I{Distribution approved?}
-    C --> I
-    I -->|Yes| J[Hosted service]
-    I -->|Yes| K[Private cloud or on-premises package]
-    I -->|Yes| L[OEM distribution]
-    I -->|No| M[Resolve rights or change the package]
+```text
+Community skills and CLI
+  +--> Versioned API and tool contracts ----+
+Management portal --------------------------+
+Identity and tenant policies ---------------+
+                                            |
+                                            v
+                               Enterprise orchestration
+                                  |    |
+                                  |    +--> AI gateway and approved providers
+                                  |    +--> Audit and operational reporting
+                                  v
+Reviewed components and ----> Distribution approved?
+licensing records                 |
+                                  +-- Yes --> Hosted service
+                                  |       +-> Private cloud or on-premises
+                                  |       |   package
+                                  |       +-> OEM distribution
+                                  |
+                                  +-- No ---> Resolve rights or change
+                                              the package
 ```
 
 REST, gRPC and MCP can make services easier to replace and test. The choice of transport alone does not establish legal independence. I would document the interfaces, the degree of coupling and the exact package delivered under each agreement.
@@ -263,12 +383,19 @@ REST, gRPC and MCP can make services easier to replace and test. The choice of t
 
 The SPDX identifiers matter because they communicate which versions recipients can choose.
 
-| Identifier | Recipient’s choice |
-|---|---|
-| `GPL-3.0-only` | GNU GPL version 3 |
-| `GPL-3.0-or-later` | Version 3 or a later GNU GPL version |
-| `AGPL-3.0-only` | GNU AGPL version 3 |
-| `AGPL-3.0-or-later` | Version 3 or a later GNU AGPL version |
+```text
++---------------------+------------------------------------------------+
+| Identifier          | Recipient’s choice                             |
++=====================+================================================+
+| GPL-3.0-only        | GNU GPL version 3                              |
++---------------------+------------------------------------------------+
+| GPL-3.0-or-later    | Version 3 or a later GNU GPL version           |
++---------------------+------------------------------------------------+
+| AGPL-3.0-only       | GNU AGPL version 3                             |
++---------------------+------------------------------------------------+
+| AGPL-3.0-or-later   | Version 3 or a later GNU AGPL version          |
++---------------------+------------------------------------------------+
+```
 
 For future releases of code I control, I would consider the “only” form if I want to evaluate future license versions before adopting them. The “or later” form gives recipients flexibility. Neither choice creates exclusive commercial rights or retracts permissions granted by earlier releases. The [SPDX License List](https://spdx.org/licenses/) provides the standard identifiers.
 
@@ -282,13 +409,34 @@ If preventing competitive hosting is essential, I would evaluate a source-availa
 
 ## 10. Three strategies I would compare
 
-| Decision | Adoption first | Distributed software first | Hosted platform first |
-|---|---|---|---|
-| Community core | Keep LGPL v3 | Evaluate GPL v3 | Evaluate AGPL v3 |
-| Main advantage | Easier proprietary library integration under specified conditions | Stronger sharing obligations for covered distributed works | Additional source offer for modified network programs |
-| Main trade-off | Fewer integrators may need separate licensing | Hosted modifications may remain private | Some customers may require additional legal review |
-| Commercial product | Management, integration and support | Enterprise distribution and OEM rights | Hosted operations and enterprise service agreements |
-| Templates and SDKs | Review for permissive licensing | Same review | Same review |
+```text
++--------------+-------------------+--------------------+--------------------+
+| Decision     | Adoption first    | Distributed        | Hosted platform    |
+|              |                   | software first     | first              |
++==============+===================+====================+====================+
+| Community    | Keep LGPL v3      | Evaluate GPL v3    | Evaluate AGPL v3   |
+| core         |                   |                    |                    |
++--------------+-------------------+--------------------+--------------------+
+| Main         | Easier            | Stronger sharing   | Additional source  |
+| advantage    | proprietary       | obligations for    | offer for modified |
+|              | library           | covered            | network programs   |
+|              | integration under | distributed works  |                    |
+|              | specified         |                    |                    |
+|              | conditions        |                    |                    |
++--------------+-------------------+--------------------+--------------------+
+| Main         | Fewer integrators | Hosted             | Some customers may |
+| trade-off    | may need separate | modifications may  | require additional |
+|              | licensing         | remain private     | legal review       |
++--------------+-------------------+--------------------+--------------------+
+| Commercial   | Management,       | Enterprise         | Hosted operations  |
+| product      | integration and   | distribution and   | and enterprise     |
+|              | support           | OEM rights         | service agreements |
++--------------+-------------------+--------------------+--------------------+
+| Templates    | Review for        | Same review        | Same review        |
+| and SDKs     | permissive        |                    |                    |
+|              | licensing         |                    |                    |
++--------------+-------------------+--------------------+--------------------+
+```
 
 **My working preference is to evaluate GPL-3.0-only for the distributed tools first, while keeping the existing LGPL releases available under their original terms.** I would revisit AGPL when there is a concrete hosted product with a documented network architecture. If developers primarily embed these skills as libraries, keeping LGPL may better serve adoption.
 
