@@ -23,13 +23,27 @@ The wizard runs on the current workstation. It never signs in or deploys while p
 
 ## Finish repository setup after export
 
-WRITE creates the planning files only. Choose **G** after export, or reopen **G**
-from administration and select your existing product folder. Do not export twice.
-Confirm OPEN for the trusted DevOps adapter. Review the snapshot and close the viewer with Q.
-Choose **A** to find or create the GitHub repository, then confirm LINK to connect
-the same folder. **L** creates only local Git metadata offline.
-The GitHub administrator excludes planning files locally and never pushes them.
-Use **B** for the project, **C** for backlog items and **D** for starter workflows.
+Already have product.json? Skip WRITE. Use **G** in the builder and type OPEN to start
+the trusted DevOps adapter, or run this example from PowerShell or Git Bash.
+
+```sh
+python -B F:/projects/agentic-devops/.agents/skills/cicd/github/scripts/product_github.py F:/projects/agentic-website-builder --guided
+```
+
+1. **W** starts the guided launch. It calls GitHub through gh to check the account and repository.
+   Use **H** to sign in if needed. Confirm **A owner/product** only for a new repository.
+2. Type **LINK product** to initialize Git in the export folder and connect the default branch.
+3. Review the generated .agents/skills launchers, product skill and scripts, MVP summary,
+   Copilot instructions and automation. Enter accepts the proposed commit title.
+   Ctrl+O accepts the body. Close the preview with Q. **PUSH owner/product** commits
+   the reviewed files and pushes them to the default branch. Actions may run.
+   The adapter compares the remote commit ID with the local one.
+4. **B** creates or links the MVP Project. **C** separately publishes approved work item titles.
+   The draft excludes raw planning files, budgets, titles and the private brief.
+5. Use **T** after an interrupted push to verify or retry the draft. For offline work,
+   **L** initializes Git and **O** generates local files. Return with **W** when connected.
+   Review conflicting files or history before continuing. The adapter never force pushes.
+
 
 ## Controls and administration
 

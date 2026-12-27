@@ -170,6 +170,13 @@ class Builder:
             parent = Path(root).expanduser().resolve(strict=True)
             if any((d/'.git').exists() for d in (parent,*parent.parents)):
                 raise ValueError('Choose a private directory outside Git.')
+            previous = parent/self.plan['product']/'product.json'
+            if previous.is_file():
+                print('Existing export found. No files replaced. Continuing with the saved snapshot.')
+                self.file = str(previous)
+                self.ui.remember('bundle',self.file)
+                self.github(previous)
+                return
             dest = export(root,self.plan,self.text[0],items)
             self.file = str(dest/'product.json')
             self.ui.remember('bundle',self.file)
@@ -205,10 +212,21 @@ class Builder:
             print('Open GitHub > M in the trusted DevOps checkout and select',path)
             return
         print('DevOps adapter',adapter)
+        print('OPEN checks GitHub immediately. Review each write separately.')
         if self.ui.ask('Type OPEN to start this trusted local adapter')=='OPEN':
-            subprocess.run([sys.executable,'-B',str(adapter),str(snapshot)],check=True)
+            subprocess.run([sys.executable,'-B',str(adapter),str(snapshot),'--guided'],check=True)
 
     def wizard(self):
+        if self.step==5 and self.file and Path(self.file).is_file() and self.plan['mode']=='GitHub only':
+            print('Saved product export:',self.file)
+            next_action = self.ui.menu('Continue product setup',[
+                ('G','>','Resume GitHub launch from saved export'),
+                ('E','>','Review or export a different draft'),('B','<','Back')])
+            if next_action=='G':
+                self.github(self.file)
+                return
+            if next_action=='B':
+                return
         while True:
             i = self.step
             name = STEPS[i]
@@ -244,7 +262,7 @@ class Builder:
         shortcuts = 'ILSBCE'
         while True:
             try:
-                print('Local planning | Copilot only | brief and titles live in this session only')
+                print('Product builder | G checks GitHub and publishes a reviewed draft | Copilot only')
                 rows = [('W','>','Wizard / resume step '+str(self.step+1))]
                 rows += [(k,'>',title) for k,title in zip(shortcuts,STEPS)]
                 rows += [('G','>','GitHub administration from export'),('D','>','Discover Git and gh'),
