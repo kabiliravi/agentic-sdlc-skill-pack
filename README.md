@@ -5,6 +5,13 @@
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
+## Context help
+
+Press **?** on a highlighted skill, action or provider to open read-only help.
+Use the arrows, Page Up/Down and **/** to search. **Q** or Esc returns without running the action.
+In line mode use **?** followed by the shortcut, for example **?G** on the AI provider menu.
+[API keys for all 12 options and menu controls](.agents/skills/common/README.md).
+
 ## Multiline editor
 
 AI questions and diagnostic excerpts open a scrollable editor in an interactive terminal.

@@ -121,3 +121,12 @@ Use `ui.edit(title, initial='', limit=24000)` for visible multiline input. Catch
 Bundle scripts/text_editor.py and common/text_editor.py. Keep hidden credentials, approvals and
 read-only log viewing separate. Ctrl+O returns text and Ctrl+X discards on confirmation.
 Test paste, scrolling, cancellation, undo, redo and a fresh generated skill in isolation.
+
+## Context help
+
+Use menu_key or UI.menu for selectable actions. Highlight a row and press ? to open
+the read-only viewer. Q or Esc must restore the selection without executing it.
+Document each action in the skill README as a bullet with a backtick-quoted label,
+a space, a dash and an explanation of inputs, effects and recovery. Longer matching
+prefixes take precedence. Keep official credential links and instructions in
+common/README.md. Test ? before authentication and during hidden token entry.

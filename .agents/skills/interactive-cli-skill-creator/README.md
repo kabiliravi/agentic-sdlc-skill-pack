@@ -65,3 +65,9 @@ for external text. Keep secrets out of visible fields. Log viewing remains read-
 The editor never writes a file or runs the buffer. Use the separate **DRAFT** prompt for
 AI change proposals. In a plain terminal follow the line prompts. A single period ends
 multiline input and `/cancel` abandons it when those instructions are displayed.
+
+## Menu help
+
+Highlight a row and press **?** to read its guide. Scroll with arrows or Page Up/Down,
+search with **/** and return with **Q** or Esc. For [provider keys and menu controls](../common/README.md),
+open **@**, highlight a provider and press **?** before signing in.

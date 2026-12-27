@@ -42,7 +42,8 @@ def plan(repo, name, brief, tools, root):
 # Reviewed previous catalog/transport support the same launch API. Reuse them
 # without editing the target checkout. Unknown local modifications still block.
 COMPATIBLE = {
-    'catalog.py': ('0650f3b1f2cedcd51056ce26b4ae8dec767487e879d483edcd1139033004e422',
+    'catalog.py': ('0e090e1ccc3b961ea3da9018c29086dceb65c3ca1b80cf1c3610958259c17997',
+                   '0650f3b1f2cedcd51056ce26b4ae8dec767487e879d483edcd1139033004e422',
                    '133542fd4825ce6e89e4b767d15720e46f542622d81c173ea38023baf75c920c',
                    '80edda529b2dc49ecf1c01b9f75fb93a587f855b727d2f737823e918ad3ffd84',
                    '7ec25496d69f22b0d9bc8e3e70903c92c74ecc1b17cc28eff101fc6fff334ac2',
@@ -67,6 +68,9 @@ def shared_files(repo, root):
              parent/'common/skill_vault.py': HERE/'skill_vault.py',
              parent/'common/catalog.py': ASSETS/'catalog.py',
              parent/'common/skill_ui.py': HERE/'ui.py'}
+    guide = HERE.parents[1]/'common/README.md'
+    if guide.is_file() and guide.resolve() == guide:
+        files[parent/'common/README.md'] = guide
     for ext in ('sh', 'bat', 'ps1'):
         files[parent/('start.' + ext)] = ASSETS/('parent.' + ext)
     for target, source in files.items():
@@ -74,6 +78,8 @@ def shared_files(repo, root):
             raise ValueError('Linked catalog path: ' + str(target))
         if target.exists():
             existing = target.read_text('utf8')
+            if target.name == 'README.md' and existing.startswith(source.read_text('utf8').rstrip() + '\n'):
+                continue
             if hashlib.sha256(existing.encode()).hexdigest() in COMPATIBLE.get(target.name, ()):
                 continue
             if existing != source.read_text('utf8'):
@@ -99,6 +105,8 @@ def create(repo, name, brief, tools, root, apply=False):
         (stage / 'README.md').write_text(f"""# {name}
 
 [Skill guide](SKILL.md) | [Plan](references/plan.md)
+
+Highlight an action and press **?** for read-only help. In **@** use **?** on a provider for key setup. **Q** returns.
 
 ## Walk through the task
 

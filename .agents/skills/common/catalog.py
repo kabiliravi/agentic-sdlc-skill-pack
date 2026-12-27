@@ -71,7 +71,7 @@ def choose(items, cursor, title, back, toggle):
                     ui.paint(description[:width-5].ljust(width-5), '97;44' if mark == '>' else '0'))
     shortcuts = ['Enter Open'] + ([toggle] if toggle else []) + ['! Guide', '@ AI help', 'Z Logs','X Back' if back else 'X Exit']
     if ui.VT:
-        ui.frame(title, rows, 'Up/Down  PgUp/PgDn  |  Select by letter or Enter',
+        ui.frame(title, rows, '? Help  |  Up/Down  PgUp/PgDn  |  Letter or Enter',
                  shortcuts, cursor, len(items))
         answer = ui.key().upper()
     else:
@@ -90,6 +90,13 @@ def choose(items, cursor, title, back, toggle):
         return cursor, 'toggle'
     if answer in ('X','BACK'):
         return cursor, 'exit'
+    if answer == '?':
+        selected = items[cursor][1]
+        if isinstance(selected, Path):
+            ui.show_help(selected.name, ui.help_text(selected/'README.md') or ui.help_text(selected/'SKILL.md'), inside=True)
+        else:
+            ui.show_help('Catalog', 'Enter opens the highlighted phase or linked catalog. X returns. Select a skill and press ? to read its guide.', inside=True)
+        return cursor, None
     if answer == '!':
         return cursor, 'guide'
     if answer == '@':
@@ -129,7 +136,7 @@ def walkthrough(folder):
             rows.append(('D', '>', 'Mark reviewed and advance'))
         rows.append(('X', '<', 'Return to catalog'))
         if ui.TTY:
-            action = ui.menu_key('Developer walkthrough', rows, ui.key)
+            action = ui.menu_key('Developer walkthrough', rows, ui.key, folder=folder)
         else:
             for key, _, label in rows:
                 print(f'[{key}] {label}')

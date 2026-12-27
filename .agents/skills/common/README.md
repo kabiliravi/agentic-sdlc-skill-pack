@@ -1,0 +1,179 @@
+# AI provider setup and menu help
+
+Use **@** to open AI help. Highlight a provider and press **?** before choosing it.
+In a line-based terminal enter **?O** for OpenAI or **?** for all providers.
+At the hidden API token prompt type **?** and Enter for the selected guide.
+Press **Q** or Esc to return. No account or package installation is required to read help.
+
+## Credential safety and troubleshooting
+
+Use a trusted machine. The selected machine runs the provider client and owns any saved login.
+Choose the correct project, restrict permissions and set a budget or expiry where available.
+Enter the secret only at the hidden token prompt. Never include it in a question, log, README or Git commit.
+An existing vault offers U to reuse, N to replace after verification, O to enter once and F to forget locally.
+SAVE is optional after a successful request. Forgetting a local copy does not revoke the remote key.
+Revoke exposed keys at the provider, replace the stored login and check usage.
+Verify a new key with a short non-sensitive H request and inspect the preview before typing SEND.
+Requests can incur charges. For 401 check key and expiry, for 403 check model and project permissions,
+for 404 check the deployment name or endpoint, and for 429 check billing and rate limits.
+
+## Provider setup
+
+### [Z] Azure OpenAI
+
+1. Open the [Azure portal](https://portal.azure.com/) and select the subscription and Azure OpenAI resource.
+2. Under Resource Management open Keys and Endpoint. Copy one active key and note the resource name.
+3. In [Foundry](https://ai.azure.com/) deploy a supported chat model or copy an existing deployment name.
+4. Enter just the resource name, verify https://RESOURCE.openai.azure.com/openai/v1/ and enter the deployment name as Model ID.
+5. Paste the resource key at the hidden prompt. If local key authentication is disabled, this key-based option cannot sign in. Ask the resource owner about approved access.
+
+[Microsoft endpoint guide](https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview)
+
+### [F] Microsoft Foundry
+
+1. Open [Microsoft Foundry](https://ai.azure.com/) and select the project containing the model deployment.
+2. Find its connected Foundry resource. Open that resource in the [Azure portal](https://portal.azure.com/) and copy a key from Keys and Endpoint if key access is enabled.
+3. Copy the deployment name from the model deployment. Enter the resource name without the project path.
+4. Verify https://RESOURCE.services.ai.azure.com/openai/v1/ and use the deployment name as Model ID. This adapter requires a deployment supporting the OpenAI-compatible API.
+5. Enter the matching resource key. A project URL or an Entra access token is not a resource key.
+
+[Microsoft SDK and endpoint guide](https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview)
+
+### [V] Vertex AI express
+
+1. Follow the [Google Cloud express mode setup](https://docs.cloud.google.com/gemini/platform/models/start/express-mode) and sign in with an eligible Google Cloud account.
+2. Complete express onboarding and copy the API key provided by the express console. For an existing express account, open its API keys page and create or select a key.
+3. Choose a model available in express mode. Paste the express key at the hidden prompt.
+4. This adapter uses the Google Gen AI client with Vertex enabled. It does not load a service account JSON file. Check express eligibility, billing and quotas if onboarding is unavailable.
+
+[Google Cloud console](https://console.cloud.google.com/)
+
+### [L] Local OpenAI-compatible
+
+1. Start a trusted local server with a chat model installed. For Ollama, check installed names with `ollama list`.
+2. Enter the loopback port. Ollama normally uses 11434. Confirm http://127.0.0.1:PORT/v1/ is your server.
+3. Select a listed chat model. R refreshes, P changes ports, M accepts an exact ID and X returns.
+4. Leave authentication off for an unauthenticated server. If your server enforces authentication, create a token in that server's own configuration and answer Y. Never send a cloud key to this endpoint.
+
+[Ollama compatibility guide](https://docs.ollama.com/openai)
+
+### [T] CrewAI analyst and reviewer
+
+1. This skill configures both CrewAI agents to use OpenAI. Open [OpenAI API keys](https://platform.openai.com/api-keys).
+2. Select a funded project, create a secret key, give it a purpose-specific name and copy it immediately.
+3. Choose an accessible OpenAI chat model and enter the OpenAI key. No CrewAI platform token is required here.
+4. SEND authorizes both analysis and review. Budget for multiple model calls.
+
+[CrewAI model configuration](https://docs.crewai.com/en/concepts/llms)
+
+### [M] Microsoft AutoGen review
+
+1. The two AutoGen agents in this skill use the OpenAI chat client. Open [OpenAI API keys](https://platform.openai.com/api-keys).
+2. Select an API project with billing and model access. Create and copy a new secret key.
+3. Select an OpenAI model supported by the client, then paste the OpenAI key. An Azure resource key belongs under Z or F.
+4. SEND starts the analyst and reviewer exchange and may incur multiple charges.
+
+[AutoGen OpenAI client](https://microsoft.github.io/autogen/stable/reference/python/autogen_ext.models.openai.html)
+
+### [O] OpenAI
+
+1. Sign in to the [OpenAI API key page](https://platform.openai.com/api-keys) and select the intended organization and project.
+2. Choose Create new secret key, name it for this CLI and grant only the permissions needed for the model requests.
+3. Copy the key immediately. Choose a model available to your API project and paste the key at the hidden prompt.
+4. Check API billing and model access separately from your ChatGPT subscription.
+
+[OpenAI key management](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key)
+
+### [C] Claude
+
+1. Open the [Claude Console API keys page](https://platform.claude.com/settings/keys) and choose the intended workspace.
+2. Create a developer API key, name it for this CLI and copy the secret.
+3. Enter an enabled Claude model ID, then paste the developer key. Check workspace access and API credits if a request fails. Your Claude chat login cannot be used as a key.
+
+[Claude API key guide](https://platform.claude.com/docs/en/get-api-key)
+
+### [G] Gemini
+
+1. Sign in to [Google AI Studio](https://aistudio.google.com/apikey) and accept the relevant terms.
+2. Choose Create API key and select or import the Google Cloud project that should own usage. Copy the new key.
+3. Choose an available Gemini Developer API model. Paste the key and check project restrictions and quotas if access fails.
+4. Use V for a Google Cloud express key.
+
+[Gemini key management](https://ai.google.dev/gemini-api/docs/api-key)
+
+### [Q] Groq
+
+1. Sign in to [GroqCloud API Keys](https://console.groq.com/keys). Select the team and project for this CLI.
+2. Choose Create API Key, name it, set an expiry if offered and copy it. Ask the team owner if creation is unavailable.
+3. Select an enabled [Groq model](https://console.groq.com/docs/models) and paste the key. Review project limits for rate errors.
+
+[Groq quickstart](https://console.groq.com/docs/quickstart)
+
+### [H] GitHub Copilot
+
+1. Verify that your GitHub account has Copilot access and that your organization allows the CLI.
+2. Open [fine-grained personal access tokens](https://github.com/settings/personal-access-tokens/new). Select your personal account as resource owner.
+3. Set a name and short expiration. Keep repository access minimal. Under account permissions add Copilot Requests.
+4. Generate and copy the token. Enter an available Copilot model and paste the token at the hidden prompt.
+5. This integration starts the Copilot runtime. A repository-only token or a classic PAT will not provide the required permission.
+
+[GitHub Copilot CLI authentication](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
+
+### [A] Google Antigravity
+
+1. This CLI uses the Antigravity SDK with Gemini Developer API authentication. Open [Google AI Studio](https://aistudio.google.com/apikey).
+2. Select a project, create a Gemini API key and copy it. A browser session, IDE login or OAuth cookie is not required.
+3. Leave Model ID blank for the SDK default or enter a supported model. Enter the Gemini key at the hidden prompt.
+4. The local agent runtime uses a temporary workspace with tools disabled. Model requests still use the configured cloud account.
+
+[Antigravity SDK authentication](https://antigravity.google/docs/sdk/authentication/)
+
+
+
+## Menu controls
+
+Highlight a row and press **?**. Help opens locally, without executing the row.
+Use arrows or Page Up/Down to scroll. **/** searches, **Tab** or **N** moves to the next match,
+**P** goes back, **C** toggles case and **R** toggles regular expressions. Close with Q or Esc.
+In line mode enter **?** for the menu or **?B** for option B.
+
+- `AI help` — Select a model provider, use H to diagnose, R to consult indexed guides or C to propose a change. Press ? on any provider before signing in.
+- `Troubleshoot` — Explain a failure and include only sanitized evidence. Check the preview and approve SEND only if the content is safe to share.
+- `Ground in guides` — Retrieve local guide excerpts. Choose L for LangGraph or Enter for the built-in sequence. Verify each citation in the guide.
+- `Customize skill` — Choose a source file for review. SEND requests a proposal. DRAFT saves the suggestion outside Git without applying it.
+- `SSH Linux` — Connect to the target over SSH. Check the host fingerprint independently. Discovery and later actions run on that machine.
+- `SSH with a specific` — Choose an existing local login key and verify the host. The private key stays on the workstation.
+- `This machine` — Run on the computer named in the row. Confirm this is the intended host before continuing.
+- `Set up` — Open a prerequisite skill on the intended machine. Recheck the original skill after returning.
+- `Discover` — Check installed tools and paths. Review the target and trust each executable before running version checks.
+- `Check versions` — Run version queries against the tools found on PATH. Resolve unexpected paths first.
+- `Check project` — Inspect project inputs and tool availability before generating files.
+- `Choose project folder` — Select a trusted project root. Later previews and outputs use that directory.
+- `Preview` — Review the proposed output and target. Check for conflicts and obtain approval before the separate write step.
+- `Write previewed` — Save the reviewed draft to the selected project. Check the proposed paths and keep a backup before approval.
+- `Verify last saved` — Check saved outputs against recorded checksums. Investigate missing or changed files before publishing.
+- `Read full workflow` — Open the skill instructions including verification, recovery and prerequisites.
+- `Read workflow` — Read the operating procedure, review safety requirements and locate the rollback instructions.
+- `Save displayed summary` — Export the last report to a new JSON file after SAVE. Review the destination and sensitivity of the summary.
+- `Resume` — Return to a saved selection or target. Review defaults and renew approvals before making changes.
+- `Forget` — Clear the indicated local defaults after checking pending changes. This does not revoke service credentials.
+- `Toggle concise` — Turn brief diagnostic output on or off for this session.
+- `Logs` — Open the latest local log read-only. F lists files, / searches and Q closes the viewer.
+- `Open log viewer` — Browse filtered diagnostic records. F selects another file. Nothing is sent to the AI provider.
+- `Local logs` — Read events from this machine. Remote logs may be held separately on the target.
+- `API explorer` — Inspect available endpoints and scopes. Verify the service and account before authorizing changes.
+- `REST API explorer` — Choose the method, route and parameters. Inspect read results before approving a state change.
+- `Next page` — Fetch or display the next set of entries. A list may change between requests.
+- `Previous page` — Return to the preceding results without executing an item.
+- `Previous step` — Revisit a completed step. Existing build receipts are reused.
+- `Next completed step` — Move forward through recorded steps without submitting another build.
+- `Open skill` — Start the selected tool and exit it to return to this walkthrough.
+- `Ask AI` — Open the assistant with the current step as context. You can review the prompt before transmission.
+- `Mark reviewed` — Record your review in this walkthrough and advance. Verify operational results independently.
+- `Read session logs` — Review the selected skill's recorded events. Use F to select a file and Q to return.
+- `Browse agentic-devops` — Open the linked DevOps catalog. Exit it to return to the current SDLC phase.
+- `Back` — Return to the previous menu. Leaving a menu does not undo operations already submitted.
+- `Return` — Close the current view and return to its caller. Remote work may still be running.
+- `Exit` — Leave this CLI. Check the status of any pending work before trying it again.
+- `Main menu` — Go to the top-level menu. Review any unfinished operations before restarting.
+- `Connected service` — Return to the current connection's operation list without selecting a new target.
