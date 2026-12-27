@@ -19,4 +19,4 @@ When the catalog is included, run sh start.sh or .\start.bat from the installed 
 
 ---
 
-[LGPL v3 or later](../../../../LICENSE) · [Incorporated GPL v3 terms](../../../../COPYING)
+[GPL v3 only](../../../../LICENSE)

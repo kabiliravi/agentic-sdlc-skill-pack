@@ -12,9 +12,11 @@ What license applies to the files my tool put in that repository?
 
 That question matters just as much to me as whether I can sell an enterprise edition of my own tools. I want developers to know what they can ship. I also want to leave room for a business built around the software I maintain.
 
-The two projects behind this decision are the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-sdlc-skill-pack) and [Agentic DevOps](https://github.com/kabiliravi/agentic-devops). Both currently identify their license as **LGPL-3.0-or-later**. I’m considering a move to the GNU General Public License and a future commercial offering with additional capabilities.
+The two projects behind this decision are the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-sdlc-skill-pack) and [Agentic DevOps](https://github.com/kabiliravi/agentic-devops). At the time of writing, both projects identified their license as **LGPL-3.0-or-later**. I was considering a move to the GNU General Public License and a future commercial offering with additional capabilities.
 
 **The short answer is yes, provided I hold the rights needed for each edition.** I can offer code I own under the GPL and separately license that same code under commercial terms. I can also write additional proprietary features. The critical questions are who controls each component, what earlier recipients can still do, and what I actually deliver to a customer.
+
+**Update:** Both community projects have since adopted GPL-3.0-only for new distributions. See the [current licensing guide](../../legal/README.md).
 
 This is a planning document, not a license change, a commercial offer or legal advice. The examples assume version 3 of the GNU licenses unless stated otherwise. A lawyer familiar with the relevant jurisdictions should review the rights and agreements before a commercial release.
 

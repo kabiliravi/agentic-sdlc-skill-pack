@@ -23,4 +23,4 @@ Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose D to check
 
 ---
 
-[LGPL v3 or later](../../../LICENSE) · [Incorporated GPL v3 terms](../../../COPYING)
+[GPL v3 only](../../../LICENSE)

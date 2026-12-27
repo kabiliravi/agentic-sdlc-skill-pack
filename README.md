@@ -1,11 +1,19 @@
 # Agentic SDLC Skill Pack — Copilot / Codex / Claude
-<!-- Version: 1.0.0 | License: LGPL-3.0-or-later | Author: Nasim Kabiliravi <kabiliravi@gmail.com> | Website: https://kabiliravi.com | LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/ -->
+<!-- Version: 1.0.0 | License: GPL-3.0-only | Author: Nasim Kabiliravi <kabiliravi@gmail.com> | Website: https://kabiliravi.com | LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/ -->
 
 **Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi) · [**Donate Now**](https://www.paypal.com/donate/?business=kabiliravi%40gmail.com)
 
 [Browse illustrated workflows](#illustrated-skill-catalog) | [Enterprise AI and RAG lab](docs/README.md)
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
+
+## Licensing and commercial options
+
+Copyright © 2026 Nasim Kabiliravi for his original material. The community edition uses the [GNU General Public License version 3 only](LICENSE) (`GPL-3.0-only`). Earlier releases retain their original grants. Other authors retain their rights.
+
+Nasim Kabiliravi, acting as an individual, welcomes [commercial licensing inquiries](COMMERCIAL-LICENSING.md) for components he is authorized to license separately. Commercial use under the GPL does not require payment.
+
+Review [generated outputs](GENERATED-OUTPUTS.md), [contributions](CONTRIBUTING.md), [third-party notices](THIRD-PARTY-NOTICES.md), [trademarks](TRADEMARKS.md) and [licensing guide](legal/README.md).
 
 ## From review to issue
 
@@ -327,4 +335,4 @@ Open a guide to see its workflow, operator decisions and practice question. The 
 
 ---
 
-[LGPL v3 or later](LICENSE) · [Incorporated GPL v3 terms](COPYING) · [**Donate Now**](https://www.paypal.com/donate/?business=kabiliravi%40gmail.com)
+[GPL v3 only](LICENSE) · [**Donate Now**](https://www.paypal.com/donate/?business=kabiliravi%40gmail.com)

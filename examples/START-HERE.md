@@ -25,4 +25,4 @@ retrieval option to review the context before sharing. Keep project approvals in
 
 ---
 
-[LGPL v3 or later](../LICENSE) · [Incorporated GPL v3 terms](../COPYING)
+[GPL v3 only](../LICENSE)

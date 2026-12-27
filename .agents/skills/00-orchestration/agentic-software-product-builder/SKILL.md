@@ -21,4 +21,4 @@ Run `python -B scripts/cli.py` on a trusted workstation.
 
 ---
 
-[LGPL v3 or later](../../../../LICENSE) · [Incorporated GPL v3 terms](../../../../COPYING)
+[GPL v3 only](../../../../LICENSE)

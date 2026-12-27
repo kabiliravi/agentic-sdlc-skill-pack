@@ -9,7 +9,7 @@ description: Generate production-grade implementation per approved deployable re
 
 <!--
 Version: 1.0.0
-License: LGPL-3.0-or-later
+License: GPL-3.0-only
 Author: Nasim Kabiliravi <kabiliravi@gmail.com>
 Website: https://kabiliravi.com
 LinkedIn: https://www.linkedin.com/in/nasim-kabi-liravi/
@@ -43,4 +43,4 @@ Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose L for this
 
 ---
 
-[LGPL v3 or later](../../../../LICENSE) · [Incorporated GPL v3 terms](../../../../COPYING)
+[GPL v3 only](../../../../LICENSE)

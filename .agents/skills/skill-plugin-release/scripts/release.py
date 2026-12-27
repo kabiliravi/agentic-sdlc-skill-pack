@@ -77,7 +77,11 @@ def collect(repo, name, version, source=None):
                 if key in files and files[key] != data:
                     raise ValueError('Conflicting shared runtime. Choose one --source.')
                 files[key] = data
-    for path in ('LICENSE', 'COPYING', 'LICENSE.md', 'NOTICE'):
+    for path in ('LICENSE', 'COPYING', 'LICENSE.md', 'NOTICE', 'COPYRIGHT',
+                 'COMMERCIAL-LICENSING.md', 'GENERATED-OUTPUTS.md', 'THIRD-PARTY-NOTICES.md',
+                 'TRADEMARKS.md', 'CONTRIBUTING.md', 'legal/README.md', 'legal/CONTRIBUTION-POLICY.md',
+                 'legal/INDIVIDUAL-CLA.md', 'legal/CORPORATE-CLA.md', 'legal/LICENSING-FAQ.md',
+                 'templates/generated-release-notes.md'):
         if path in paths:
             files[path] = safe(repo, path).read_bytes()
     if 'skill-samples.json' in paths:

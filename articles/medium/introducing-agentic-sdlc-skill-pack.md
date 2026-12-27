@@ -133,4 +133,4 @@ If you try the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-s
 
 ---
 
-[LGPL v3 or later](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/LICENSE) · [Incorporated GPL v3 terms](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/COPYING)
+[GPL v3 only](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/LICENSE)

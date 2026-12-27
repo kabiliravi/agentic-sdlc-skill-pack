@@ -15,4 +15,4 @@ disclosure cannot be undone. Revoke exposed credentials immediately.
 
 ---
 
-[LGPL v3 or later](../../../../../LICENSE) · [Incorporated terms](../../../../../COPYING)
+[GPL v3 only](../../../../../LICENSE)
