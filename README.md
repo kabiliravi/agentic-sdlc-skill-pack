@@ -7,6 +7,14 @@
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
+## Plan a new software product
+
+Open **00-orchestration → agentic-software-product-builder → W**. Start with
+`agentic-website-builder` or enter a different product. Select GitHub Projects,
+feature and issue tracking, license, Copilot and Actions, or compare a custom stack.
+[Wizard, costs and launch checklist](.agents/skills/00-orchestration/agentic-software-product-builder/README.md)
+· [GitHub administration](https://github.com/kabiliravi/agentic-devops/tree/main/.agents/skills/cicd/github#github-product-administration)
+
 ## Wiki publishing
 
 Edit the READMEs here. The [wiki](https://github.com/kabiliravi/agentic-sdlc-skill-pack/wiki) is generated from these files.
@@ -119,6 +127,7 @@ of each workflow. Review the full guide for approvals and delivery requirements.
 
 | Skill | Interactive action |
 | --- | --- |
+| agentic-software-product-builder | Plan an MVP, compare stack budgets and export GitHub work items |
 | sdlc-master-orchestrator | Inventory source files, calculate checksums and prepare a gate register |
 | requirements-business-analysis | Build a requirements CSV with sequential IDs |
 | backlog-capability-epic-story | Build an XLSX hierarchy and export stories for tracker mapping |
@@ -204,6 +213,7 @@ The two authoring skills live directly under .agents/skills/. Phase skills typic
 
 | Phase folder | Skill | Primary outputs |
 | --- | --- | --- |
+| `00-orchestration` | `agentic-software-product-builder` | MVP wizard, stack estimates and GitHub handoff |
 | `00-orchestration` | `sdlc-master-orchestrator` | unified gated workflow and release/hypercare evidence |
 | `01-requirements-analysis` | `requirements-business-analysis` | requirements, business rules, NFR matrix |
 | `02-planning-and-backlog` | `roadmap-gantt-budget` | `project-plan.xlsx`, milestone Gantt, resource loading, budget |
@@ -293,6 +303,7 @@ Open a guide to see its workflow, operator decisions and practice question. The 
 
 | Category | Guide | Workflow |
 | --- | --- | --- |
+| 00-orchestration | [Plan a software MVP](.agents/skills/00-orchestration/agentic-software-product-builder/README.md) | [PNG](.agents/skills/00-orchestration/agentic-software-product-builder/assets/workflow.png) / [draw.io](.agents/skills/00-orchestration/agentic-software-product-builder/assets/workflow.drawio) |
 | 00-orchestration | [Build a source manifest](.agents/skills/00-orchestration/sdlc-master-orchestrator/README.md) | [PNG](.agents/skills/00-orchestration/sdlc-master-orchestrator/assets/workflow.png) / [draw.io](.agents/skills/00-orchestration/sdlc-master-orchestrator/assets/workflow.drawio) |
 | 01-requirements-analysis | [Requirements traceability](.agents/skills/01-requirements-analysis/requirements-business-analysis/README.md) | [PNG](.agents/skills/01-requirements-analysis/requirements-business-analysis/assets/workflow.png) / [draw.io](.agents/skills/01-requirements-analysis/requirements-business-analysis/assets/workflow.drawio) |
 | 02-planning-and-backlog | [Backlog construction](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/README.md) | [PNG](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/assets/workflow.drawio) |

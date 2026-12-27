@@ -325,5 +325,15 @@
     "Build local ZIP",
     "Inspect extracted launchers",
     "Untracked, nonignored files can enter a release. Inspect the archive for sensitive artifacts before distribution."
+  ],
+  "agentic-software-product-builder": [
+    "Plan a software MVP",
+    "Name product and owner",
+    "Review license and access",
+    "Select services by phase",
+    "Draft features and issues",
+    "Compare monthly costs",
+    "Verify export and GitHub",
+    "Review repository visibility and project ownership before publishing. Estimates use editable assumptions."
   ]
 }

@@ -1,6 +1,6 @@
 {
   "config/enterprise-standards.yaml": "b2784c813970e12fcfe1e322bd15de20ed57bb4abd4684a0b7309ef5626cd44a",
   "config/project.yaml": "9485259c1f6375287ea4e42a29752d5162319c83849d84f2909367eccb25583b",
-  "schemas/artifact-contract.md": "133b3df02049dfb3cb7aa5a018fd4d7c9eeff6d92adc91068e2b227d3d8c4af5",
-  "examples/START-HERE.md": "084f62b344971b778f7fc2ed660654670339983af6a23047cb0ffef21d302ab7"
+  "schemas/artifact-contract.md": "033d9d76f9682399c58be21d5fab8d79fbc68c3a52ed9d2d3acc9f92f7b279a2",
+  "examples/START-HERE.md": "5e67e81c1bd0aab71023abc40a6e590c6f1ff7cdd20a34e7b5210dd10972dad3"
 }

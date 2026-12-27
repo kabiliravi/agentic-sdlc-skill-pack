@@ -42,7 +42,8 @@ def plan(repo, name, brief, tools, root):
 # Reviewed previous catalog/transport support the same launch API. Reuse them
 # without editing the target checkout. Unknown local modifications still block.
 COMPATIBLE = {
-    'catalog.py': ('0e090e1ccc3b961ea3da9018c29086dceb65c3ca1b80cf1c3610958259c17997',
+    'catalog.py': ('5e61278107d1d814c49847ad42a3e14f5b628bd72e86d69ea3a56be1d2fe8132',
+                   '0e090e1ccc3b961ea3da9018c29086dceb65c3ca1b80cf1c3610958259c17997',
                    '0650f3b1f2cedcd51056ce26b4ae8dec767487e879d483edcd1139033004e422',
                    '133542fd4825ce6e89e4b767d15720e46f542622d81c173ea38023baf75c920c',
                    '80edda529b2dc49ecf1c01b9f75fb93a587f855b727d2f737823e918ad3ffd84',

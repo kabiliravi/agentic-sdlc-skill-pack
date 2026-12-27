@@ -110,6 +110,17 @@ def choose(items, cursor, title, back, toggle):
     return ui.move(answer, cursor, page, len(items)), None
 
 
+def product_help(name, folder, evidence=''):
+    import skill_ai
+    providers = skill_ai.PROVIDERS
+    try:
+        if name == 'agentic-software-product-builder':
+            skill_ai.PROVIDERS = {'H': providers['H']}
+        skill_ai.help_session(name, folder, evidence=evidence)
+    finally:
+        skill_ai.PROVIDERS = providers
+
+
 def walkthrough(folder):
     """Track operator-reviewed steps in memory. Never interpret guide text as commands."""
     guide = folder / 'README.md'
@@ -146,8 +157,7 @@ def walkthrough(folder):
         if action == 'O':
             open_skill(folder)
         elif action in ('A', '@'):
-            from skill_ai import help_session
-            help_session(folder.name, folder, evidence=f'Guide step {index+1}: {step}')
+            product_help(folder.name, folder, evidence=f'Guide step {index+1}: {step}')
         elif action in ('Z', 'LOG'):
             ui.view_logs([folder.name])
         elif action == 'P' and index:
@@ -180,7 +190,7 @@ def main():
         title = group or f'Skills / {len(folders)}'
         toggle = ''
         if group:
-            items = [(label(p), p) for p in groups[group]]
+            items = [(label(p), p) for p in sorted(groups[group], key=lambda p: p.name != 'sdlc-master-orchestrator')]
             if group == '06-deployment-and-infrastructure' and (ROOT/'common/devops.py').is_file():
                 items.append(('Open agentic-devops catalog', None))
         elif groups and not flat:
@@ -217,9 +227,8 @@ def main():
                 else:
                     print('Open a phase first, then highlight a skill.')
             elif action == 'ai':
-                from skill_ai import help_session
                 selected = items[cursor][1]
-                help_session(identifier(selected), selected if isinstance(selected, Path) else None)
+                product_help(identifier(selected), selected if isinstance(selected, Path) else None)
             elif action == 'logs':
                 ui.view_logs([p.name for p in groups.get(group, folders)])
             else:
