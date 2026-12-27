@@ -4,6 +4,8 @@
 
 *How I’m evaluating open-source licensing, enterprise features and the rights customers need when my development tools generate software for them.*
 
+![One codebase branches into an open community workshop and a commercial office building.](open-source-licensing-and-commercial-editions.png)
+
 A developer uses my Agentic SDLC Skill Pack to start a commercial website builder. The wizard creates a repository, writes a GitHub Actions workflow and copies a runnable Python skill into the project. Six months later, the developer wants to sell that product to a customer who requires a private, on-premises installation.
 
 What license applies to the files my tool put in that repository?
