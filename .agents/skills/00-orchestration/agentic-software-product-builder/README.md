@@ -112,6 +112,20 @@ use request count, execution time, memory, concurrency and minimum instances.
 Choose managed browsers for cross-device coverage and managed load tests for
 concurrent traffic. GitHub Actions alone supplies a runner, not those test suites.
 
+## Approvals and AI credentials
+
+For GitHub product approvals such as `B owner/product`, press Tab to complete the
+displayed command. Review the target before pressing Enter. A blank Enter cancels.
+Use **C** to resume issue sync. The adapter matches existing titles, requests missing
+links and checks the board again before reporting any unresolved issue URLs.
+
+In **@** AI help, type SAVE after entering a new token to encrypt it locally before
+the first request. This does not validate the token. Use **U** to reuse it, **N** to
+replace after a successful reply, **O** for one session or **F** to forget.
+Windows uses DPAPI and Linux uses systemd-creds under the current user.
+If encryption fails, the new token stays in memory for this session only.
+Copilot and GitHub CLI sign-in are separate. SEND approves the displayed prompt.
+
 ## Guided operations and AI
 
 **@** inside the builder limits AI help to **H GitHub Copilot**. Choose H for a
