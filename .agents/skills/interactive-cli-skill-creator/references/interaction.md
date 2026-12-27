@@ -94,3 +94,12 @@ Normal workflows require no provider packages or AI credentials.
    Suggestions do not execute commands or modify source files. X returns to the skill.
    To uninstall, remove only the provider environment you installed after verifying its
    path. Forget tokens separately in the provider prompt and revoke them at the issuer.
+
+
+## Keyboard navigation
+
+Use UI.workflow for the main menu and UI.menu for submenus. Use menu_key for custom lists.
+Keep Up/Down, Enter, Home/End, Page Up/Page Down and direct shortcuts available.
+Test arrow selection and shortcut selection on both the target selector and action menu.
+Keep text entry, credentials and explicit confirmations separate from menu selection.
+Verify the standalone scripts/ui.py matches common/skill_ui.py after generation.

@@ -82,3 +82,12 @@ review checkpoint to docs/workflows.json when working inside a platform catalog.
 the editable diagram and PNG, embed them in the README, and run the retrieval and wiki tests.
 Keep R available for cited answers. Configure private providers and external integrations only
 for an authorized target. Use offline checks during development.
+
+
+## Keyboard navigation
+
+Use UI.workflow for the main menu and UI.menu for submenus. Use menu_key for custom lists.
+Keep Up/Down, Enter, Home/End, Page Up/Page Down and direct shortcuts available.
+Test arrow selection and shortcut selection on both the target selector and action menu.
+Keep text entry, credentials and explicit confirmations separate from menu selection.
+Verify the standalone scripts/ui.py matches common/skill_ui.py after generation.
