@@ -1,135 +1,115 @@
-# What should happen when someone clicks Export twice?
+# Building the Agentic SDLC Skill Pack
 
 **Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
 
-*An introduction to the Agentic SDLC Skill Pack, from a one-line feature request to a test that can catch the wrong implementation.*
+*How I’m turning the work between a business requirement and a software release into reusable skills for developers and AI assistants.*
 
-![A single export button branches into two identical reports](introducing-agentic-sdlc-skill-pack.png)
+![Building the Agentic SDLC Skill Pack. A terminal connects requirements, architecture, development and release through a review gate.](introducing-agentic-sdlc-skill-pack.png)
 
-I once asked a command-line tool to start a Jenkins build. It came back with a build number, a failure and a convincing explanation of what went wrong.
+The first screen I want to see when I bring an AI assistant into a software project is a list of what we know, what we’re missing and who can make the next decision.
 
-There was one problem. The build was from yesterday.
+That preference explains a lot about the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-sdlc-skill-pack), an open-source project I’m building around the software development life cycle. When you run the master orchestrator’s local preview, you get two surprisingly ordinary files. One lists the source documents. The other lists the decisions the team still needs to make.
 
-When I opened Jenkins, I could see the old failure. I couldn’t tell from the tool’s response whether my new request had even made it into the queue. And because the job could deploy an application, I had a reason to hesitate before pressing Build again.
+Every decision starts as **pending**.
 
-That experience changed the question I ask when I read a requirement like this one.
+I put that detail first because it captures the problem I’m working on. An AI assistant can turn a paragraph into a plausible backlog in seconds. If one sentence in that paragraph was a suggestion from an early workshop, how would the developer reading story 27 know that nobody had approved it?
 
-> A customer can export their monthly report.
+I want the answer to survive the trip from the workshop to the release.
 
-**What should the customer do if they click Export and nothing happens?**
+## Why I put the process in a Git repository
 
-Let’s use a fictional reporting application to follow that question through the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-sdlc-skill-pack). You can try the first part locally with a CSV file. You won’t need a model subscription, a cloud account or a ticketing system.
+Think about all the context a team needs to repeat when it starts a new project. What counts as an approved requirement? How do we name a component? Where do we record an architecture decision? Who owns the estimate? What evidence does a release reviewer expect?
 
-## Three people could ship three different features
+I could put those instructions into a long prompt. Then someone would improve a copy, someone else would keep using the original, and we’d have to compare chat histories to work out why two projects produced different results.
 
-Imagine a customer clicks Export. The server accepts the request, but the browser loses the response. Five seconds later, the customer clicks again.
+I wanted to be able to review a change to the process the same way I review a change to code. If we decide that every requirement needs an owner and an observable acceptance method, I want to see where that rule is documented, what the tool checks and what happens when we leave a field blank.
 
-A front-end developer might disable the button until the request finishes. A back-end developer might create a job for each request and return a tracking number. A tester might click once, wait for the download and check that the totals match.
+That led me to organize the repository around **skills**. Each skill has a defined job, instructions a compatible agent can read, a guide a person can follow and scripts for the parts that can be checked or generated consistently.
 
-All three could point to the original sentence and say they’d covered it. The customer could still end up with two exports.
+## What I’ve built so far
 
-Before writing a story, I’d bring one concrete choice to the product owner. If the browser retries the same operation, should the customer get a second report or a way to find the first one?
+The pack has 16 skills. Fourteen sit in eight numbered phases, from **00 Orchestration** through **07 Documentation and Publishing**. Two more help me create interactive skills and package releases of the skill pack itself.
 
-For this example, suppose we agree on the following behavior.
+The [master orchestrator](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/00-orchestration/sdlc-master-orchestrator/SKILL.md) describes how the phases depend on each other. Each skill also works independently. A team with an approved backlog can go straight to architecture. A developer who needs a CI pipeline can start in phase 06.
 
-> If the same customer retries an identical export with the same request key within ten minutes, return the original job ID and create no additional job.
+Here’s how I think about the work that moves between those phases.
 
-That sentence gives us something we can observe. It also leaves a useful distinction intact. A customer might deliberately request a fresh copy of the same report. Selecting the same month twice doesn’t tell us whether the second click was a retry.
+**Requirements and planning.** The requirements tool turns structured input into a draft register. The backlog tool groups stories under capabilities and epics. One worksheet I care about is called `Requirement_Trace`. It puts requirement IDs next to story IDs so a reviewer can ask which business decision justifies a particular piece of work.
 
-## Where the skill pack fits
+**Architecture and development.** The architecture tool takes connections described by source, destination and protocol and builds an editable draw.io component map. Someone can move a component, question a dependency or point out a missing system. Other skills cover naming standards, repository layout, application code and unit tests.
 
-The repository contains 16 skills covering requirements, planning, architecture, development, testing, delivery and supporting tools. I use the term *skill* for a folder that gives a person and an AI assistant a shared procedure.
+**Testing and delivery.** The API test generator can produce Python checks for expected HTTP responses. The pipeline generator can draft configurations for Jenkins, GitHub Actions, GitLab CI and Azure Pipelines. Infrastructure and publishing have their own review steps. A generated pipeline still needs an owner to check its build environment, permissions and release policy.
 
-Take [requirements-business-analysis](https://github.com/kabiliravi/agentic-sdlc-skill-pack/tree/main/.agents/skills/01-requirements-analysis/requirements-business-analysis). Its README describes the review. Its `SKILL.md` gives an assistant instructions for the work. Its Python script takes structured input and produces a draft requirements register.
+The [illustrated catalog](https://github.com/kabiliravi/agentic-sdlc-skill-pack#illustrated-skill-catalog) includes the workflows and editable diagrams.
 
-There’s a small detail in the [catalog code](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/common/catalog.py) that I particularly like. The terminal walkthrough reads the numbered steps straight from the README. If a team adds a review step to that section, the next person opening the walkthrough sees it.
+## What “agentic” means in this project
 
-Changing the checklist won’t change the Python validation rules. If the team wants to enforce the new rule, that deserves its own code change and test.
+I separate three kinds of work.
 
-![Requirements traceability workflow from input review to acceptance methods](https://raw.githubusercontent.com/kabiliravi/agentic-sdlc-skill-pack/main/.agents/skills/01-requirements-analysis/requirements-business-analysis/assets/workflow.png)
+An **assistant** can read source material, point out contradictions and propose a sequence of tasks. A **script** can check required columns, generate a workbook or verify that a file hasn’t changed. A **person** decides whether an assumption is acceptable and whether the project can proceed.
 
-## Try one requirement in the terminal
+Take a requirement that says a service must be available during business hours. I’d ask an assistant to find every reference to business hours across the supplied documents. I’d want it to flag the difference between a support agreement that says Eastern time and a customer brief that says local time.
 
-Use Bash or Git Bash with Git and Python 3.11 or newer. Clone the repository and make a fresh directory for the example so you can experiment without touching a real project.
+I can write a script that rejects an empty acceptance method. I can’t tell it which agreement the customer intended to approve. That question belongs in the review, with the conflicting sources attached.
+
+This distinction also matters when reading the repository. The orchestration instructions describe a complete delivery process. The local orchestrator command starts with an inventory and a review register. Running it won’t create a Jira project, deploy infrastructure or certify a release.
+
+## Take a five-minute tour with a sample project
+
+You can see that boundary for yourself with Git, Bash or Git Bash, and Python 3.11 or newer. There’s no model account or cloud subscription involved.
 
 ```bash
 git clone https://github.com/kabiliravi/agentic-sdlc-skill-pack.git
 cd agentic-sdlc-skill-pack
 demo=$(mktemp -d)
 mkdir "$demo/inputs"
-cat > "$demo/inputs/requirements.csv" <<'CSV'
-type,statement,source,priority,owner,acceptance_method
-functional,"Retrying the same export within 10 minutes with the same customer, payload and request key returns the original job ID",review-01,high,Reporting team,"Retry after losing the first response and verify one job exists"
-CSV
+echo "Support hours follow Eastern time." > "$demo/inputs/support.md"
+echo "Business hours follow customer local time." > "$demo/inputs/brief.md"
 python -c "from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve())" "$demo"
 bash .agents/skills/start.sh
 ```
 
-Copy the absolute project path printed just before the catalog opens. On Windows, the Python command gives you the path in the format the local Python process understands.
+Copy the project path printed just before the catalog opens.
 
-1. Open **01-requirements-analysis** and highlight **requirements-business-analysis**. If the catalog is in flat view, highlight the skill directly.
-2. Press **!** to open the six-step walkthrough. Use **D** to mark a step reviewed and advance, or **O** to open the skill from the current step.
-3. Choose **L** for this machine. In the skill menu, press **O** to choose the project folder and paste the path you copied.
-4. Press **G** to preview the register. At the CSV prompt, use `inputs/requirements.csv`.
+1. Open **00-orchestration** and highlight **sdlc-master-orchestrator**. If you’re in flat view, select the skill directly.
+2. Press **!** to see the walkthrough. Press **O** to open the tool and choose **L** for this machine.
+3. In the skill menu, press **O** to choose the project directory and paste the path you copied.
+4. Press **G** to preview the files. The sample intentionally leaves out the project configuration and enterprise standards, so expect reminders about missing files.
+5. To keep the drafts, choose **W**, review the destination and type **WRITE**. Press **T** to verify the saved outputs.
 
-The preview should show one requirement for review, a proposed `requirements-register.csv` and a manifest. You’ll also see reminders about missing project configuration and standards. We deliberately started with an almost empty directory.
+Open `outputs/input-manifest.csv`. You should find two source records. Open `outputs/gate-register.csv` and you’ll find eight decisions, including the requirements baseline, design review, system tests and release approval.
 
-The first row gets the ID `REQ-0001` and the status `draft`. The generator assigns IDs in row order. If you reorder the input and generate a fresh register, the IDs can change. Keep that in mind before using one as a permanent reference in a backlog.
+The inventory can tell you exactly which files were supplied. It won’t spot the time-zone conflict on its own. That’s the first review task I’d give an assistant, and I’d ask it to quote both documents before suggesting a question for the customer.
 
-## My favorite part of this demo is making it fail
+![The master orchestrator inventories source documents and identifies gaps for review.](https://raw.githubusercontent.com/kabiliravi/agentic-sdlc-skill-pack/main/.agents/skills/00-orchestration/sdlc-master-orchestrator/assets/workflow.png)
 
-Leave the preview open. In a text editor, change **10 minutes** to **15 minutes** in the input CSV and save it.
+## The part that surprised me was how much terminal work I ended up doing
 
-Now choose **W** and type **WRITE**. The tool should stop with this message.
+Once I had several skills, I kept running into the same usability questions. How do I get back to the previous step? Can I read what an option does before selecting it? If I paste a long error, can I edit out machine names and credentials before sending it anywhere?
 
-```text
-Source changed. Preview again.
-```
+I built shared controls for keyboard navigation, read-only help, log search and multiline editing. I also added an [interactive CLI skill creator](https://github.com/kabiliravi/agentic-sdlc-skill-pack/tree/main/.agents/skills/interactive-cli-skill-creator) so a new skill can start with those conventions.
 
-The [shared phase script](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/common/phase.py) recorded a checksum when it read the input. It checks the file again before writing. The person who reviewed the ten-minute rule never saw the fifteen-minute version.
+One design decision has saved me from maintaining the same procedure in several places. The catalog reads the numbered walkthrough directly from the skill README. The wiki publisher generates its pages from those same READMEs. When I improve a review step, I can change the text once. A change to the actual validation rule still needs code and tests.
 
-Restore the agreed ten minutes, save the CSV, then use **G** again. Review the new preview, choose **W**, type **WRITE** and press **T** to verify the saved outputs. Open `outputs/requirements-register.csv` in the demo directory to read the full row.
+## Where LangChain and LangGraph fit
 
-The verification can tell me whether the saved file matches the manifest. Only the people responsible for the feature can tell me whether ten minutes is the right business rule.
+I added optional AI assistance so a developer can ask a question at the step where they’re stuck. The [AI guide](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/docs/README.md) covers the provider integrations, local model option and retrieval flow.
 
-## The test that would let a bug through
+From a skill menu, **@** opens the assistant. **R** lets you ask a question grounded in the local guides. You can choose the LangGraph retrieval path, inspect the proposed request and decide whether to send it. The guide retrieval feature searches documentation. To review project-specific wording, I need to supply an authorized, sanitized excerpt as well.
 
-The [API system test generator](https://github.com/kabiliravi/agentic-sdlc-skill-pack/tree/main/.agents/skills/05-testing/api-system-test-generator) generates GET checks from a test ID, a path and an expected HTTP status. That’s useful for a quick check that an endpoint responds as expected.
+For the example above, I’d ask the assistant to draft two acceptance tests for a customer in a different time zone, one under each interpretation. Seeing two different expected results for the same request makes the decision much easier to discuss.
 
-Creating an export would usually involve a POST, so I’d write a separate integration test. Even there, it’s tempting to stop at the status code. Imagine the server recorded these two responses for the same request key.
+## What I’m working toward
 
-```text
-First attempt     202 Accepted    job ID 831
-Retry             202 Accepted    job ID 832
-```
+The next question I want the pack to answer well is **what needs another review when a decision changes?**
 
-Both status checks pass. The requirement fails.
+Today, the tools can record source checksums and produce a requirement-to-story worksheet. There’s still work between those two facts and a reliable report showing which stories, diagrams, tests and release decisions a changed requirement affects. A small example is the requirements generator assigning IDs in row order. Reordering a file can change those IDs. Long-lived projects need stable references across revisions.
 
-I’d put a second test in the application’s integration suite. Let the first request reach the server, discard its response, then repeat the request with the same customer, payload and key. Compare the returned ID with the first job recorded by the test harness. Finally, count the jobs created for that operation.
+That’s a useful test of where I take the project next. If a customer changes the definition of business hours three months into delivery, I want the team to find the affected work without rereading three months of conversations.
 
-That last check matters. A service could return the original ID and still enqueue a second job.
+I’m developing the operational side in a companion repository, [agentic-devops](https://github.com/kabiliravi/agentic-devops). Phase 06 can open that catalog when the companion checkout is available. That’s where a pipeline design meets an actual build agent, a repository credential and a running service.
 
-## Where I bring in an AI assistant
-
-At this point I have a much better question for an assistant than “Generate tests for report exports.”
-
-> Review REQ-0001. Identify cases where a retry could create duplicate work even if the API returns the same job ID. Separate tests we can write today from decisions we still need the product owner to make.
-
-From the skill menu, **@** opens the assistant. **R** retrieves relevant guide passages. You can choose the optional LangGraph path for retrieval, inspect the request and decide whether to type **SEND**. The [provider guide](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/common/README.md) explains the available credentials and local model option.
-
-I’d include the sanitized requirement text in the question. The guide explains the procedure. It can’t tell the assistant what the product owner decided in our example.
-
-One question I’d take back to the team is what to do when the customer reuses the request key but changes the month. Returning the original job could give them the wrong report. Creating a new job could hide a client bug. I’d want that decision written down before either behavior became a test expectation.
-
-## Start with one handoff
-
-The [full catalog](https://github.com/kabiliravi/agentic-sdlc-skill-pack#illustrated-skill-catalog) includes a master orchestrator, backlog planning, architecture, CI/CD and publishing. For deployment work, phase 06 can also open the companion [agentic-devops](https://github.com/kabiliravi/agentic-devops) checkout.
-
-My suggestion is to start with a feature your team already shipped. Pick one sentence from the original request and one test that passed. Ask whether the feature could still fail the customer while that test stays green.
-
-For my Jenkins build, the tool could describe a real failure and still leave me wondering whether a new build existed. For the export feature, two successful responses could hide a duplicate job.
-
-What’s the equivalent of that second job in your application?
+If you try the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-sdlc-skill-pack), I’d love to hear about one handoff your team struggles with. What did the next person need to know, and where did the information get lost? A small, anonymized example in a [GitHub issue](https://github.com/kabiliravi/agentic-sdlc-skill-pack/issues) would help me decide what to build next.
 
 ---
 
