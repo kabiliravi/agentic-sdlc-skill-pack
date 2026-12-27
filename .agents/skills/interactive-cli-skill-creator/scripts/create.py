@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 try:
@@ -62,6 +63,7 @@ def shared_files(repo, root):
     files = {parent/'common/target.py': ASSETS/'target.py',
              parent/'common/enterprise_ai.py': HERE/'enterprise_ai.py',
              parent/'common/skill_ai.py': HERE/'skill_ai.py',
+             parent/'common/text_editor.py': HERE/'text_editor.py',
              parent/'common/skill_vault.py': HERE/'skill_vault.py',
              parent/'common/catalog.py': ASSETS/'catalog.py',
              parent/'common/skill_ui.py': HERE/'ui.py'}
@@ -114,9 +116,11 @@ Highlight this skill and press **!** in the parent launcher. **O** opens the too
 Use **A** then **H** for step-specific LangChain help in [skill_ai.py](scripts/skill_ai.py).
 Use **R** and choose **L** after your question for the optional LangGraph retrieval workflow
 in [enterprise_ai.py](scripts/enterprise_ai.py). Review evidence and the preview before **SEND**.
+Use Enter for new lines, Ctrl+O to accept, Ctrl+X to cancel and Ctrl+G for editor help.
 Use **C** in AI help for suggested changes. Review and test drafts independently.
 """, encoding="utf8")
         (stage / 'references').mkdir()
+        shutil.copyfile(HERE / 'text_editor.py', stage / 'scripts/text_editor.py')
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
         shutil.copyfile(HERE / 'enterprise_ai.py', stage / 'scripts/enterprise_ai.py')
         shutil.copyfile(HERE / 'skill_ai.py', stage / 'scripts/skill_ai.py')
@@ -240,7 +244,10 @@ def wizard():
                     if i < len(fields):
                         label, key, default = fields[i]
                         ui.remember('step', i)
-                        values[i] = ui.ask(label, key, default)
+                        if key is None and sys.stdin.isatty():
+                            values[i] = ' '.join(ui.edit(label, limit=850).splitlines())
+                        else:
+                            values[i] = ui.ask(label, key, default)
                         i += 1
                         continue
                     repo, root, name, brief, tools = values

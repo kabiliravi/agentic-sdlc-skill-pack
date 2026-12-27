@@ -44,3 +44,24 @@ The checklist is local and does not execute the step automatically.
   ?Test menu and cancellation.?, then choose **L** at the retrieval prompt. The graph in
   [enterprise_ai.py](scripts/enterprise_ai.py) runs `retrieve ? rank_and_bound ? ground`.
   Enter uses the same steps without LangGraph. Check the cited guide before acting.
+
+## Multiline editor
+
+AI questions and diagnostic excerpts open a scrollable editor in an interactive terminal.
+Type or paste text. Enter adds a line. **Ctrl+O** accepts the text into the current form.
+**Ctrl+X** or Esc cancels. Confirm discarding modified text with **y** and Enter.
+At the AI preview, type **EDIT** to revise the whole request. Only **SEND** transmits it.
+
+| Task | Keys |
+|---|---|
+| Move | Arrows, Home, End, Page Up, Page Down, Ctrl+L for a line |
+| Select | Ctrl+T to mark, then move, or Ctrl+A for all |
+| Copy, cut, paste | Ctrl+Y, Ctrl+K, Ctrl+U using an in-memory clipboard |
+| Find, find next, replace a match | Ctrl+W, Ctrl+N, Ctrl+backslash |
+| Undo, redo, help | Ctrl+Z, Ctrl+R, Ctrl+G |
+
+Without a selection, copy and cut apply to the current line. Use your terminal's paste shortcut
+for external text. Keep secrets out of visible fields. Log viewing remains read-only.
+The editor never writes a file or runs the buffer. Use the separate **DRAFT** prompt for
+AI change proposals. In a plain terminal follow the line prompts. A single period ends
+multiline input and `/cancel` abandons it when those instructions are displayed.

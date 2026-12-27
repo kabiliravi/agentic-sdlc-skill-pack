@@ -95,3 +95,10 @@ Verify the standalone scripts/ui.py matches common/skill_ui.py after generation.
 ## Guided operation reference
 
 [Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.
+
+## Multiline entry
+
+Use `ui.edit(title, initial='', limit=24000)` for visible multiline input. Catch Jump on cancellation.
+Bundle scripts/text_editor.py and common/text_editor.py. Keep hidden credentials, approvals and
+read-only log viewing separate. Ctrl+O returns text and Ctrl+X discards on confirmation.
+Test paste, scrolling, cancellation, undo, redo and a fresh generated skill in isolation.
