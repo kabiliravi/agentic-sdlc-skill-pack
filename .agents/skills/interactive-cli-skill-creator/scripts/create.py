@@ -122,7 +122,13 @@ Highlight an action and press **?** for read-only help. In **@** use **?** on a 
 
 Highlight this skill and press **!** in the parent launcher. **O** opens the tool,
 **D** records a review, **P** goes back and **N** revisits unlocked steps.
-Use **Ctrl+E** in multiline editors to generate or refine text after SEND. Review and apply with R or A. Ctrl+Z undoes.
+## Terminal menus and shortcuts
+
+In the full-screen editor, log viewer, file picker and read-only guide, use Alt or Option with the bracketed menu letter. If your host intercepts it, try F10 or Ctrl+]. Use left/right to change menus, up/down to choose an action, Enter to run and Esc to close. Option must send an Escape prefix. F4 opens editor AI assistance.
+
+Under Help choose Change shortcuts, select an action and choose an available function key or Alt letter from the list with Enter. Reset this view restores defaults. Both repositories share per-view overrides in ~/.config/skill-cli/shortcuts.json under your OS account. Only shortcut preferences belong there. Read-only views keep editing disabled.
+
+Use **F4** in multiline editors to generate or refine text after SEND. Review and apply with R or A. Ctrl+Z undoes.
 Use **A** then **H** for step-specific LangChain help in [skill_ai.py](scripts/skill_ai.py).
 Use **R** and choose **L** after your question for the optional LangGraph retrieval workflow
 in [enterprise_ai.py](scripts/enterprise_ai.py). Review evidence and the preview before **SEND**.

@@ -6,9 +6,15 @@
 
 [Editable draw.io source](assets/workflow.drawio) | [Skill instructions](SKILL.md)
 
+## Terminal menus and shortcuts
+
+In the full-screen editor, log viewer, file picker and read-only guide, use Alt or Option with the bracketed menu letter. If your host intercepts it, try F10 or Ctrl+]. Use left/right to change menus, up/down to choose an action, Enter to run and Esc to close. Option must send an Escape prefix. F4 opens editor AI assistance.
+
+Under Help choose Change shortcuts, select an action and choose an available function key or Alt letter from the list with Enter. Reset this view restores defaults. Both repositories share per-view overrides in ~/.config/skill-cli/shortcuts.json under your OS account. Only shortcut preferences belong there. Read-only views keep editing disabled.
+
 ## AI in the multiline editor
 
-Press **Ctrl+E** to generate or refine a selection, or the entire buffer when nothing is selected. Plain terminals use **/ai**. Choose an enabled provider (OpenAI, Claude, Gemini, Antigravity, GitHub Copilot or Groq where permitted). Review the exact outbound content before SEND. Never share secrets or private feedback without consent. Close the suggestion with Q. R replaces, A appends, Enter discards. Ctrl+Z undoes and Ctrl+O accepts. Use UI.edit for multiline public text and hidden UI.ask for credentials.
+Press **F4** to generate or refine a selection, or the entire buffer when nothing is selected. Plain terminals use **/ai**. Choose an enabled provider (OpenAI, Claude, Gemini, Antigravity, GitHub Copilot or Groq where permitted). Review the exact outbound content before SEND. Never share secrets or private feedback without consent. Close the suggestion with Q. R replaces, A appends, Enter discards. Ctrl+Z undoes and Ctrl+O accepts. Use UI.edit for multiline public text and hidden UI.ask for credentials.
 
 ## Walk through the task
 
@@ -42,9 +48,7 @@ displayed command. Review the target before pressing Enter. A blank Enter cancel
 Use **C** to resume issue sync. The adapter matches existing titles, requests missing
 links and checks the board again before reporting any unresolved issue URLs.
 
-In **@** AI help, type SAVE after entering a new token to encrypt it locally before
-the first request. This does not validate the token. Use **U** to reuse it, **N** to
-replace after a successful reply, **O** for one session or **F** to forget.
+In **@** AI help, enter or reuse a token before selecting a model. Choose SAVE when offered after verification. Use U to reuse, N to replace, O for one session or F to forget.
 Windows uses DPAPI and Linux uses systemd-creds under the current user.
 If encryption fails, the new token stays in memory for this session only.
 Copilot and GitHub CLI sign-in are separate. SEND approves the displayed prompt.

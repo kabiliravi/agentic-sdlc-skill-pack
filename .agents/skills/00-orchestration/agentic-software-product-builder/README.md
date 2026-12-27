@@ -119,9 +119,7 @@ displayed command. Review the target before pressing Enter. A blank Enter cancel
 Use **C** to resume issue sync. The adapter matches existing titles, requests missing
 links and checks the board again before reporting any unresolved issue URLs.
 
-In **@** AI help, type SAVE after entering a new token to encrypt it locally before
-the first request. This does not validate the token. Use **U** to reuse it, **N** to
-replace after a successful reply, **O** for one session or **F** to forget.
+In **@** AI help, enter or reuse a token before selecting a model. Choose SAVE when offered after verification. Use U to reuse, N to replace, O for one session or F to forget.
 Windows uses DPAPI and Linux uses systemd-creds under the current user.
 If encryption fails, the new token stays in memory for this session only.
 Copilot and GitHub CLI sign-in are separate. SEND approves the displayed prompt.
