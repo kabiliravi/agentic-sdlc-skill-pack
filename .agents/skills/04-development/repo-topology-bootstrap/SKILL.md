@@ -33,3 +33,7 @@ Produce topology graph and `outputs/repositories.csv`; inspect existing repos, v
 ## Interactive CLI
 
 Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose L for this computer or S for a verified SSH session. Use O to select the project directory on that host. D checks inputs and tools. G previews the repository inventory and topology. Enter rows interactively or supply a project-relative CSV such as `inputs/repositories.csv` with headers `repository,component,owner,visibility`. W followed by WRITE saves new drafts under `outputs/`. T verifies the latest saved files. P shows the full workflow, including work requiring expert review or external integrations. Z opens read-only events and X returns. The CLI does not approve or publish drafts.
+
+## Guided operation reference
+
+[Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.

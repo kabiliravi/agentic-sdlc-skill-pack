@@ -94,7 +94,28 @@ def create(repo, name, brief, tools, root, apply=False):
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         stage = Path(temp) / name
         (stage / 'scripts').mkdir(parents=True)
-        (stage / 'README.md').write_text(f"# {name}\n\n[Skill guide](SKILL.md) | [Plan](references/plan.md)\n\nRun the launcher, choose a target and press @ for optional AI help.\n", encoding="utf8")
+        (stage / 'README.md').write_text(f"""# {name}
+
+[Skill guide](SKILL.md) | [Plan](references/plan.md)
+
+## Walk through the task
+
+1. Confirm the intended host and access.
+2. Choose the target on the launcher.
+3. Use H to discover prerequisites.
+4. Inspect executable paths before using C to check versions.
+5. Read the setup plan with P and review missing dependencies.
+6. Verify results and recovery steps with the service owner.
+
+## Guided operations and AI
+
+Highlight this skill and press **!** in the parent launcher. **O** opens the tool,
+**D** records a review, **P** goes back and **N** revisits unlocked steps.
+Use **A** then **H** for step-specific LangChain help in [skill_ai.py](scripts/skill_ai.py).
+Use **R** and choose **L** after your question for the optional LangGraph retrieval workflow
+in [enterprise_ai.py](scripts/enterprise_ai.py). Review evidence and the preview before **SEND**.
+Use **C** in AI help for suggested changes. Review and test drafts independently.
+""", encoding="utf8")
         (stage / 'references').mkdir()
         shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
         shutil.copyfile(HERE / 'enterprise_ai.py', stage / 'scripts/enterprise_ai.py')
@@ -141,7 +162,8 @@ Confirm host, role, target version and intended changes.
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
 Choose S for normal SSH, K for a specific local login key, L for this machine or X to return.
 R reviews the previous target and editable SSH defaults. F clears that target.
-Use @ for optional LangChain help, provider setup and customization drafts.
+Use ! in the parent launcher for the [walkthrough](README.md#guided-operations-and-ai).
+Use @ for optional LangChain help, LangGraph retrieval, provider setup and customization drafts.
 Review the exact prompt and type SEND to share it. Never send secrets or run suggestions blindly.
 Inside the skill R resumes the last action and F clears saved inputs. Always renew approvals.
 For service logins use the bundled skill_vault.Vault with the exact target. Call choose()

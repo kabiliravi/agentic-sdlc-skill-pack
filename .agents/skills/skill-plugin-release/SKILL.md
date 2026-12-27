@@ -14,3 +14,7 @@ description: Build or preview a versioned local ZIP of skills in a cloned Git re
 ## Interactive CLI
 
 Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose D to check Git and PyYAML. B previews a local release and BUILD creates the reviewed archive. P opens installation guidance. The ZIP includes available parent launchers and shared runtime files. Use X to return.
+
+## Guided operation reference
+
+[Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.

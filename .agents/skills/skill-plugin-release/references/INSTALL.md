@@ -12,3 +12,5 @@ Alternatively load the extracted plugin folder directly with Claude Code using `
 Keep the preview list. To upgrade, back up the old skill directories and move them outside discovery first. To undo, remove only unchanged files listed as added and restore backups. The installer checks bundled file hashes, skips identical files and stops on conflicts. Hashes inside an archive do not authenticate its publisher.
 
 When the catalog is included, run sh start.sh or .\start.bat from the installed skills root. Keep common/ and the parent launchers alongside the skill folders. Include these paths when reviewing upgrades and backups.
+
+[Guided operations, LangChain and LangGraph](../README.md#guided-operations-and-ai).

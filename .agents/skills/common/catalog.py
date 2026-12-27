@@ -69,7 +69,7 @@ def choose(items, cursor, title, back, toggle):
         mark = '>' if start+i == cursor else ' '
         rows.append(mark + ui.paint(f'[{KEYS[i]}]', '30;106') + ' ' +
                     ui.paint(description[:width-5].ljust(width-5), '97;44' if mark == '>' else '0'))
-    shortcuts = ['Enter Open'] + ([toggle] if toggle else []) + ['@ AI help', 'Z Logs','X Back' if back else 'X Exit']
+    shortcuts = ['Enter Open'] + ([toggle] if toggle else []) + ['! Guide', '@ AI help', 'Z Logs','X Back' if back else 'X Exit']
     if ui.VT:
         ui.frame(title, rows, 'Up/Down  PgUp/PgDn  |  Select by letter or Enter',
                  shortcuts, cursor, len(items))
@@ -90,6 +90,8 @@ def choose(items, cursor, title, back, toggle):
         return cursor, 'toggle'
     if answer in ('X','BACK'):
         return cursor, 'exit'
+    if answer == '!':
+        return cursor, 'guide'
     if answer == '@':
         return cursor, 'ai'
     if answer in ('Z','LOG'):
@@ -99,6 +101,57 @@ def choose(items, cursor, title, back, toggle):
     if answer and answer in KEYS[:len(visible)] and len(answer) == 1:
         return start + KEYS.index(answer), 'open'
     return ui.move(answer, cursor, page, len(items)), None
+
+
+def walkthrough(folder):
+    """Track operator-reviewed steps in memory. Never interpret guide text as commands."""
+    guide = folder / 'README.md'
+    if not guide.is_file() or guide.resolve() != guide:
+        print('No local walkthrough available.')
+        return
+    section = guide.read_text('utf8').partition('## Walk through the task')[2].split('\n## ', 1)[0]
+    steps = re.findall(r'^\d+\. (.+)$', section, re.M)
+    if not steps:
+        print('No numbered steps. Open the skill guide for instructions.')
+        return
+    index = reviewed = 0
+    while True:
+        step = ''.join(ch for ch in steps[index] if ch.isprintable())
+        print(f'\n{folder.name} | {index+1}/{len(steps)} | {reviewed} reviewed')
+        print(step)
+        rows = [('O', '>', 'Open skill and return here on exit'),
+                ('A', '?', 'Ask AI about this step'), ('Z', '>', 'Read session logs')]
+        if index:
+            rows.append(('P', '<', 'Previous step'))
+        if index < reviewed and index+1 < len(steps):
+            rows.append(('N', '>', 'Next unlocked step'))
+        elif index == reviewed:
+            rows.append(('D', '>', 'Mark reviewed and advance'))
+        rows.append(('X', '<', 'Return to catalog'))
+        if ui.TTY:
+            action = ui.menu_key('Developer walkthrough', rows, ui.key)
+        else:
+            for key, _, label in rows:
+                print(f'[{key}] {label}')
+            action = ui.key().upper()
+        if action in ('BACK', 'MAIN', 'X'):
+            return
+        if action == 'O':
+            open_skill(folder)
+        elif action in ('A', '@'):
+            from skill_ai import help_session
+            help_session(folder.name, folder, evidence=f'Guide step {index+1}: {step}')
+        elif action in ('Z', 'LOG'):
+            ui.view_logs([folder.name])
+        elif action == 'P' and index:
+            index -= 1
+        elif action == 'N' and index < reviewed and index+1 < len(steps):
+            index += 1
+        elif action == 'D' and index == reviewed:
+            reviewed += 1
+            index = min(reviewed, len(steps)-1)
+            if reviewed == len(steps):
+                print('Walkthrough reviewed. Verify operational results separately.')
 
 
 def main():
@@ -150,6 +203,12 @@ def main():
                 group, flat = '', False
             elif action == 'toggle':
                 flat = not flat
+            elif action == 'guide':
+                selected = items[cursor][1]
+                if isinstance(selected, Path):
+                    walkthrough(selected)
+                else:
+                    print('Open a phase first, then highlight a skill.')
             elif action == 'ai':
                 from skill_ai import help_session
                 selected = items[cursor][1]

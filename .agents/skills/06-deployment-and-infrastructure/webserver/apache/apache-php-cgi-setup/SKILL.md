@@ -53,3 +53,7 @@ Read `config/project.yaml` (if present) for: `webserver.apache.php_version` (`la
 ## Interactive CLI
 
 Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose S for SSH or L for local execution on a supported Linux host. D checks tools. I previews the bundled installer. Confirm the exact host only after reviewing dependencies, conflicting handlers, outages and verified backups. T checks Apache configuration and PHP CGI. P opens the rollback steps. X returns.
+
+## Guided operation reference
+
+[Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.

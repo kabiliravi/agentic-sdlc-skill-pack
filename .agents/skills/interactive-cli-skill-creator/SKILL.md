@@ -91,3 +91,7 @@ Keep Up/Down, Enter, Home/End, Page Up/Page Down and direct shortcuts available.
 Test arrow selection and shortcut selection on both the target selector and action menu.
 Keep text entry, credentials and explicit confirmations separate from menu selection.
 Verify the standalone scripts/ui.py matches common/skill_ui.py after generation.
+
+## Guided operation reference
+
+[Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.

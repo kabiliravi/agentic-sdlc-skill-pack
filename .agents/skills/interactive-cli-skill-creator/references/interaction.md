@@ -103,3 +103,14 @@ Keep Up/Down, Enter, Home/End, Page Up/Page Down and direct shortcuts available.
 Test arrow selection and shortcut selection on both the target selector and action menu.
 Keep text entry, credentials and explicit confirmations separate from menu selection.
 Verify the standalone scripts/ui.py matches common/skill_ui.py after generation.
+
+[Guided operations, LangChain and LangGraph](../README.md#guided-operations-and-ai).
+
+## Authoring a guided operation
+
+Keep the numbered steps under `## Walk through the task` in the skill README.
+The catalog reads them as text. **!** opens the walkthrough, **O** opens the actual
+tool and **D** marks an operator review. Keep approvals in the tool. Bind automated
+operations to an immutable receipt, verify the exact result, and replay only reads
+when navigating backward. Pass filtered evidence to AI help with the evidence keyword.
+Test timeout, cancellation, completed-step navigation and the SEND boundary.
