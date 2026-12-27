@@ -111,6 +111,22 @@ I’m developing the operational side in a companion repository, [agentic-devops
 
 If you try the [Agentic SDLC Skill Pack](https://github.com/kabiliravi/agentic-sdlc-skill-pack), I’d love to hear about one handoff your team struggles with. What did the next person need to know, and where did the information get lost? A small, anonymized example in a [GitHub issue](https://github.com/kabiliravi/agentic-sdlc-skill-pack/issues) would help me decide what to build next.
 
+## References
+
+### Project code and examples
+
+- [Master orchestrator](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/00-orchestration/sdlc-master-orchestrator/scripts/cli.py) — See how the demo creates the source inventory and eight pending review decisions.
+- [Shared phase runner](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/common/phase.py) — Follow a draft through preview, source checks, writing and verification.
+- [Backlog workbook generator](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/scripts/cli.py) — Inspect how the workbook links stories to requirement IDs.
+- [AI retrieval implementation](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/.agents/skills/common/enterprise_ai.py) — Explore how the pack retrieves guide passages and uses LangGraph.
+
+### Official specifications and documentation
+
+- [Agent Skills specification](https://agentskills.io/specification) — Understand the skill directory structure and required `SKILL.md` fields.
+- [LangChain retrieval guide](https://docs.langchain.com/oss/python/langchain/retrieval) — Explore how documents are indexed and retrieved for a question.
+- [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) — Learn how graphs coordinate stateful workflows and human review.
+- [GitHub Actions workflows](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) — Review the events, jobs and steps behind automated wiki publishing.
+
 ---
 
 [LGPL v3 or later](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/LICENSE) · [Incorporated GPL v3 terms](https://github.com/kabiliravi/agentic-sdlc-skill-pack/blob/main/COPYING)
