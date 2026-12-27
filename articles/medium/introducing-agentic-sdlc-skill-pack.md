@@ -4,6 +4,8 @@
 
 *An introduction to the Agentic SDLC Skill Pack, from a one-line feature request to a test that can catch the wrong implementation.*
 
+![A single export button branches into two identical reports](introducing-agentic-sdlc-skill-pack.png)
+
 I once asked a command-line tool to start a Jenkins build. It came back with a build number, a failure and a convincing explanation of what went wrong.
 
 There was one problem. The build was from yesterday.
