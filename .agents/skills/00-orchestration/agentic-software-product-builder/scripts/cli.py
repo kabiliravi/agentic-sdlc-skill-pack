@@ -174,16 +174,26 @@ class Builder:
             self.file = str(dest/'product.json')
             self.ui.remember('bundle',self.file)
             self.ui.event('draft_verified')
-            print('Saved and verified',dest,'| G opens GitHub administration.')
+            print('Planning files saved to',dest,'| No repository created yet.')
+            if self.plan['mode']=='GitHub only':
+                key = self.ui.menu('Next: Git repository setup',[
+                    ('G','>','Continue to GitHub creation or offline local Git'),
+                    ('B','<','Keep planning files only')])
+                if key=='G':
+                    self.github(dest/'product.json')
 
-    def github(self):
+    def github(self, exported=None):
         print('Administration uses an exported snapshot. Export changes first. The brief stays local. Titles can be published.')
-        path = self.ui.ask('Saved product.json (uses this exported snapshot only)',default=self.file)
+        path = exported or self.ui.ask('Existing product folder or product.json',default=self.file)
         if not path:
             return
         snapshot = Path(path).expanduser().resolve(strict=True)
-        if snapshot.stat().st_size > 200000 or json.loads(snapshot.read_text('utf8'))['plan'] != self.plan:
-            raise ValueError('Snapshot differs. Export again or open the saved plan directly from GitHub > M.')
+        if snapshot.is_dir():
+            snapshot = snapshot/'product.json'
+        if snapshot.stat().st_size > 200000:
+            raise ValueError('Select a product builder export.')
+        if json.loads(snapshot.read_text('utf8'))['plan'] != self.plan:
+            print('Selected export differs from the current plan. Verify its owner, name and visibility in the preview.')
         base = os.environ.get('AGENTIC_DEVOPS_ROOT')
         root = Path(base).expanduser().resolve() if base else next(
             (d.parent/'agentic-devops' for d in HERE.parents if d.name=='agentic-sdlc-skill-pack'), None)
@@ -196,7 +206,7 @@ class Builder:
             return
         print('DevOps adapter',adapter)
         if self.ui.ask('Type OPEN to start this trusted local adapter')=='OPEN':
-            subprocess.run([sys.executable,'-B',str(adapter),str(Path(path).expanduser().resolve(strict=True))],check=True)
+            subprocess.run([sys.executable,'-B',str(adapter),str(snapshot)],check=True)
 
     def wizard(self):
         while True:

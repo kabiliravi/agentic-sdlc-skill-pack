@@ -21,6 +21,16 @@ The wizard runs on the current workstation. It never signs in or deploys while p
 5. Set a budget and compare the monthly and whole-project allowances. Confirm free quotas and update rates.
 6. Review the plan and type WRITE to export to a fresh local directory. Use G only after reviewing the saved snapshot.
 
+## Finish repository setup after export
+
+WRITE creates the planning files only. Choose **G** after export, or reopen **G**
+from administration and select your existing product folder. Do not export twice.
+Confirm OPEN for the trusted DevOps adapter. Review the snapshot and close the viewer with Q.
+Choose **A** to find or create the GitHub repository, then confirm LINK to connect
+the same folder. **L** creates only local Git metadata offline.
+The GitHub administrator excludes planning files locally and never pushes them.
+Use **B** for the project, **C** for backlog items and **D** for starter workflows.
+
 ## Controls and administration
 
 Arrows and Enter or the displayed shortcuts select actions. **?** opens searchable help.
