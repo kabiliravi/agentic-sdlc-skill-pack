@@ -196,15 +196,15 @@
     "Check exported story IDs",
     "Keep stable external IDs for later synchronization and investigate duplicate stories."
   ],
-  "jira-ado-backlog-sync": [
-    "Tracker import preview",
-    "Read outputs/stories.csv",
-    "Choose Jira or Azure DevOps",
-    "Validate unique external IDs",
-    "Map work item fields",
-    "Generate import CSV",
-    "Reconcile against tracker",
-    "This CLI prepares a dry run. Review parent links and existing edits before importing."
+  "feedback-issue-management": [
+    "Feedback and issue management",
+    "Capture attributed feedback or open Markdown",
+    "Analyze evidence and proposed changes",
+    "Edit the issue and preserve the quote",
+    "Choose the tracker and review visibility",
+    "Confirm CREATE after checking duplicates",
+    "Verify the remote item",
+    "Use I for individual issues. G prepares a local Jira or Azure Boards CSV preview."
   ],
   "roadmap-gantt-budget": [
     "Schedule and budget modeling",

@@ -6,6 +6,10 @@
 
 [Editable draw.io source](assets/workflow.drawio) | [Skill instructions](SKILL.md)
 
+## AI in the multiline editor
+
+Press **Ctrl+E** to generate or refine a selection, or the entire buffer when nothing is selected. Plain terminals use **/ai**. Choose an enabled provider (OpenAI, Claude, Gemini, Antigravity, GitHub Copilot or Groq where permitted). Review the exact outbound content before SEND. Never share secrets or private feedback without consent. Close the suggestion with Q. R replaces, A appends, Enter discards. Ctrl+Z undoes and Ctrl+O accepts. Use UI.edit for multiline public text and hidden UI.ask for credentials.
+
 ## Walk through the task
 
 1. Choose trusted checkout.

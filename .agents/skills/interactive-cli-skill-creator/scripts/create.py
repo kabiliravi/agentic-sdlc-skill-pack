@@ -122,6 +122,7 @@ Highlight an action and press **?** for read-only help. In **@** use **?** on a 
 
 Highlight this skill and press **!** in the parent launcher. **O** opens the tool,
 **D** records a review, **P** goes back and **N** revisits unlocked steps.
+Use **Ctrl+E** in multiline editors to generate or refine text after SEND. Review and apply with R or A. Ctrl+Z undoes.
 Use **A** then **H** for step-specific LangChain help in [skill_ai.py](scripts/skill_ai.py).
 Use **R** and choose **L** after your question for the optional LangGraph retrieval workflow
 in [enterprise_ai.py](scripts/enterprise_ai.py). Review evidence and the preview before **SEND**.

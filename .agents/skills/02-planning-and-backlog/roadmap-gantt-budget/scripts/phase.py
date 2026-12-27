@@ -183,7 +183,7 @@ def workspace(folder):
                  else p.parent for p in folder.parents if p.name == 'skills'), None)
 
 
-def launch(entry, title, generate):
+def launch(entry, title, generate, issue_flow=None):
     folder = Path(entry).resolve().parents[1]
     def main():
         ui = UI(folder.name)
@@ -197,6 +197,8 @@ def launch(entry, title, generate):
                 menu = [('G', '>', 'Preview ' + title), ('O', '>', 'Choose project folder'),
                         ('T', '>', 'Verify last saved outputs'), ('D', '>', 'Check project and tools'),
                         ('C', '>', 'Check versions on trusted PATH'), ('P', '>', 'Read full workflow')]
+                if issue_flow:
+                    menu.insert(0, ("I",">","Feedback and issue wizard"))
                 if pending:
                     menu.insert(1, ('W', '+', 'Write previewed draft files'))
                 menu.append(('F','-', 'Forget last action and preview'))
@@ -204,6 +206,9 @@ def launch(entry, title, generate):
                 if '--on-target' not in sys.argv and (folder/'scripts/devops.py').is_file():
                     menu.append(('B','>', 'Browse agentic-devops'))
                 action = ui.workflow(folder.name, menu, transient=('W',))
+                if action == 'I' and issue_flow:
+                    issue_flow(ui)
+                    continue
                 if action == 'B':
                     from devops import open_devops
                     open_devops()

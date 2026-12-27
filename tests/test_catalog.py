@@ -27,7 +27,7 @@ CASES = {
     'sdlc-master-orchestrator':([], 'input-manifest.csv'),
     'requirements-business-analysis':(['','functional','Review an order','spec ?2','high','owner','demo',''], 'requirements-register.csv'),
     'backlog-capability-epic-story':(['','Orders','Review','View details','REQ-0001','Show amount',''],'product-backlog.xlsx'),
-    'jira-ado-backlog-sync':(['jira','Story','', 'STORY-0001','EPIC-0001','Order','REQ-0001','Review',''],'tracker-sync/jira-import.csv'),
+    'feedback-issue-management':(['jira','Story','', 'STORY-0001','EPIC-0001','Order','REQ-0001','Review',''],'tracker-sync/jira-import.csv'),
     'roadmap-gantt-budget':(['2026-12-18','USD','','Test','Ops','2','400',''],'project-plan.xlsx'),
     'artifact-naming-standards':(['','orders','qa','api','logs','Ops',''],'naming-conventions.xlsx'),
     'architecture-detailed-design':(['','Shop & returns','Payments','HTTPS',''],'design/components.drawio'),

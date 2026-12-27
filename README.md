@@ -7,6 +7,10 @@
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
+## From review to issue
+
+Open **02 → feedback-issue-management → L → I**. Use **F** for fresh feedback or **M** with [0000000001](issues/0000000001-shared-acceptance-baseline.md) or [0000000002](issues/0000000002-incremental-adoption-profiles.md). Review the draft and target before publication. [Tracker setup and editor commands](.agents/skills/02-planning-and-backlog/feedback-issue-management/README.md).
+
 ## Plan a new software product
 
 Open **00-orchestration → agentic-software-product-builder → W**. Start with
@@ -131,7 +135,7 @@ of each workflow. Review the full guide for approvals and delivery requirements.
 | sdlc-master-orchestrator | Inventory source files, calculate checksums and prepare a gate register |
 | requirements-business-analysis | Build a requirements CSV with sequential IDs |
 | backlog-capability-epic-story | Build an XLSX hierarchy and export stories for tracker mapping |
-| jira-ado-backlog-sync | Prepare a Jira or Azure DevOps CSV for mapping review |
+| feedback-issue-management | Turn feedback into reviewed issues or prepare tracker CSVs |
 | roadmap-gantt-budget | Calculate serial weekday dates, timeline bars and labor formulas in XLSX |
 | architecture-detailed-design | Generate editable draw.io component nodes, edges and interface inventory |
 | artifact-naming-standards | Build an XLSX name registry and flag collisions or length issues |
@@ -218,7 +222,7 @@ The two authoring skills live directly under .agents/skills/. Phase skills typic
 | `01-requirements-analysis` | `requirements-business-analysis` | requirements, business rules, NFR matrix |
 | `02-planning-and-backlog` | `roadmap-gantt-budget` | `project-plan.xlsx`, milestone Gantt, resource loading, budget |
 | `02-planning-and-backlog` | `backlog-capability-epic-story` | `product-backlog.xlsx` capability/epic/story breakdown |
-| `02-planning-and-backlog` | `jira-ado-backlog-sync` | Jira/ADO import sheets, mapping, dry-run synchronization |
+| `02-planning-and-backlog` | `feedback-issue-management` | Feedback analysis, issue creation and backlog import previews |
 | `03-architecture-and-design` | `architecture-detailed-design` | `.drawio` editable diagrams and component Markdown specs |
 | `03-architecture-and-design` | `artifact-naming-standards` | `naming-conventions.xlsx` with naming constraints and registry |
 | `04-development` | `repo-topology-bootstrap` | GitHub/GitLab/ADO repo topology, templates and creation plan |
@@ -307,7 +311,7 @@ Open a guide to see its workflow, operator decisions and practice question. The 
 | 00-orchestration | [Build a source manifest](.agents/skills/00-orchestration/sdlc-master-orchestrator/README.md) | [PNG](.agents/skills/00-orchestration/sdlc-master-orchestrator/assets/workflow.png) / [draw.io](.agents/skills/00-orchestration/sdlc-master-orchestrator/assets/workflow.drawio) |
 | 01-requirements-analysis | [Requirements traceability](.agents/skills/01-requirements-analysis/requirements-business-analysis/README.md) | [PNG](.agents/skills/01-requirements-analysis/requirements-business-analysis/assets/workflow.png) / [draw.io](.agents/skills/01-requirements-analysis/requirements-business-analysis/assets/workflow.drawio) |
 | 02-planning-and-backlog | [Backlog construction](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/README.md) | [PNG](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/backlog-capability-epic-story/assets/workflow.drawio) |
-| 02-planning-and-backlog | [Tracker import preview](.agents/skills/02-planning-and-backlog/jira-ado-backlog-sync/README.md) | [PNG](.agents/skills/02-planning-and-backlog/jira-ado-backlog-sync/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/jira-ado-backlog-sync/assets/workflow.drawio) |
+| 02-planning-and-backlog | [Feedback and issue management](.agents/skills/02-planning-and-backlog/feedback-issue-management/README.md) | [PNG](.agents/skills/02-planning-and-backlog/feedback-issue-management/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/feedback-issue-management/assets/workflow.drawio) |
 | 02-planning-and-backlog | [Schedule and budget modeling](.agents/skills/02-planning-and-backlog/roadmap-gantt-budget/README.md) | [PNG](.agents/skills/02-planning-and-backlog/roadmap-gantt-budget/assets/workflow.png) / [draw.io](.agents/skills/02-planning-and-backlog/roadmap-gantt-budget/assets/workflow.drawio) |
 | 03-architecture-and-design | [Component relationships](.agents/skills/03-architecture-and-design/architecture-detailed-design/README.md) | [PNG](.agents/skills/03-architecture-and-design/architecture-detailed-design/assets/workflow.png) / [draw.io](.agents/skills/03-architecture-and-design/architecture-detailed-design/assets/workflow.drawio) |
 | 03-architecture-and-design | [Naming registry](.agents/skills/03-architecture-and-design/artifact-naming-standards/README.md) | [PNG](.agents/skills/03-architecture-and-design/artifact-naming-standards/assets/workflow.png) / [draw.io](.agents/skills/03-architecture-and-design/artifact-naming-standards/assets/workflow.drawio) |

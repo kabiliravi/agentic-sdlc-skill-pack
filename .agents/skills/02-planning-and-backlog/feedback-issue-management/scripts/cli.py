@@ -1,4 +1,4 @@
-"""tracker import dry run."""
+"""Feedback and tracker workflows."""
 from runtime import UI
 from phase import launch, require, token, csv_file, checked
 
@@ -17,4 +17,5 @@ def generate(ctx):
 
 
 if __name__ == '__main__':
-    launch(__file__, 'tracker import dry run', generate)
+    from feedback import wizard
+    launch(__file__, 'tracker CSV import', generate, wizard)
