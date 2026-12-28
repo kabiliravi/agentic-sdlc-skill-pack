@@ -122,6 +122,12 @@ Highlight an action and press **?** for read-only help. In **@** use **?** on a 
 
 Highlight this skill and press **!** in the parent launcher. **O** opens the tool,
 **D** records a review, **P** goes back and **N** revisits unlocked steps.
+## Remembered assistant and conversation
+
+The first interactive selection saves provider, model ID, endpoint resource or local port and login mode alongside shortcut overrides in ~/.config/skill-cli/shortcuts.json. Tokens belong in the OS vault. Choose SAVE once for reuse across launches. A session-only token stays in memory. Authentication rejection prompts for login again. Network errors and quota limits preserve the selection. Restricted skills only reuse allowed providers.
+
+The editor title shows the active provider and model. Use Alt+A for Conversation, Change provider or model, Manage login or New conversation. Ctrl+O opens an editable request preview. Continue with Ctrl+O and choose S to send. Follow-ups reuse the current model and show recent reply text above your draft. Review the included excerpts before changing providers. Conversation text stays out of preferences. Plain mode supports /chat, /select, /login and /clear.
+
 ## Test OpenAI or Copilot access
 
 In **@**, accept your draft with Ctrl+O. For OpenAI use an API key with an active API budget. For Copilot choose C to use the current Copilot CLI profile and its settings after signing in with /login in that CLI, or Enter for a saved or new token. Token mode keeps the profile isolated.
@@ -142,7 +148,7 @@ A model list only verifies catalog access. For a billing error, check your API p
 
 In the full-screen editor, log viewer, file picker and read-only guide, use Alt or Option with the bracketed menu letter. If your host intercepts it, try F10 or Ctrl+]. Use left/right to change menus, up/down to choose an action, Enter to run and Esc to close. Option must send an Escape prefix. F4 opens editor AI assistance.
 
-Under Help choose Change shortcuts, select an action and choose an available function key or Alt letter from the list with Enter. Reset this view restores defaults. Both repositories share per-view overrides in ~/.config/skill-cli/shortcuts.json under your OS account. Only shortcut preferences belong there. Read-only views keep editing disabled.
+Under Help choose Change shortcuts, select an action and choose an available function key or Alt letter from the list with Enter. Reset this view restores defaults. Both repositories share per-view overrides in ~/.config/skill-cli/shortcuts.json under your OS account. Only shortcut and nonsecret assistant preferences belong there. Read-only views keep editing disabled.
 
 Use **F4** in multiline editors to generate or refine text after SEND. Review and apply with R or A. Ctrl+Z undoes.
 Use **A** then **H** for step-specific LangChain help in [skill_ai.py](scripts/skill_ai.py).
