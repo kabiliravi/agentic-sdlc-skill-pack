@@ -6,6 +6,12 @@
 
 [Editable draw.io source](assets/workflow.drawio) | [Skill instructions](SKILL.md)
 
+## Test OpenAI or Copilot access
+
+In **@**, accept your draft with Ctrl+O. For OpenAI use an API key with an active API budget. For Copilot choose C to use the current Copilot CLI profile and its settings after signing in with /login in that CLI, or Enter for a saved or new token. Token mode keeps the profile isolated.
+
+At the model picker choose **T**, select the model and type **TEST**. This sends only “Reply with OK.” and can incur charges. A successful response selects the model. Review the real request separately before SEND. If the request fails, R reopens provider selection with the same draft. A network block before authentication leaves token validity unknown.
+
 ## Troubleshoot from the editor
 
 Press **@** to open the troubleshooting draft. It starts with supplied evidence or the latest available skill log excerpt, skipping empty starts. Jenkins prefers the latest filtered build summary. Check the job and build number, and remove sensitive details. Filters can miss secrets.
