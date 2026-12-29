@@ -55,6 +55,10 @@ Paste this as one request.
 
 Type **YES** only when the displayed request or action matches your intent. A command can write files or contact services even when described as a test. Commands start on the machine running the assistant. A local project selection does not establish an SSH session. If remote access is unavailable, ask the host administrator for the checks below.
 
+### Guided repair from the selected build
+
+After **Q**, choose **M Docker SSH mount** in Troubleshoot. Choose **A** to audit the checkout and **E** to save the incident bundle. Select **D** to launch Docker setup, choose the confirmed Linux daemon host, and then **K** inside Docker setup. The tool asks for the executor account, SSH deployment host and verified public fingerprint. Install only an independently approved public trust file. **SMOKE** is a separate approval. Use **J** in the Ansible configuration skill for repeatable provisioning. Follow the manual checks below when the daemon or account differs from the supported local configuration.
+
 ## 4. Establish the correct host
 
 Use the same execution node, operating-system account and Docker environment as the build. Compare the Docker context, any DOCKER_HOST or DOCKER_CONTEXT overrides, and daemon identity with the approved inventory. Do not print the full environment.
