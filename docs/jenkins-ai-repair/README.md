@@ -19,14 +19,14 @@ This example uses fictional values throughout. Substitute your own values locall
 | Pipeline file | catalog.Jenkinsfile |
 | Docker host and deployment target | builder.example.invalid and app.example.invalid |
 
-A full build can deploy. Check the target, approvals, parameters, revision and queue first. If you already have a matching failure, skip the rebuild. Choose **R** on the connected menu, select the job via **B** or **T**, then choose **E** and enter the completed build number. Close the summary with **Q** and continue with step 2. This reads the existing result without submitting a build. You can run the standalone assistant with `assistant --provider copilot` from the local checkout if the launcher is on PATH and Copilot is configured, and supply a sanitized excerpt if the guided editor is unavailable.
+A full build can deploy. Check the target, approvals, parameters, revision and queue first. If you already have a matching failure, skip the rebuild. Choose **R** on the connected menu, select the job via **B** or **T**, then choose **E** and enter the completed build number. Close the full masked console with **Q** and continue with step 2. This reads the existing result without submitting a build. You can run the standalone assistant with `assistant --provider copilot` from the local checkout if the launcher is on PATH and Copilot is configured, and supply a sanitized excerpt if the guided editor is unavailable.
 
 For a fresh run, use the connected Jenkins menu.
 
 1. Press **R** for Guided build. Press **B** to browse or **T** to enter the full job name.
 2. Press **P** to review parameters or **B** for build review. Confirm the environment and review the submission prompt. Approve one run only when deployment is safe.
 3. Record the queue item and build number. If monitoring times out, use **Q** to continue tracking. Check the queue before submitting again.
-4. Inspect the filtered console. Press **Q** to close it. Use **N** if shown to reach Troubleshoot. **L** reopens the log. Press **A** to open AI diagnostics for this build.
+4. Inspect the full masked console. Press **Q** to close it. Use **N** if shown to reach Troubleshoot. **F** reopens the console. **L** shows the summary. Press **A** to open AI diagnostics for this build.
 
 ## 2. Confirm what failed
 
@@ -36,7 +36,7 @@ The example console shows a successful source checkout and Docker image inspecti
 invalid mount config for type "bind": bind source path does not exist: /etc/ssh/ssh_known_hosts
 ```
 
-The summary identifies this missing bind source automatically. After closing the summary, press **F** to inspect the masked console, search for the first exception with **/** and return with **Q**. Use **A** for automatic diagnostics or **V** to include a line range such as 35-48 in the AI draft (up to 40 lines and 2400 characters). Review it for secrets. The full view stays in memory and masks common secret patterns and shell commands. Console responses over 4 MiB require inspection in Jenkins. Include the read-only mount and pipeline filename. Avoid pasting the complete console. If the first failure differs, diagnose that failure before following this repair.
+The summary identifies this missing bind source automatically. The masked console opens first. Press **F** to reopen it, search for the first exception with **/** and return with **Q**. Use **A** for automatic diagnostics or **V** to include a line range such as 35-48 in the AI draft (up to 40 lines and 2400 characters). Review it for secrets. The full view stays in memory and masks common secret patterns and shell commands. Console responses over 4 MiB require inspection in Jenkins. Include the read-only mount and pipeline filename. Avoid pasting the complete console. If the first failure differs, diagnose that failure before following this repair.
 
 A successful checkout establishes that the initial source fetch worked. The daemon could not find the requested bind source when it tried to start the container. This does not establish why it was absent or which host needs repair.
 
