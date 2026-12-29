@@ -23,7 +23,7 @@ A full build can deploy. Check the target, approvals, parameters, revision and q
 
 1. Choose **Y Build history** on the connected Jenkins menu. Browse to the job and select a failed build. Use **N** for older runs. If you know the job and number, use **I Open console log** instead.
 2. Search the console for `Error response from daemon` with **/**. Press **A** at the exception. The editor shows the local path to the temporary masked console, a preview and a space for your question.
-3. Choose **F10 > AI > Sources** and add the matching local Jenkinsfile. Append ?Which mount failed, where is the source resolved, and what should I verify before changing it?? Press **Ctrl+O**, review the selected parts and redact sensitive details before approving the request.
+3. Choose **F10 > AI > Sources** and add the matching local Jenkinsfile. Append ?Which mount failed, where is the source resolved, and what should I verify before changing it?? Press **Ctrl+O** once to review the selected parts. Choose **E** to edit or **S** to send.
 4. Exit the editor to return to the same console line. The temporary file is removed. Reopen the build to retrieve it again.
 
 For a fresh run, use the connected Jenkins menu.
@@ -102,7 +102,7 @@ Exit 0 verifies a readable, nonempty file in the container. It does not verify t
 
 Repeat step 1 once with the approved revision and parameters. Verify the new build number, commit, container startup, later SSH verification and final job result. If a new stage fails, record it separately. A passing mount test alone does not mean the deployment succeeded.
 
-Use `/history` to inspect results, `/save` for an encrypted checkpoint if supported, and `/exit` to return the report to chat. To roll back, restore the previous managed file and permissions or revert the reviewed source change. Coordinate with the host owner before removing any newly provisioned shared file.
+From chat, choose **F10 > AI > Apply recommendation** to have the agent verify the proposed fix and list remaining manual steps. In the agent use `/history` to inspect results, `/save` for an encrypted checkpoint if supported, and `/exit` to return the report to chat. In the editor, choose **F10 > AI > Save session report** to review and export readable Markdown. The viewer shows the saved path. To roll back, restore the previous managed file and permissions or revert the reviewed source change. Coordinate with the host owner before removing any newly provisioned shared file.
 
 ## References
 
