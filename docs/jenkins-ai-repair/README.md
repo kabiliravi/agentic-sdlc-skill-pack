@@ -33,6 +33,10 @@ For a fresh run, use the connected Jenkins menu.
 3. Record the queue item and build number. If monitoring times out, use **Q** to continue tracking. Check the queue before submitting again.
 4. Inspect the full masked console. Press **Q** to close it. Use **N** if shown to reach Troubleshoot. **F** reopens the console. **L** shows the summary. Press **A** to open AI diagnostics for this build.
 
+### Keep the AI response with the incident
+
+Interactive replies are saved while they arrive under `~/.config/skill-cli/reports/`. The path is above the viewer. Press **F9** to copy it for the incident export or **F8** to copy all loaded text. **Up** pauses following, **Down** returns to the bottom. **Esc** asks before cancellation. **S** after generation saves another Markdown copy. Check that the response finished before relying on its recommendations.
+
 ## 2. Confirm what failed
 
 The example console shows a successful source checkout and Docker image inspection, followed by this error during container startup.
