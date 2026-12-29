@@ -19,7 +19,12 @@ This example uses fictional values throughout. Substitute your own values locall
 | Pipeline file | catalog.Jenkinsfile |
 | Docker host and deployment target | builder.example.invalid and app.example.invalid |
 
-A full build can deploy. Check the target, approvals, parameters, revision and queue first. If you already have a matching failure, skip the rebuild. Choose **R** on the connected menu, select the job via **B** or **T**, then choose **E** and enter the completed build number. Close the full masked console with **Q** and continue with step 2. This reads the existing result without submitting a build. You can run the standalone assistant with `assistant --provider copilot` from the local checkout if the launcher is on PATH and Copilot is configured, and supply a sanitized excerpt if the guided editor is unavailable.
+A full build can deploy. Check the target, approvals, parameters, revision and queue first. If you already have a matching failure, skip the rebuild.
+
+1. Choose **Y Build history** on the connected Jenkins menu. Browse to the job and select a failed build. Use **N** for older runs. If you know the job and number, use **I Open console log** instead.
+2. Search the console for `Error response from daemon` with **/**. Press **A** at the exception. The editor shows the local path to the temporary masked console, a preview and a space for your question.
+3. Choose **F10 > AI > Sources** and add the matching local Jenkinsfile. Append ?Which mount failed, where is the source resolved, and what should I verify before changing it?? Press **Ctrl+O**, review the selected parts and redact sensitive details before approving the request.
+4. Exit the editor to return to the same console line. The temporary file is removed. Reopen the build to retrieve it again.
 
 For a fresh run, use the connected Jenkins menu.
 
