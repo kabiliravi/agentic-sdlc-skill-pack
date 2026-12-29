@@ -2,6 +2,28 @@
 
 **Nasim Kabiliravi** · Updated 2026-12-27 · [kabiliravi@gmail.com](mailto:kabiliravi@gmail.com) · [Website](https://kabiliravi.com) · [Medium](https://medium.com/@kabiliravi)
 
+## From local checks to a service adapter
+
+1. Extend the generated scripts/cli.py. Pass a read-only callback to run_history.handle.
+   Use record only for public check identifiers and fixed outcomes. Never feed it
+   free text. G must review before running, including after resume. Test B and Esc.
+2. For remote operations, add a paginated history source and direct ID lookup to
+   both guided and main menus. Bind every fetch to the verified endpoint, resource
+   and run ID. Keep local receipts distinct from authoritative remote history.
+3. Fetch the selected run through completion. Mask secrets before writing or
+   displaying lines. Retain causal errors, surrounding context and result.
+   Label partial or truncated reads. For large logs offer bounded pages.
+   Use runtime.ui.reader with path and an assistant callback accepting the cursor.
+   Call skill_ai.log_session(slug, path, lines, cursor) with the same masked lines.
+   Verify the attachment, source selection, editing and cancel without network calls.
+4. Keep writes outside the read-only check callback. Show the exact change,
+   require fresh approval, save a pending operation identifier and reconcile
+   uncertain outcomes before retry. Verify independently and require a separate
+   decision for rollback or another run. Test navigation after timeout.
+5. Keep runtime dependencies in scripts/create.py runtime_files(). Exercise the
+   detached copy, provider help, report location, copy shortcuts and Save As.
+   Test with mock providers and temporary user directories.
+
 ## Navigation and recovery
 
 - Provide start.bat, start.ps1 and start.sh plus a direct Python command. Detect OS and local hostname automatically. Use the existing terminal and degrade to plain text for redirected I/O. Show concise errors with cause, next step and a retry prompt.

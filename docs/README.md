@@ -4,6 +4,12 @@
 
 Use the same small corpus to compare implementations. The default search runs entirely on your machine. The agent and cloud exercises are optional. They need appropriate packages, model access and a trusted environment. The diagrams show both executable steps and operator decisions. [Open the editable 15-page draw.io book](diagrams/platform.drawio).
 
+## Build an interactive CLI
+
+The [interactive CLI creator](../.agents/skills/interactive-cli-skill-creator/README.md#what-a-new-cli-includes)
+walks through creating and testing a portable skill with guided checks, run history,
+log review and AI assistance. Use the Jenkins example below for service-specific diagnosis.
+
 ## Terminal coding assistant
 
 The CLI skills share an AI assistant. [Troubleshoot a Jenkins Docker build with the AI assistant](jenkins-ai-repair/README.md) shows how to review a failed build, approve a proposed change and verify the result.

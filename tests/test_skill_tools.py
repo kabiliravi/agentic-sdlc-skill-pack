@@ -27,6 +27,27 @@ class TestTools(unittest.TestCase):
         self.args = self.root, 'test-cli', 'Check Git', ['git'], 'skills/team'
         self.leaf = create.create(*self.args, apply=True)
 
+    def test_portable_runtime(self):
+        import shutil
+        common = self.leaf.parents[1]/'common'
+        detached = self.root/'export'/'test-cli'
+        shutil.copytree(self.leaf, detached)
+        for name, source in create.runtime_files().items():
+            shared = common/('skill_ui.py' if name == 'ui.py' else name)
+            self.assertEqual(source.read_text('utf8'), shared.read_text('utf8'))
+            self.assertEqual(source.read_bytes(), (detached/'scripts'/name).read_bytes())
+        for leaf in (self.leaf, detached):
+            result = subprocess.run([sys.executable, '-I', '-B', '-m', 'unittest', 'discover', '-s', 'scripts'],
+                                    cwd=leaf, capture_output=True, text=True, timeout=25)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('Ran 2 tests', result.stderr)
+            session = subprocess.run([sys.executable, '-B', 'scripts/cli.py'], cwd=leaf,
+                env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root), PATH='',
+                         TEMP=str(self.root), TMP=str(self.root), TMPDIR=str(self.root)),
+                input='L\nG\nR\nB\nI\n1\nL\nX\n', text=True, capture_output=True, timeout=15)
+            self.assertEqual(session.returncode, 0, session.stderr)
+            self.assertEqual(session.stdout.count('git | missing'), 2)
+
     def test_generated_docker_prompt(self):
         leaf = create.create(self.root, 'build-tools', 'Check Docker', ['docker'], 'skills/tools', True)
         result = subprocess.run([sys.executable, '-B', str(leaf/'scripts/cli.py')],

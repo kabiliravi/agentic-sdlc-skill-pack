@@ -59,16 +59,24 @@ COMPATIBLE = {
 }
 
 
+def runtime_files():
+    """One dependency list for catalog installations and detached exports."""
+    names = ('ui', 'text_editor', 'skill_vault', 'enterprise_ai', 'skill_ai',
+             'assistant', 'ai_sources')
+    files = {name+'.py': HERE/(name+'.py') for name in names}
+    files['target.py'] = ASSETS/'target.py'
+    for source in files.values():
+        if not source.is_file() or source.resolve() != source:
+            raise ValueError('Missing or linked runtime dependency: ' + source.name)
+    return files
+
+
 def shared_files(repo, root):
     parts = Path(root).parts
     parent = Path(repo).expanduser().resolve() / Path(*parts[:1 if parts[0] == 'skills' else 2])
-    files = {parent/'common/target.py': ASSETS/'target.py',
-             parent/'common/enterprise_ai.py': HERE/'enterprise_ai.py',
-             parent/'common/skill_ai.py': HERE/'skill_ai.py',
-             parent/'common/text_editor.py': HERE/'text_editor.py',
-             parent/'common/skill_vault.py': HERE/'skill_vault.py',
-             parent/'common/catalog.py': ASSETS/'catalog.py',
-             parent/'common/skill_ui.py': HERE/'ui.py'}
+    files = {parent/'common'/('skill_ui.py' if name == 'ui.py' else name): source
+             for name, source in runtime_files().items()}
+    files[parent/'common/catalog.py'] = ASSETS/'catalog.py'
     guide = HERE.parents[1]/'common/README.md'
     if guide.is_file() and guide.resolve() == guide:
         files[parent/'common/README.md'] = guide
@@ -122,6 +130,19 @@ Highlight an action and press **?** for read-only help. In **@** use **?** on a 
 
 Highlight this skill and press **!** in the parent launcher. **O** opens the tool,
 **D** records a review, **P** goes back and **N** revisits unlocked steps.
+## Run history and assistance
+
+G reviews a read-only prerequisite check. Choose Run explicitly. I lists saved runs
+and L opens the latest result. Z includes session events. Logs live in the target
+user's temporary directory and can expire. Run IDs use UTC and a random suffix.
+A in a run viewer prepares a question with the path and evidence. Review bounded
+parts or add a file or HTTPS source in the assistant before sending.
+F8 copies loaded text, F9 copies the path when available. Check clipboard privacy.
+During streaming, scroll up to read and use End to follow again. Esc opens
+cancellation with No selected. Responses are saved under ~/.config/skill-cli/reports
+on the executing host. Use Save As for another copy. Check the path above the viewer.
+Run python -B -m unittest discover -s scripts from the skill folder for offline tests.
+
 ## Save and resume assistant conversations
 
 In the **@** editor press **F10**, release it, then press **A**. Choose **Save conversation** or **Load conversation**. Plain terminals accept /save and /load. Each save creates a new encrypted snapshot with the current mode, all three drafts, recent conversation and last reply. Use arrows, Page Up/Down and Enter to preview a saved chat. Q returns from preview. Choose L to replace your current drafts. Save them first if needed. Loading keeps the current skill and provider, sends nothing and never runs tools.
@@ -132,7 +153,7 @@ Both repositories share ~/.config/skill-cli/conversations under the same OS user
 
 The first interactive selection saves provider, model ID, endpoint resource or local port and login mode alongside shortcut overrides in ~/.config/skill-cli/shortcuts.json. Tokens belong in the OS vault. Choose SAVE once for reuse across launches. A session-only token stays in memory. Authentication rejection prompts for login again. Network errors and quota limits preserve the selection. Restricted skills only reuse allowed providers.
 
-The editor title shows the active provider and model. Use F10 then A for Conversation, Change provider or model, Manage login or New conversation. Ctrl+O opens an editable request preview. Continue with Ctrl+O and choose S to send. Follow-ups reuse the current model and show recent reply text above your draft. Review the included excerpts before changing providers. Conversation text stays out of preferences. Plain mode supports /chat, /select, /login and /clear.
+The editor title shows the active provider and model. Use F10 then A for Conversation, Change provider or model, Manage login or New conversation. Press Ctrl+O once, then S to send or E to return to your draft. Follow-ups reuse the current model and show recent reply text above your draft. Review the included excerpts before changing providers. Conversation text stays out of preferences. Plain mode supports /chat, /select, /login and /clear.
 
 ## Test OpenAI or Copilot access
 
@@ -142,7 +163,7 @@ At the model picker choose **T**, select the model and type **TEST**. This sends
 
 ## Troubleshoot from the editor
 
-Press **@** to open the troubleshooting draft. It starts with supplied evidence or the latest available skill log excerpt, skipping empty starts. Jenkins prefers the latest filtered build summary. Check the job and build number, and remove sensitive details. Filters can miss secrets.
+Press **@** to open the troubleshooting draft. It starts with supplied evidence or the latest available skill log excerpt, skipping empty starts. Check the selected run, and remove sensitive details. Filters can miss secrets.
 
 Use **F10 → A** or **Ctrl+] → A** to switch between troubleshooting, guide retrieval and script customization. Each keeps a separate draft during this session. **Run local test** lists the selected skill's Python unit tests. Review the file and command before RUN. Test code runs with your permissions and can affect files and services. Its output returns to the draft. No model-generated shell command runs automatically.
 
@@ -164,13 +185,13 @@ Use Enter for new lines, Ctrl+O to accept, Ctrl+X to cancel and Ctrl+G for edito
 Use **C** in AI help for suggested changes. Review and test drafts independently.
 """, encoding="utf8")
         (stage / 'references').mkdir()
-        shutil.copyfile(HERE / 'text_editor.py', stage / 'scripts/text_editor.py')
-        shutil.copyfile(HERE / 'ui.py', stage / 'scripts/ui.py')
-        shutil.copyfile(HERE / 'enterprise_ai.py', stage / 'scripts/enterprise_ai.py')
-        shutil.copyfile(HERE / 'skill_ai.py', stage / 'scripts/skill_ai.py')
-        shutil.copyfile(HERE / 'skill_vault.py', stage / 'scripts/skill_vault.py')
-        shutil.copyfile(ASSETS / 'target.py', stage / 'scripts/target.py')
-        shutil.copyfile(ASSETS / 'runtime.py', stage / 'scripts/runtime.py')
+        for filename, source in runtime_files().items():
+            shutil.copyfile(source, stage/'scripts'/filename)
+        for filename in ('runtime.py', 'run_history.py', 'test_starter.py'):
+            shutil.copyfile(ASSETS/filename, stage/'scripts'/filename)
+        for target, source in files.items():
+            if target.name == 'README.md':
+                shutil.copyfile(source, stage/'scripts/provider-help.md')
         probe = (ASSETS / 'preflight.py').read_text('utf8')
         probe = probe.replace('__TOOLS__', repr(tools)).replace('__OPTIONAL__', repr(optional))
         probe = probe.replace('__CLUSTER__', repr(cluster))
@@ -223,7 +244,7 @@ Use OS-managed protection outside the repository. Never store tokens or encrypti
 Require HTTPS or a verified tunnel by default. For explicitly supported HTTP exceptions,
 warn and obtain fresh session consent before accessing saved credentials. Never save approvals. SSH and sudo handle their own prompts.
 Choose H to locate commands and package managers. Review executable paths before C checks
-supported versions. P shows the setup plan even when prerequisites are missing.
+supported versions. G guides a check, I lists runs and L opens the latest result. A in the viewer prepares AI help. P shows the setup plan even when prerequisites are missing.
 This starter performs no service changes. The parent menu discovers this directory
 automatically. X returns to the caller. Z opens the latest read-only log and F lists files
 inside the viewer. Use N, C or M to sort, A or D for direction and Q to return.

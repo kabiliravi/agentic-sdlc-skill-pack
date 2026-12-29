@@ -13,6 +13,15 @@ description: Turn a plain-language workflow into a complete portable agent skill
 4. Check current vendor documentation, mock external operations and run tests and launchers where available. Check interruption and repeat runs. Validate frontmatter and the repository rules. Report tested commands, limitations and Git Bash commands rooted at the target checkout. Do not publish or mutate live systems during development. For packaging invoke skill-plugin-release.
 5. To undo generation, verify the new files are unchanged or backed up and obtain confirmation before removing only the new leaf. Never reset a checkout.
 
+## Reuse the generated workflow
+
+Keep G for a guided review, I for run history and L for the latest log, or
+document equivalent nonconflicting keys. Adapt scripts/run_history.py and the
+check callback in scripts/cli.py using the [acceptance checklist](references/interaction.md).
+Retain the log-to-assistant path, source selection, streaming viewer and Markdown
+reports. Test both the catalog and an isolated copy with no sibling common folder.
+Run python -B -m unittest discover -s scripts in the leaf and add domain tests.
+
 ## Resume after interruption
 
 Use the bundled target selector and UI.workflow for root actions. Save the

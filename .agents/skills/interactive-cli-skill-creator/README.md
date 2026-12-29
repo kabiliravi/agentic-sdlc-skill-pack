@@ -6,6 +6,41 @@
 
 [Editable draw.io source](assets/workflow.drawio) | [Skill instructions](SKILL.md)
 
+## What a new CLI includes
+
+Create a throwaway skill in a Git checkout. From this creator folder, preview
+the files first and use the same arguments with --apply after review.
+
+```powershell
+$target = 'F:\projects\example'
+$options = @('--repo', $target, '--category', 'tooling', '--name', 'example-check', '--brief', 'Inspect prerequisites', '--tools', 'git')
+python -B scripts/create.py @options
+python -B scripts/create.py @options --apply
+Set-Location "$target\.agents\skills\tooling\example-check"
+python -B -m unittest discover -s scripts
+.\start.ps1
+```
+
+Choose **L** for this machine. At the action menu use **G** and then **R**
+to check prerequisites. **B** returns. Use **I** to pick a prior result or
+**L** to open the latest. **Z** lists session events separately. Run logs
+are temporary files under the executing user's skill log folder in `runs`.
+The starter records declared tool names and status, so diagnostics can be
+reviewed without storing command output. SSH runs use the remote filesystem.
+
+In a full terminal, **A** in a log opens a draft with the selected path and
+evidence. Use **/sources** to add reviewed file or HTTPS context. Press
+**Ctrl+O** once, **E** to revise or **S** to send. Scroll up during streaming,
+use **End** to follow again and **Esc** to review cancellation. Enter keeps
+the request running. Check the path above the response for the saved Markdown
+under `~/.config/skill-cli/reports`. Use **Save As** for a separate copy.
+**F8** copies loaded text and **F9** copies a displayed path when available.
+
+For a new service, keep the generated runtime and replace the check in
+`scripts/cli.py`. Follow the [adapter checklist](references/interaction.md)
+for remote history, masked logs and approval boundaries. Existing skills
+are never regenerated in place. Compare with a fresh sibling before migrating.
+
 ## Terminal coding assistant
 
 [Troubleshoot a Jenkins Docker build with the AI assistant](../../../docs/jenkins-ai-repair/README.md).
@@ -22,7 +57,7 @@ Both repositories share ~/.config/skill-cli/conversations under the same OS user
 
 The first interactive selection saves provider, model ID, endpoint resource or local port and login mode alongside shortcut overrides in ~/.config/skill-cli/shortcuts.json. Tokens belong in the OS vault. Choose SAVE once for reuse across launches. A session-only token stays in memory. Authentication rejection prompts for login again. Network errors and quota limits preserve the selection. Restricted skills only reuse allowed providers.
 
-The editor title shows the active provider and model. Use F10 then A for Conversation, Change provider or model, Manage login or New conversation. Ctrl+O opens an editable request preview. Continue with Ctrl+O and choose S to send. Follow-ups reuse the current model and show recent reply text above your draft. Review the included excerpts before changing providers. Conversation text stays out of preferences. Plain mode supports /chat, /select, /login and /clear.
+The editor title shows the active provider and model. Use F10 then A for Conversation, Change provider or model, Manage login or New conversation. Press Ctrl+O once, then S to send or E to edit. Follow-ups reuse the current model and show recent reply text above your draft. Review the included excerpts before changing providers. Conversation text stays out of preferences. Plain mode supports /chat, /select, /login and /clear.
 
 ## Test OpenAI or Copilot access
 

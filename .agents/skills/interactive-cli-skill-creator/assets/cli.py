@@ -1,6 +1,7 @@
 """Customize actions here. Keep review and execution separate."""
 from preflight import REQUIRED, discover, versions
 from pathlib import Path
+import run_history
 from runtime import UI, Jump, open_setup
 
 NAME = Path(__file__).resolve().parents[1].name
@@ -15,6 +16,12 @@ SETUP = {key: skill for key, skill, tools in (
 def check(ui):
     missing = discover()
     ui.event('missing_tools' if missing else 'checked')
+    try:
+        run_history.record(ui, 'prerequisites', [
+            (tool, 'missing' if tool in missing else 'found') for tool in REQUIRED
+        ] + [('python-runtime', 'missing' if 'Python 3.10+' in missing else 'found')])
+    except OSError:
+        print('Unable to save run log. Check the temporary directory.')
     return missing
 
 
@@ -23,8 +30,11 @@ def main():
     while True:
         try:
             actions = [('H','🔍','Check host and prerequisites'), ('C','?', 'Check versions on trusted PATH'), ('P','📋','Review plan')]
+            actions.extend(run_history.ACTIONS)
             actions.extend((key, '>', name + ' setup via SSH or locally') for key, name in SETUP.items())
             action = ui.workflow(NAME, actions)
+            if run_history.handle(ui, action, 'Locate declared commands on PATH without executing them', check):
+                continue
             if action in SETUP:
                 open_setup(SETUP[action])
                 continue
