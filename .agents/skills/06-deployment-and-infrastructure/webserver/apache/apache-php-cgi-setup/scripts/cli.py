@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from runtime import UI, Jump
-from phase import guide, discover
+from phase import REQUIRED, guide, discover
 from target import select_target
 
 FOLDER = Path(__file__).resolve().parents[1]
@@ -62,7 +62,7 @@ def main():
             elif key == 'P':
                 guide(FOLDER)
             elif key == 'D':
-                discover()
+                ui.prerequisites(REQUIRED, discover())
             elif key == 'I':
                 if ui.data.get('pending'):
                     print('Inspect package state, running installers, handlers and service before retrying.')

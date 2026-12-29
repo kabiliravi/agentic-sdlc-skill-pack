@@ -6,7 +6,7 @@ import sys
 import os
 from pathlib import Path
 from runtime import UI, Jump, ui as console
-from preflight import discover
+from preflight import REQUIRED, discover
 from product_plan import (compare, preset, allowed, validate, estimate, report, export, backlog,
                           LICENSES, OPTIONS, TOOLS, NUMBERS)
 
@@ -277,7 +277,7 @@ class Builder:
                 elif key=='F':
                     self.__init__(ui)
                 elif key=='D':
-                    discover()
+                    ui.prerequisites(REQUIRED, discover())
                     ui.event('discovery')
                 elif key=='H':
                     console.show_help('Product builder',(HERE/'README.md').read_text('utf8'))

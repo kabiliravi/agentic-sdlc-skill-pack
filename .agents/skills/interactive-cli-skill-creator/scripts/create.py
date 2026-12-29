@@ -294,8 +294,8 @@ def wizard():
                 actions.append(('R','>', 'Resume at ' + str(ui.data['step'])))
             action = ui.menu('CLI skill creator', actions + [('F','-', 'Forget defaults')], root=True)
             if action == 'D':
-                from preflight import discover
-                discover()
+                from preflight import REQUIRED, discover
+                ui.prerequisites(REQUIRED, discover())
                 continue
             if action == 'P':
                 print((HERE.parent/'SKILL.md').read_text('utf8'))

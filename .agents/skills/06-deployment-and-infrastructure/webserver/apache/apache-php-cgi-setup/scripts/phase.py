@@ -247,7 +247,7 @@ def launch(entry, title, generate, issue_flow=None):
                     verify(root, folder.name)
                     ui.event('checked')
                 elif action == 'D':
-                    discover()
+                    ui.prerequisites(REQUIRED, discover())
                     project = Project(root, ui)
                     print('Project files found:', ', '.join(project.sources) or 'none')
                     print(*project.gaps, sep='\n')

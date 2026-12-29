@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 
 from runtime import UI, Jump
-from preflight import discover
+from preflight import REQUIRED, discover
 from release import build
 
 
@@ -15,7 +15,7 @@ def main():
             key = ui.workflow('Local skill release', [('B','>', 'Preview and build a verified ZIP'),
                           ('D','>', 'Check Git and PyYAML'), ('P','>', 'Read installation guide')])
             if key == 'D':
-                discover()
+                ui.prerequisites(REQUIRED, discover())
                 import yaml
                 print('PyYAML', yaml.__version__)
             elif key == 'P':

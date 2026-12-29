@@ -19,6 +19,8 @@ Run `python -B scripts/cli.py` on a trusted workstation.
 5. Offer the matching GitHub admin in agentic-devops. Check target, authentication and project scope. Require explicit approval per remote step. Confirm read-back and outstanding release gates.
 6. Keep legal review, application implementation, deployment and acceptance separate. Inspect partial work before retrying. Use a fresh export directory to recover, never overwrite user data.
 
+See [guided review and run history](README.md#guided-review-and-run-history) for action review, local evidence and AI assistance. Verify pending operations before retrying.
+
 ---
 
 [GPL v3 only](../../../../LICENSE)

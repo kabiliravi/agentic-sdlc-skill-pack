@@ -61,6 +61,8 @@ Run `sh start.sh` from this skill or `.\start.bat` on Windows. Choose S for SSH 
 
 [Follow the walkthrough and trace LangChain and LangGraph](README.md#guided-operations-and-ai). Use **!** on this skill in the parent launcher. Keep operational approvals separate from AI suggestions.
 
+See [guided review and run history](README.md#guided-review-and-run-history) for action review, local evidence and AI assistance. Verify pending operations before retrying.
+
 ---
 
 [GPL v3 only](../../../../../../LICENSE)

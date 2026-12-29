@@ -7,6 +7,31 @@
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
+## Guided review and run history
+
+In skills using the shared Python action menu, use these controls after selecting the target.
+
+At the action menu press **7** to review an action. Choose **H** for help,
+**B** to back out or **C** to continue with the usual checks and approvals.
+**8** lists recorded actions and **9** opens the latest. **Z** opens session logs.
+A selection records intent. Verify the outcome before repeating a change.
+
+Receipts live in the skill's temporary log directory under `runs` on the
+executing host. They can expire. They contain the action key, fixed events
+and, where available, declared prerequisites and their status. They omit raw
+command output and user input. Use the service's own history for authoritative
+results. In plain mode enter a run number or press Enter to leave the list.
+
+The creator wizard uses 7, 8 and 9. Generated starters use G, I and L for guided checks and their prerequisite logs.
+
+In a full terminal, press **A** in the viewer to prepare an AI draft with the
+path and evidence. Use **/sources** to add text files or public HTTPS sources.
+Review the request with **Ctrl+O**, then **E** to edit or **S** to send.
+**F8** copies loaded text and **F9** copies the path when available.
+Scroll up during streaming, use **End** to follow again and **Esc** to review
+cancellation. Check the displayed Markdown path under `~/.config/skill-cli/reports`
+on the executing host. **Save As** creates another copy.
+
 ## Terminal coding assistant
 
 The CLI skills share an AI assistant. [Troubleshoot a Jenkins Docker build with the AI assistant](docs/jenkins-ai-repair/README.md) shows how to review a failed build, approve a proposed change and verify the result.

@@ -27,6 +27,7 @@ def check(ui):
 
 def main():
     ui = UI(NAME)
+    ui.custom_history = True
     while True:
         try:
             actions = [('H','🔍','Check host and prerequisites'), ('C','?', 'Check versions on trusted PATH'), ('P','📋','Review plan')]

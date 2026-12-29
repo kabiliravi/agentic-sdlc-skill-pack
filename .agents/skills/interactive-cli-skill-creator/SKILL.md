@@ -123,6 +123,8 @@ a space, a dash and an explanation of inputs, effects and recovery. Longer match
 prefixes take precedence. Keep official credential links and instructions in
 common/README.md. Test ? before authentication and during hidden token entry.
 
+See [guided review and run history](README.md#guided-review-and-run-history) for action review, local evidence and AI assistance. Verify pending operations before retrying.
+
 ---
 
 [GPL v3 only](../../../LICENSE)

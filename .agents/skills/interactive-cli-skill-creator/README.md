@@ -41,6 +41,23 @@ For a new service, keep the generated runtime and replace the check in
 for remote history, masked logs and approval boundaries. Existing skills
 are never regenerated in place. Compare with a fresh sibling before migrating.
 
+## Guided review and run history
+
+These keys apply to the creator wizard. Generated starters use G, I and L as described above.
+
+At the action menu press **7** to review an action. Choose **H** for help,
+**B** to back out or **C** to continue with the usual checks and approvals.
+**8** lists recorded actions and **9** opens the latest. **Z** opens session logs.
+A selection records intent. Verify the outcome before repeating a change.
+
+In a full terminal, press **A** in the viewer to prepare an AI draft with the
+path and evidence. Use **/sources** to add text files or public HTTPS sources.
+Review the request with **Ctrl+O**, then **E** to edit or **S** to send.
+**F8** copies loaded text and **F9** copies the path when available.
+Scroll up during streaming, use **End** to follow again and **Esc** to review
+cancellation. Check the displayed Markdown path under `~/.config/skill-cli/reports`
+on the executing host. **Save As** creates another copy.
+
 ## Terminal coding assistant
 
 [Troubleshoot a Jenkins Docker build with the AI assistant](../../../docs/jenkins-ai-repair/README.md).
