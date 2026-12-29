@@ -1,0 +1,104 @@
+# Troubleshoot a Jenkins Docker build with the AI assistant
+
+Use this exercise to practice moving from a failed build to a reviewed repair. The AI assistant is shared across the CLI skills. This example uses the [Jenkins skill](https://github.com/kabiliravi/agentic-devops/blob/main/.agents/skills/cicd/jenkins/README.md) from the DevOps repository. For provider setup, see [AI assistant settings](../../.agents/skills/common/README.md#terminal-coding-assistant).
+
+The same approach works for other failures. Collect the first error, confirm where the command ran, review one change at a time and repeat the original check.
+
+## 1. Rebuild once or open the existing failure
+
+Restart the Jenkins skill so it loads the updated editor. From the installed Jenkins skill directory, run `.\start.ps1` on Windows or `sh start.sh` on Unix. Sign in to the intended controller using HTTPS or a verified tunnel.
+
+This example uses fictional values throughout. Substitute your own values locally. Never paste tokens, passwords, private keys or full credential records into chat.
+
+| Item | Example |
+| --- | --- |
+| Bitbucket workspace and repository | example-labs / demo-delivery |
+| Jenkins job and branch | sandbox/catalog-check on main |
+| Credential ID (label only) | demo-scm-reader |
+| Local checkout | C:\Lab\demo-delivery |
+| Pipeline file | catalog.Jenkinsfile |
+| Docker host and deployment target | builder.example.invalid and app.example.invalid |
+
+A full build can deploy. Check the target, approvals, parameters, revision and queue first. If you already have a matching failure, skip the rebuild. Use J on the connected menu to inspect the job and build, or open its Console Output in Jenkins. You can run the standalone assistant with `assistant --provider copilot` from the local checkout if the launcher is on PATH and Copilot is configured, and supply a sanitized excerpt if the guided editor is unavailable.
+
+For a fresh run, use the connected Jenkins menu.
+
+1. Press **R** for Guided build. Press **B** to browse or **T** to enter the full job name.
+2. Press **P** to review parameters or **B** for build review. Confirm the environment and review the submission prompt. Approve one run only when deployment is safe.
+3. Record the queue item and build number. If monitoring times out, use **Q** to continue tracking. Check the queue before submitting again.
+4. Inspect the filtered console. Press **Q** to close it. Use **N** if shown to reach Troubleshoot. **L** reopens the log. Press **A** to open AI diagnostics for this build.
+
+## 2. Confirm what failed
+
+The example console shows a successful source checkout and Docker image inspection, followed by this error during container startup.
+
+```text
+invalid mount config for type "bind": bind source path does not exist: /etc/ssh/ssh_known_hosts
+```
+
+If the filtered summary omits this line, add it manually from the same build. Include the read-only mount and pipeline filename. Avoid pasting the complete console. If the first failure differs, diagnose that failure before following this repair.
+
+A successful checkout establishes that the initial source fetch worked. The daemon could not find the requested bind source when it tried to start the container. This does not establish why it was absent or which host needs repair.
+
+## 3. Move from advice to reviewed actions
+
+In the AI editor choose **F10 > AI > Repair with agent**. Alternatively submit `/agent` with **Ctrl+O** in the full-screen editor. In line mode enter `/agent`. Select the local pipeline checkout, not the folder containing the assistant. Check the displayed path, provider and model. The agent receives excerpts of the evidence, draft and chat. Review every outbound preview, especially after switching providers.
+
+Paste this as one request.
+
+> Investigate this failed build using read-only actions only. Compare the local commit and Jenkinsfile with the revision Jenkins built. Locate the failing mount, all other pipelines that use it, and later SSH or SCP targets. Identify what is known about the Jenkins node and Docker daemon. Show the exact checks, their execution hosts and results. Do not modify files, credentials or infrastructure, run a build, or contact an unconfirmed remote host. Stop after the diagnosis.
+
+Type **YES** only when the displayed request or action matches your intent. A command can write files or contact services even when described as a test. Commands start on the machine running the assistant. A local project selection does not establish an SSH session. If remote access is unavailable, ask the host administrator for the checks below.
+
+## 4. Establish the correct host
+
+Use the same execution node, operating-system account and Docker environment as the build. Compare the Docker context, any DOCKER_HOST or DOCKER_CONTEXT overrides, and daemon identity with the approved inventory. Do not print the full environment.
+
+```sh
+docker context show
+docker info --format '{{.Name}}'
+```
+
+On the confirmed Linux daemon host, inspect the source without printing key material.
+
+```sh
+stat -- /etc/ssh/ssh_known_hosts
+test -f /etc/ssh/ssh_known_hosts && test -s /etc/ssh/ssh_known_hosts
+```
+
+If the file exists, investigate a different daemon, a dangling link, host provisioning changes or a different filesystem namespace. Stop before replacing any existing file. If the path is missing, ask who manages the system-wide trust file. It can affect multiple jobs.
+
+## 5. Request a repair plan before approving changes
+
+> Propose the smallest durable fix. Identify the exact host, owner, source of trusted SSH host keys, affected jobs, expected diff or host commands, verification and rollback. Prefer the existing provisioning mechanism. Do not apply this plan yet.
+
+- **Missing host prerequisite.** Restore the approved known-hosts file from configuration management or a trusted backup. Verify hostnames, ports and public key fingerprints independently with the server owner. Preserve unrelated entries. An empty file cannot establish trust.
+- **Incorrect source path.** If an approved trust file already exists elsewhere on every applicable daemon host, review a change to the source path only. Preserve the read-only destination. Check whether the pipeline uses that file later.
+- **Unverified trust or uncertain host.** Stop and escalate. Do not disable host checking, accept unverified scan output, remove the mount blindly or rotate source checkout credentials to address this error.
+
+After reviewing the plan, replace the placeholders in the next request.
+
+> Apply only the reviewed change to [exact target] using [approved source]. Preserve the previous state for rollback. Show each command or diff before execution. Stop on unexpected output. Do not commit, push, deploy or rebuild.
+
+For a repository change, review the diff and tests. Follow the normal review and merge process before expecting Jenkins to see it. For a host change, verify the correct file and ownership, and make the change durable in provisioning.
+
+## 6. Verify before rebuilding
+
+Use the same Docker endpoint, approved local image and runtime identity as the job. Replace the example image and adjust the user to match. The following optional smoke test creates a temporary container and runs a shell check only. Review it separately. It requires an image with /bin/sh.
+
+```sh
+docker run --rm --pull=never --network none \
+  --mount type=bind,src=/etc/ssh/ssh_known_hosts,dst=/etc/ssh/ssh_known_hosts,readonly \
+  --entrypoint /bin/sh example.invalid/ci/runner:demo \
+  -c 'test -f /etc/ssh/ssh_known_hosts && test -s /etc/ssh/ssh_known_hosts && test -r /etc/ssh/ssh_known_hosts'
+```
+
+Exit 0 verifies a readable, nonempty file in the container. It does not verify the intended host keys. Confirm those against trusted inventory separately. If the test fails, keep the error and return to diagnosis.
+
+Repeat step 1 once with the approved revision and parameters. Verify the new build number, commit, container startup, later SSH verification and final job result. If a new stage fails, record it separately. A passing mount test alone does not mean the deployment succeeded.
+
+Use `/history` to inspect results, `/save` for an encrypted checkpoint if supported, and `/exit` to return the report to chat. To roll back, restore the previous managed file and permissions or revert the reviewed source change. Coordinate with the host owner before removing any newly provisioned shared file.
+
+## References
+
+[Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) explains daemon-side paths and missing sources. [OpenSSH ssh-keyscan](https://man.openbsd.org/ssh-keyscan.1) explains the risk of trusting unverified scan results.

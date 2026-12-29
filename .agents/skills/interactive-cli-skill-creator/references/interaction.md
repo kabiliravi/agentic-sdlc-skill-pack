@@ -117,6 +117,8 @@ operations to an immutable receipt, verify the exact result, and replay only rea
 when navigating backward. Pass filtered evidence to AI help with the evidence keyword.
 Test timeout, cancellation, completed-step navigation and the SEND boundary.
 
+For an example of passing a filtered build failure into a reviewed repair session, see [Troubleshoot a Jenkins Docker build with the AI assistant](../../../../docs/jenkins-ai-repair/README.md).
+
 ## Multiline entry
 
 Use `ui.edit(title, initial='', limit=24000)` for visible multiline input. Catch Jump on cancellation.

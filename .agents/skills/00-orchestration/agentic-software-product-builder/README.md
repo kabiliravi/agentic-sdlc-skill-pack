@@ -14,6 +14,8 @@ The wizard runs on the current workstation. It never signs in or deploys while p
 
 ## Terminal coding assistant
 
+[Troubleshoot a Jenkins Docker build with the AI assistant](../../../../docs/jenkins-ai-repair/README.md).
+
 Submit `/agent` in AI chat for reviewed workspace actions, or run `assistant --help` from a configured terminal. See the [setup, provider, safety and resume guide](../../common/README.md#terminal-coding-assistant).
 
 ## Walk through the task
