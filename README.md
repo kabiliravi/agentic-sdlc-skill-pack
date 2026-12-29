@@ -7,6 +7,10 @@
 
 This is a **reusable, project-configurable agent skill library**, not precomputed plans, real cloud quotes, deployed systems or preconfigured live integrations. Each independently invokable skill is a Markdown `SKILL.md` with YAML frontmatter. Source and output contracts live in `config/` and `schemas/`.
 
+## Terminal coding assistant
+
+Submit `/agent` in AI chat for reviewed workspace actions, or run `assistant --help` from a configured terminal. See the [setup, provider, safety and resume guide](.agents/skills/common/README.md#terminal-coding-assistant).
+
 ## Licensing and commercial options
 
 Copyright © 2026 Nasim Kabiliravi for his original material. The community edition uses the [GNU General Public License version 3 only](LICENSE) (`GPL-3.0-only`). Earlier releases retain their original grants. Other authors retain their rights.

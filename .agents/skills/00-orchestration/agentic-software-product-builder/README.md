@@ -12,6 +12,10 @@ The wizard runs on the current workstation. It never signs in or deploys while p
 
 [Edit the diagram](assets/workflow.drawio) · [Agent instructions](SKILL.md) · [Recovery](references/plan.md)
 
+## Terminal coding assistant
+
+Submit `/agent` in AI chat for reviewed workspace actions, or run `assistant --help` from a configured terminal. See the [setup, provider, safety and resume guide](../../common/README.md#terminal-coding-assistant).
+
 ## Walk through the task
 
 1. Press W and E. Accept agentic-website-builder or type a slug. Set your GitHub owner and first MVP project title. Edit the brief without secrets.
