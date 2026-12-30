@@ -83,6 +83,12 @@ Test failed replacement, scope isolation, forget and unavailable encryption.
 
 ## SSH identity selection
 
+Exercise U for a single Linux connection. Confirm the host before sending
+the archive, check cancellation and reject corrupt transfers. Keep S and K
+available for compatibility. Use UI.ask with default for ordinary editable
+values or suggest for explicit confirmation. Tab completes a prefix. Never
+auto-submit, remember approvals or suggest secrets.
+
 Keep S for normal SSH and K for an explicit operator private key. Pass the selected file
 with -i and IdentitiesOnly=yes throughout probes, transfers and execution. Re-prompt
 for the path on resume. Never copy keys to default filenames or log key material.

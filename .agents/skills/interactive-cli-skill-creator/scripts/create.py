@@ -120,7 +120,7 @@ Highlight an action and press **?** for read-only help. In **@** use **?** on a 
 ## Walk through the task
 
 1. Confirm the intended host and access.
-2. Choose the target on the launcher.
+2. Choose the target on the launcher. U uses one SSH connection for Linux with python3 3.10+ and a terminal. Use Tab to fill the displayed hostname and Enter to confirm it.
 3. Use H to discover prerequisites.
 4. Inspect executable paths before using C to check versions.
 5. Read the setup plan with P and review missing dependencies.
@@ -231,7 +231,7 @@ Confirm host, role, target version and intended changes.
 ## Steps
 
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
-Choose S for normal SSH, K for a specific local login key, L for this machine or X to return.
+Choose U for one Linux SSH session with python3 3.10+, S for compatibility, K for a login key, L for local or X to return. Verify the displayed hostname before using Tab and Enter.
 R reviews the previous target and editable SSH defaults. F clears that target.
 Use ! in the parent launcher for the [walkthrough](README.md#guided-operations-and-ai).
 Use @ for optional LangChain help, LangGraph retrieval, provider setup and customization drafts.

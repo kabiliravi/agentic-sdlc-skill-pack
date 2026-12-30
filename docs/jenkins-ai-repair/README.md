@@ -77,6 +77,9 @@ daemon and deployment server can be three different machines.
    Choose **C** if unsure. **H** explains the options and **M** ignores the file
    suggestions for this run. Esc returns without connecting. With no unique match use **A** to choose a file or enter details yourself.
    Choose **S** for SSH, **K** for a login key or **L** on the Linux daemon.
+   Guided SSH repair uses a single connection to a Linux host with python3 3.10+.
+   Compare the displayed hostname with your inventory. Tab fills the suggested
+   hostname and Enter confirms it. A separate sudo prompt is for Linux privileges.
 2. Choose the fingerprint source using the table below. Confirm the exact
    deployment name. A differing name or daemon address prompts for correction.
    `host:22` becomes `host` and other ports use `[host]:port`. Changing the
