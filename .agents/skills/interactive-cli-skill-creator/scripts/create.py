@@ -231,7 +231,7 @@ Confirm host, role, target version and intended changes.
 ## Steps
 
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
-Choose U for one Linux SSH session with python3 3.10+, S for compatibility, K for a login key, L for local or X to return. Verify the displayed hostname before using Tab and Enter.
+Choose S for Linux SSH, W for Windows SSH (Python 3.10+), K or V for the respective login keys, B for compatibility, L for local or X to return. Verify the displayed hostname before using Tab and Enter.
 R reviews the previous target and editable SSH defaults. F clears that target.
 Use ! in the parent launcher for the [walkthrough](README.md#guided-operations-and-ai).
 Use @ for optional LangChain help, LangGraph retrieval, provider setup and customization drafts.

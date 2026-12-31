@@ -89,7 +89,7 @@ available for compatibility. Use UI.ask with default for ordinary editable
 values or suggest for explicit confirmation. Tab completes a prefix. Never
 auto-submit, remember approvals or suggest secrets.
 
-Keep S for normal SSH and K for an explicit operator private key. Pass the selected file
+Keep S/K for Linux and W/V for Windows (normal SSH/explicit key). Use one SSH process for verification, upload and execution. Pass the selected file
 with -i and IdentitiesOnly=yes throughout probes, transfers and execution. Re-prompt
 for the path on resume. Never copy keys to default filenames or log key material.
 Keep repository deploy keys separate. Bind each generated key to its repository and

@@ -126,7 +126,7 @@ class CatalogTests(unittest.TestCase):
                 patch('builtins.input',side_effect=['lab','22','operator','wrong-host']), \
                 patch.object(target,'identify',return_value=('Linux','lab')), \
                 patch.object(target,'transfer') as transfer, patch.object(target,'bootstrap') as bootstrap:
-            target.remote(LEAVES['apache-php-cgi-setup'], '')
+            target.remote(LEAVES['apache-php-cgi-setup'], '', mode='B')
             transfer.assert_not_called()
             bootstrap.assert_not_called()
 

@@ -54,7 +54,8 @@ class TestTools(unittest.TestCase):
                                 env=dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root), PATH=''),
                                 input='L\nH\nD\nX\n', text=True, capture_output=True, timeout=10, check=True)
         self.assertIn('Use D on the intended host', result.stdout)
-        self.assertIn('SSH Linux / Windows', result.stdout)
+        self.assertIn('Linux SSH | one connection', result.stdout)
+        self.assertIn('Windows SSH | one connection', result.stdout)
         self.assertIn('AI help', result.stdout)
         self.assertEqual((leaf/'scripts/skill_ai.py').read_bytes(),
                          (leaf.parents[1]/'common/skill_ai.py').read_bytes())

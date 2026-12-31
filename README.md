@@ -34,11 +34,12 @@ on the executing host. **Save As** creates another copy.
 
 ## SSH sign-in and Tab completion
 
-Choose **U** in the target selector for one Linux SSH connection when the host
-has `python3` 3.10+ and permits a terminal. The CLI verifies the hostname,
-transfers the skill and runs it over that connection. Use **S** or **K** for
-Windows or bootstrap compatibility. That route may require several SSH logins.
-An existing login key or SSH agent can avoid repeated password entry.
+Use **S** (or **U**) for Linux with python3 and **W** for Windows with python.
+Both require Python 3.10+ and an interactive SSH terminal. **K** (Linux) and
+**V** (Windows) select an explicit private key. Each uses one SSH process for
+hostname verification, transfer and execution. The launcher never saves SSH
+passwords. Use **B** for bootstrap or compatibility when Python is unavailable.
+That option may open multiple connections. An SSH agent can avoid repeated prompts.
 The native Python installer has its own connection flow.
 
 Check the detected hostname against your inventory. **Tab** fills the displayed
@@ -320,7 +321,7 @@ Native SSH, sudo, provisioning passwords and external CLI logins remain separate
 
 ## SSH login keys
 
-In the shared target menu choose S for normal SSH or K to select an existing local
+In the shared target menu choose S for Linux or W for Windows. Use K or V respectively to select an existing local
 login key, including one in a subdirectory. The CLI passes the path to OpenSSH
 for this connection and asks again on resume. Keep repository deploy keys separate.
 
