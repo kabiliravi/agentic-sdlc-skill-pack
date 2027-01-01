@@ -57,7 +57,10 @@ COMPATIBLE = {
     'skill_ui.py': ('6efe3293d95c1920166c2e475d4532c2809f6aac1b3ca5ef36a779678803bcd9',
                    '43d1464a64813ed386957b1bfb0f1b8fa79141ce9661be5978f17e16ed6ff915',
                    'f10c1fd7540e175ab612b1a29eeee9ca4c9c715e2e0315bdddf451c38783811f',),
-    'target.py': ('2c82e91db1463837f9812505aaa7348d46b13e639ea03bc17a4058bedabcc4df',
+    'target.py': ('cc886c725a8212ad83adcb74913b028cf0902647c17191fb8e99d43cc8bad703',
+                   'c3c263bbd68bbb768e8edb527490f13707bf0ceb4dccecb6e68c9965f2901616',
+                   '0540358a9efd33fbf1c601dd440b8bedd907de92b38ff3520268ca7ff3033e1a',
+                   '2c82e91db1463837f9812505aaa7348d46b13e639ea03bc17a4058bedabcc4df',
                    '3713abf5a089356ef144c04dc6e5ebcc87864a85df7781115cca755f690950dc',
                    'd7ed3a486ddfaae99399436097c864fed24de0cdacf67cdc26f7636fcaafde8d',
                   'c01aea8e29317827327746352bff630314beb5e6c0236bcf53e59ab86649239b',
@@ -126,7 +129,7 @@ Highlight an action and press **?** for read-only help. In **@** use **?** on a 
 ## Walk through the task
 
 1. Confirm the intended host and access.
-2. Choose the target on the launcher. U uses one SSH connection for Linux with python3 3.10+ and a terminal. Use Tab to fill the displayed hostname and Enter to confirm it.
+2. Choose the target on the launcher. U uses one SSH connection for Linux with python3 3.10+ and a terminal. Display the detected hostname automatically after SSH login.
 3. Use H to discover prerequisites.
 4. Inspect executable paths before using C to check versions.
 5. Read the setup plan with P and review missing dependencies.
@@ -237,7 +240,7 @@ Confirm host, role, target version and intended changes.
 ## Steps
 
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
-Choose S for Linux SSH, W for Windows SSH (Python 3.10+), K or V for the respective login keys, B for compatibility, L for local or X to return. Verify the displayed hostname before using Tab and Enter.
+Choose S for Linux SSH, W for Windows SSH (Python 3.10+), K or V for the respective login keys, B for compatibility, L for local or X to return. The detected hostname is displayed automatically.
 R reviews the previous target and editable SSH defaults. F clears that target.
 Choose Y for encrypted SSH reuse on a trusted direct host. Press Enter for one month,
 Y for one year maximum, C for the calendar or type YYYY-MM-DD. The same expiration

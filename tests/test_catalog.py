@@ -123,7 +123,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_ssh_cancellation(self):
         with patch.object(target.shutil, 'which', return_value='ssh'), \
-                patch('builtins.input',side_effect=['lab','22','operator','wrong-host']), \
+                patch('builtins.input',side_effect=['lab','22','-']), \
                 patch.object(target,'identify',return_value=('Linux','lab')), \
                 patch.object(target,'transfer') as transfer, patch.object(target,'bootstrap') as bootstrap:
             target.remote(LEAVES['apache-php-cgi-setup'], '', mode='B')

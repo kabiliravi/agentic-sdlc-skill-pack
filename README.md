@@ -41,9 +41,8 @@ hostname verification, transfer and execution. SSH password saving is optional o
 That option may open multiple connections. An SSH agent can avoid repeated prompts.
 The native Python installer has its own connection flow.
 
-Check the detected hostname against your inventory. **Tab** fills the displayed
-value or completes a matching prefix. **Enter** confirms the filled value.
-A blank hostname confirmation cancels before transfer. For ordinary saved
+SSH displays the detected hostname and stages the skill automatically after login.
+Verify the SSH destination and host key before connecting. For ordinary saved
 defaults, Enter accepts the default. The shared editor also offers Tab for
 supported confirmation phrases. Passwords and tokens have no completion.
 A server sudo prompt authorizes local administration separately from SSH.
@@ -208,8 +207,7 @@ of each workflow. Review the full guide for approvals and delivery requirements.
 
 The 14 phase skills offer local or SSH execution. Authoring and release use
 a local Git checkout. S connects to Linux or Windows with OpenSSH, a verified
-host key and an authorized login. Confirm the detected hostname before staging
-files. Select the project on that host. SSH transfers the skill code, instructions
+host key and an authorized login. SSH displays the hostname and stages files automatically. Select the project on that host. SSH transfers the skill code, instructions
 and any bundled Apache installer. Project files and logs remain on the target.
 Apache requires supported Linux. Review service downtime and recovery before
 approving installation. After interruption inspect the staging archive, project
