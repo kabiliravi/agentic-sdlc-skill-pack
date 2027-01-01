@@ -42,7 +42,11 @@ def plan(repo, name, brief, tools, root):
 # Reviewed previous catalog/transport support the same launch API. Reuse them
 # without editing the target checkout. Unknown local modifications still block.
 COMPATIBLE = {
-    'catalog.py': ('5e61278107d1d814c49847ad42a3e14f5b628bd72e86d69ea3a56be1d2fe8132',
+    'README.md': ('303391c9ac009f21d74fc1e0db3be709c4770f342c8612dfe78b8d4d72a25c13',),
+    'skill_ai.py': ('5db8f45c7430acd60bc9ceb82d8cbbb055ca3d3113ed8be8e0e7da997efbeb97',),
+    'text_editor.py': ('6144cab07772854c32aa5092e30a01923142b8d5c85aedd2e6a4826167fab700',),
+    'catalog.py': ('ac5c2596ceeccb2ee1a32d221c349e8a81e4a10d14d529871514d25b9ad8c57d',
+                   '5e61278107d1d814c49847ad42a3e14f5b628bd72e86d69ea3a56be1d2fe8132',
                    '0e090e1ccc3b961ea3da9018c29086dceb65c3ca1b80cf1c3610958259c17997',
                    '0650f3b1f2cedcd51056ce26b4ae8dec767487e879d483edcd1139033004e422',
                    '133542fd4825ce6e89e4b767d15720e46f542622d81c173ea38023baf75c920c',
@@ -50,9 +54,11 @@ COMPATIBLE = {
                    '7ec25496d69f22b0d9bc8e3e70903c92c74ecc1b17cc28eff101fc6fff334ac2',
                    'ef7ef1c6da710bfb1457a545ea7d307efe020d3f13e9421c7ff11f083092770e',
                    '4e6d6a12c9d16f88cb78fdd5151af4841d7800f1432b79d620fd4a8ebe76acaf'),
-    'skill_ui.py': ('43d1464a64813ed386957b1bfb0f1b8fa79141ce9661be5978f17e16ed6ff915',
+    'skill_ui.py': ('6efe3293d95c1920166c2e475d4532c2809f6aac1b3ca5ef36a779678803bcd9',
+                   '43d1464a64813ed386957b1bfb0f1b8fa79141ce9661be5978f17e16ed6ff915',
                    'f10c1fd7540e175ab612b1a29eeee9ca4c9c715e2e0315bdddf451c38783811f',),
-    'target.py': ('3713abf5a089356ef144c04dc6e5ebcc87864a85df7781115cca755f690950dc',
+    'target.py': ('2c82e91db1463837f9812505aaa7348d46b13e639ea03bc17a4058bedabcc4df',
+                   '3713abf5a089356ef144c04dc6e5ebcc87864a85df7781115cca755f690950dc',
                    'd7ed3a486ddfaae99399436097c864fed24de0cdacf67cdc26f7636fcaafde8d',
                   'c01aea8e29317827327746352bff630314beb5e6c0236bcf53e59ab86649239b',
                   '1df5b72d40274c696f179b174297d582c4916d29c4b4d65d64f2b45110a794ac',),
@@ -233,6 +239,9 @@ Confirm host, role, target version and intended changes.
 Review [the plan](references/plan.md) and run `python scripts/cli.py` from this skill with Python 3.10+.
 Choose S for Linux SSH, W for Windows SSH (Python 3.10+), K or V for the respective login keys, B for compatibility, L for local or X to return. Verify the displayed hostname before using Tab and Enter.
 R reviews the previous target and editable SSH defaults. F clears that target.
+Choose Y for encrypted SSH reuse on a trusted direct host. Press Enter for one month,
+Y for one year maximum, C for the calendar or type YYYY-MM-DD. The same expiration
+options apply to saved service credentials. F in the password menu forgets the shared login.
 Use ! in the parent launcher for the [walkthrough](README.md#guided-operations-and-ai).
 Use @ for optional LangChain help, LangGraph retrieval, provider setup and customization drafts.
 Review the exact prompt and type SEND to share it. Never send secrets or run suggestions blindly.
@@ -242,7 +251,7 @@ before hidden entry and verified() only after authenticated success. SAVE opts i
 U reuses, N replaces, O enters once and F forgets at the credential prompt.
 Use OS-managed protection outside the repository. Never store tokens or encryption keys in Git.
 Require HTTPS or a verified tunnel by default. For explicitly supported HTTP exceptions,
-warn and obtain fresh session consent before accessing saved credentials. Never save approvals. SSH and sudo handle their own prompts.
+warn and obtain fresh session consent before accessing saved credentials. Never save approvals. Use the shared target for optional encrypted SSH reuse. Sudo remains separate.
 Choose H to locate commands and package managers. Review executable paths before C checks
 supported versions. G guides a check, I lists runs and L opens the latest result. A in the viewer prepares AI help. P shows the setup plan even when prerequisites are missing.
 This starter performs no service changes. The parent menu discovers this directory
