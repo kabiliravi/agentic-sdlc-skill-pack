@@ -70,7 +70,7 @@ COMPATIBLE = {
 
 def runtime_files():
     """One dependency list for catalog installations and detached exports."""
-    names = ('ui', 'text_editor', 'skill_vault', 'enterprise_ai', 'skill_ai',
+    names = ('ui', 'text_editor', 'skill_vault', 'skill_progress', 'enterprise_ai', 'skill_ai',
              'assistant', 'ai_sources')
     files = {name+'.py': HERE/(name+'.py') for name in names}
     files['target.py'] = ASSETS/'target.py'
